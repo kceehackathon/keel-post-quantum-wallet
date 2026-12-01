@@ -55,27 +55,47 @@ export async function readSnapshot(app: KeelApp): Promise<Snapshot> {
   return { ready: true, error: null, address, head: account.head, account, window: win, keyRegistered: ks.registered, keyMatches, funded: bal > 0n, overview, today, held, payees, claims, deposit, activity, pools, balances };
 }
 
+const JUST_STARTED_MS = 300;
+
 export function useSnapshot(app: KeelApp, everyMs = 4000) {
   const [snap, setSnap] = useState<Snapshot>(EMPTY);
-  const busy = useRef(false);
-  const again = useRef(false);
-  const refresh = useCallback(async () => {
-    if (busy.current) { again.current = true; return; }
-    busy.current = true;
-    try {
-      const s = await readSnapshot(app);
-      setSnap(s);
-    } catch (e: any) {
-      setSnap((p) => ({ ...p, ready: true, error: e?.shortMessage ?? e?.message ?? String(e) }));
-    } finally {
-      busy.current = false;
-      if (again.current) { again.current = false; void refresh(); }
-    }
+  const current = useRef<{ p: Promise<void>; startedAt: number; applied: Array<() => void> } | null>(null);
+  const queued = useRef<Promise<void> | null>(null);
+  const queuedApplied = useRef<Array<() => void>>([]);
+  // One read at a time. A call made while a read is running waits for ONE follow-up read that starts when the running
+  // one ends, so "await refresh()" means "the screen now shows the chain as of my call". The exception: a read that
+  // began in the last JUST_STARTED_MS (the one an action's own closing event kicked off) already is that read.
+  // onApplied runs in the same tick as the new snapshot is set, so React shows both changes in one render.
+  const refresh = useCallback((onApplied?: () => void): Promise<void> => {
+    const start = (applied: Array<() => void>): Promise<void> => {
+      const run = { startedAt: Date.now(), applied, p: Promise.resolve() };
+      run.p = (async () => {
+        try {
+          const s = await readSnapshot(app);
+          setSnap(s);
+        } catch (e: any) {
+          setSnap((prev) => ({ ...prev, ready: true, error: e?.shortMessage ?? e?.message ?? String(e) }));
+        }
+        for (const f of run.applied) f();
+      })().finally(() => { if (current.current === run) current.current = null; });
+      current.current = run;
+      return run.p;
+    };
+    const now = current.current;
+    if (!now) return start(onApplied ? [onApplied] : []);
+    if (Date.now() - now.startedAt <= JUST_STARTED_MS) { if (onApplied) now.applied.push(onApplied); return now.p; }
+    if (onApplied) queuedApplied.current.push(onApplied);
+    if (!queued.current) queued.current = now.p.then(() => {
+      queued.current = null;
+      const applied = queuedApplied.current; queuedApplied.current = [];
+      return start(applied);
+    });
+    return queued.current;
   }, [app]);
   useEffect(() => {
     void refresh();
     const off = app.on(() => void refresh());
-    const t = setInterval(() => void refresh(), everyMs);
+    const t = setInterval(() => { if (!current.current) void refresh(); }, everyMs); // the timer never queues behind a read
     return () => { off(); clearInterval(t); };
   }, [app, refresh, everyMs]);
   return { snap, refresh };

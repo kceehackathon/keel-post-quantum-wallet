@@ -85,6 +85,8 @@ export class KeelApp {
   approverBusy = false;
   lastSend: { gasLimit: bigint; strong: boolean } | null = null;
   private makeTransport: () => Transport;
+  private birthKey: (account: string) => string;
+  private remember: boolean;
   private transport: Transport | null = null;
   private offFacts: (() => void) | null = null;
   private listeners = new Set<Listener>();
@@ -95,9 +97,19 @@ export class KeelApp {
     // cacheTimeout -1: ethers otherwise answers an identical request from a 250 ms cache (the SDK reads nonces raw
     // anyway; this keeps every screen read fresh too).
     this.provider = new JsonRpcProvider(rpc, Number(this.manifest.chainId), { staticNetwork: true, cacheTimeout: -1, pollingInterval: this.manifest.chainId === 31337 ? 200 : 2000 });
-    this.data = createChainData({ manifest: this.manifest, provider: this.provider });
     this.store = o.store ?? walletkey.idbStore("keel-app");
     this.kv = o.kv ?? window.localStorage;
+    // Remembered event reads and account birth blocks, per deployment. Not on the local chain: it restarts from block 0
+    // with the same addresses, so anything remembered would be about another chain.
+    const remember = Number(this.manifest.chainId) !== 31337;
+    const scope = `${this.manifest.chainId}.${String(this.manifest.contracts.KeelAccounts).toLowerCase()}`;
+    this.birthKey = (account: string) => `keel.birth.${scope}.${account.toLowerCase()}`;
+    this.remember = remember;
+    this.data = createChainData({
+      manifest: this.manifest, provider: this.provider,
+      logStore: remember ? { get: (k) => this.kv.getItem(`keel.logs.1.${scope}.${k}`), set: (k, v) => this.kv.setItem(`keel.logs.1.${scope}.${k}`, v) } : undefined,
+      birthBlock: remember ? (account) => { const v = Number(this.kv.getItem(this.birthKey(account))); return Number.isInteger(v) && v > 0 ? v : undefined; } : undefined,
+    });
     this.isModel = o.model ?? this.manifest.chainId === 31337;
     this.bridge = this.manifest.chainId === 31337 ? createLocalBridge(rpc) : null;
     this.makeTransport = o.transport ?? browserTransport;
@@ -131,7 +143,10 @@ export class KeelApp {
 
   async createWalletKey() {
     if (this.walletKey) return this.walletKey;
+    // The chain's head BEFORE the key exists: no event of the new address can be older (see createChainData).
+    const head = this.remember ? await this.provider.getBlockNumber().catch(() => 0) : 0;
     this.walletKey = await walletkey.WalletKey.create({ store: this.store });
+    if (head > 0) { try { this.kv.setItem(this.birthKey(this.walletKey.address), String(head)); } catch { /* reads start at the deployment instead */ } }
     this.buildClient();
     this.emit();
     return this.walletKey;

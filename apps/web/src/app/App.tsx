@@ -15,7 +15,7 @@ import { EarnPage } from "./screens/Earn";
 import { AcceptSafePage } from "./screens/AcceptSafe";
 import { BorrowPage } from "./screens/Borrow";
 
-type Ctx = { app: KeelApp; snap: Snapshot; refresh: () => Promise<void>; go: (to: string) => void };
+type Ctx = { app: KeelApp; snap: Snapshot; refresh: (onApplied?: () => void) => Promise<void>; go: (to: string) => void };
 const AppCtx = createContext<Ctx | null>(null);
 export const useApp = () => {
   const c = useContext(AppCtx);
@@ -55,7 +55,7 @@ export function App({ app }: { app: KeelApp }) {
 }
 
 /** The whole app for a given snapshot (App reads the chain; the design fixture in scripts/stress passes made-up data). */
-export function AppView({ app, snap, refresh }: { app: KeelApp; snap: Snapshot; refresh: () => Promise<void> }) {
+export function AppView({ app, snap, refresh }: { app: KeelApp; snap: Snapshot; refresh: (onApplied?: () => void) => Promise<void> }) {
   const { path, query } = useHash();
   const go = (to: string) => { window.location.hash = to; };
   const onboarded = !!snap.account?.opened;

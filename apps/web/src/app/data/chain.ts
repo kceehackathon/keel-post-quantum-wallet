@@ -99,7 +99,14 @@ export function decodeHeld(kind: number, content: string | null): HeldWhat {
   return { kind: "other" };
 }
 
-export function createChainData({ manifest, provider }: { manifest: any; provider: any }) {
+export type LogStore = { get: (key: string) => string | null | undefined; set: (key: string, value: string) => void };
+
+/**
+ * logStore keeps event reads across page loads; birthBlock(account) is a block before which the account cannot have
+ * events (the head when this browser made its wallet key). Both only shorten reads: without them every event is read
+ * from the deployment's first block.
+ */
+export function createChainData({ manifest, provider, logStore, birthBlock }: { manifest: any; provider: any; logStore?: LogStore; birthBlock?: (account: string) => number | undefined }) {
   const C = manifest.contracts;
   const accounts = new Contract(C.KeelAccounts, ABI.IKeelAccounts, provider);
   const policy = new Contract(C.KeelPolicy, [...ABI.IKeelPolicy, ...POLICY_EXTRA], provider);
@@ -128,8 +135,10 @@ export function createChainData({ manifest, provider }: { manifest: any; provide
   })());
   // Diana's RPC refuses getLogs over more than 10,000 blocks (about 4 hours): read in spans, and only new blocks on
   // every refresh (sdk/keel/logs.js; regression test unit.logs_span_at_most_10000_blocks).
-  const reader = sdk.logs.createLogReader({ provider, fromBlock });
-  const logs = async (address: string, topics: any[]) => reader.logs(address, topics);
+  const reader = sdk.logs.createLogReader({ provider, fromBlock, store: logStore });
+  const logs = async (address: string, topics: any[], from?: number) => reader.logs(address, topics, undefined, from);
+  /** Events of one account: read from that account's birth block when this browser knows it. */
+  const logsOf = (account: string) => (address: string, topics: any[]) => logs(address, topics, birthBlock?.(account));
   const topic = (iface: Interface, name: string) => iface.getEvent(name)!.topicHash;
   const pad = (a: string) => zeroPadValue(a, 32);
 
@@ -291,7 +300,7 @@ export function createChainData({ manifest, provider }: { manifest: any; provide
      * (needed to execute, and to say what the item is) always from the Held event.
      */
     async held(account: string): Promise<Avail<Held[]>> {
-      const evs = await logs(C.KeelPolicy, [topic(policyIface, "Held"), null, pad(account)]);
+      const evs = await logsOf(account)(C.KeelPolicy, [topic(policyIface, "Held"), null, pad(account)]);
       const content = new Map<string, string>();
       for (const l of evs) { const p = policyIface.parseLog(l); if (p) content.set(String(p.args.heldId), p.args.content); }
       let items: Array<{ id: bigint; it: any }>;
@@ -319,7 +328,7 @@ export function createChainData({ manifest, provider }: { manifest: any; provide
 
     /** Saved payees: names from PayeeSaved events, truth from KeelPolicy.payeeOf (the current list only). */
     async payees(account: string): Promise<Avail<Payee[]>> {
-      const evs = await logs(C.KeelPolicy, [topic(policyIface, "PayeeSaved"), pad(account)]);
+      const evs = await logsOf(account)(C.KeelPolicy, [topic(policyIface, "PayeeSaved"), pad(account)]);
       const seen = [...new Set(evs.map((l: any) => getAddress(policyIface.parseLog(l)!.args.payee)))] as string[];
       const infos = await Promise.all(seen.map((p) => policy.payeeOf(account, p)));
       const out = seen.map((p, i) => ({ address: p, activeAt: BigInt(infos[i].activeAt), rampEndsAt: BigInt(infos[i].rampEndsAt) })).filter((p) => p.activeAt > 0n);
@@ -352,9 +361,9 @@ export function createChainData({ manifest, provider }: { manifest: any; provide
     async claims(account: string): Promise<Avail<{ mine: Claim[]; forMe: Claim[] }>> {
       if (!desk || !(await deployed(C.ClaimDesk))) return no("This deployment has no ClaimDesk.");
       const [made, links, incoming] = await Promise.all([
-        logs(C.ClaimDesk, [topic(deskIface, "ClaimableCreated"), null, pad(account)]),
-        logs(C.ClaimDesk, [topic(deskIface, "LinkCreated"), null, pad(account)]),
-        logs(C.ClaimDesk, [topic(deskIface, "ClaimableCreated"), null, null, pad(account)]),
+        logsOf(account)(C.ClaimDesk, [topic(deskIface, "ClaimableCreated"), null, pad(account)]),
+        logsOf(account)(C.ClaimDesk, [topic(deskIface, "LinkCreated"), null, pad(account)]),
+        logsOf(account)(C.ClaimDesk, [topic(deskIface, "ClaimableCreated"), null, null, pad(account)]),
       ]);
       const read = async (l: any, link: boolean): Promise<Claim> => {
         const id = BigInt(deskIface.parseLog(l)!.args.id);
@@ -380,12 +389,12 @@ export function createChainData({ manifest, provider }: { manifest: any; provide
     async activity(account: string): Promise<Activity[]> {
       const a = pad(account);
       const [acc, recv, pol, held, dep, desk1] = await Promise.all([
-        logs(C.KeelAccounts, [null, a]),
-        logs(C.KeelAccounts, [topic(accountsIface, "Sent"), null, a]),
-        logs(C.KeelPolicy, [[topic(policyIface, "PayeeSaved"), topic(policyIface, "PayeeRemoved"), topic(policyIface, "LimitsChanged"), topic(policyIface, "SafeAccountSet")], a]),
-        logs(C.KeelPolicy, [[topic(policyIface, "Held"), topic(policyIface, "HeldExecuted"), topic(policyIface, "HeldCancelled")], null, a]),
-        logs(C.KeelLedger, [topic(ledgerIface, "Deposited"), a]),
-        C.ClaimDesk ? logs(C.ClaimDesk, [topic(deskIface, "Claimed"), null, a]) : Promise.resolve([]),
+        logsOf(account)(C.KeelAccounts, [null, a]),
+        logsOf(account)(C.KeelAccounts, [topic(accountsIface, "Sent"), null, a]),
+        logsOf(account)(C.KeelPolicy, [[topic(policyIface, "PayeeSaved"), topic(policyIface, "PayeeRemoved"), topic(policyIface, "LimitsChanged"), topic(policyIface, "SafeAccountSet")], a]),
+        logsOf(account)(C.KeelPolicy, [[topic(policyIface, "Held"), topic(policyIface, "HeldExecuted"), topic(policyIface, "HeldCancelled")], null, a]),
+        logsOf(account)(C.KeelLedger, [topic(ledgerIface, "Deposited"), a]),
+        C.ClaimDesk ? logsOf(account)(C.ClaimDesk, [topic(deskIface, "Claimed"), null, a]) : Promise.resolve([]),
       ]);
       const d = fusd.decimals;
       const out: Activity[] = [];
@@ -397,7 +406,7 @@ export function createChainData({ manifest, provider }: { manifest: any; provide
       for (const l of desk1) { const p = safeParse(deskIface, l); if (p) push(l, `Claimed ${fmt(p.args.amount, d)} fUSD (claim ${p.args.id})`); }
       if (C.KeelPools) {
         const ev = (n: string) => POOLS_IFACE.getEvent(n)!.topicHash;
-        const pl = await logs(C.KeelPools, [[ev("Swapped"), ev("LiquidityChanged")], a]);
+        const pl = await logsOf(account)(C.KeelPools, [[ev("Swapped"), ev("LiquidityChanged")], a]);
         const ps = await data.pools();
         for (const l of pl) {
           const p = safeParse(POOLS_IFACE, l);

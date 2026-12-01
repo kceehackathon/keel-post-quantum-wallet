@@ -10,9 +10,10 @@ export function useAction() {
   const [done, setDone] = useState<string | null>(null);
   async function run<T>(fn: () => Promise<T>, ok?: (r: T) => string | null): Promise<T | undefined> {
     setBusy(true); setError(null); setDone(null);
+    let doneText: string | null = null;
     try {
       const r = await fn();
-      setDone(ok ? ok(r) : null);
+      doneText = ok ? ok(r) : null;
       return r;
     } catch (e) {
       let x = explain(e);
@@ -23,8 +24,12 @@ export function useAction() {
       setError(x);
       return undefined;
     } finally {
-      setBusy(false);
-      await refresh().catch(() => {});
+      // Stay busy until the screen has re-read the chain (at most 20 s), so a finished action is never shown with
+      // the state from before it and its button cannot be pressed a second time by mistake. The "done" line appears
+      // in the same render as the fresh numbers and the free button.
+      const finish = () => { setDone(doneText); setBusy(false); };
+      await Promise.race([refresh(finish).catch(() => {}), new Promise((r) => setTimeout(r, 20_000))]);
+      finish();
     }
   }
   return { busy, error, done, run, setError, setDone };

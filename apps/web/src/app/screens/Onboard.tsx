@@ -130,12 +130,13 @@ export function Onboard() {
           {info?.safeAccount && info.sheetTip && <SafeAcceptance safe={info.safeAccount} account={app.address!} onState={setAcceptance} />}
           <div className="btn-row">
             <button className="btn" disabled={act.busy || waitingForSafe} onClick={() => act.run(() => app.openAndLogin())}>
-              {act.busy ? "Waiting…" : "Open and log in"}
+              {act.busy ? "Opening your account…" : "Open and log in"}
             </button>
             {(act.error?.code === "SafeKeyMissing" || waitingForSafe) && (
               <button className="btn secondary" disabled={act.busy} onClick={() => act.run(() => app.openAndLogin({ withSheet: false }))}>Open without the sheet for now</button>
             )}
           </div>
+          {act.busy && <p className="hint">Approve it in the Approver window, then wait here. This can take up to a minute; the page moves on by itself.</p>}
         </div>
       )}
       {step === 6 && act.error && (
