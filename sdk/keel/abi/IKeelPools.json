@@ -1,0 +1,709 @@
+{
+  "contractName": "IKeelPools",
+  "sourceName": "contracts/app/interfaces/IKeelPools.sol",
+  "abi": [
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "PoolId",
+          "name": "pool",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "addX",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "addU",
+          "type": "uint256"
+        }
+      ],
+      "name": "Folded",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "PoolId",
+          "name": "pool",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "add",
+          "type": "bool"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "lp",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amountX",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amountU",
+          "type": "uint256"
+        }
+      ],
+      "name": "LiquidityChanged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "PoolId",
+          "name": "pool",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "AssetId",
+          "name": "x",
+          "type": "uint8"
+        }
+      ],
+      "name": "PoolListed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "PoolId",
+          "name": "pool",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "buyX",
+          "type": "bool"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amountIn",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amountOut",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "enum SwapMode",
+          "name": "mode",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "anchorLossUsd",
+          "type": "uint256"
+        }
+      ],
+      "name": "Swapped",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "PoolId",
+          "name": "p",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint256",
+          "name": "maxX",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "maxU",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "minLP",
+          "type": "uint256"
+        },
+        {
+          "internalType": "enum SwapMode",
+          "name": "mode",
+          "type": "uint8"
+        }
+      ],
+      "name": "addLiquidity",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "lp",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amountX",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amountU",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "notionalUsd",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "PoolId",
+          "name": "p",
+          "type": "uint8"
+        }
+      ],
+      "name": "fold",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "PoolId",
+          "name": "p",
+          "type": "uint8"
+        },
+        {
+          "internalType": "bool",
+          "name": "sellX",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amountIn",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "minOut",
+          "type": "uint256"
+        }
+      ],
+      "name": "liquidationSale",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "amountOut",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "PoolId",
+          "name": "p",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint256",
+          "name": "lp",
+          "type": "uint256"
+        }
+      ],
+      "name": "liquidationUnwind",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "amountX",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amountU",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "AssetId",
+          "name": "x",
+          "type": "uint8"
+        }
+      ],
+      "name": "listPool",
+      "outputs": [
+        {
+          "internalType": "PoolId",
+          "name": "p",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "PoolId",
+          "name": "p",
+          "type": "uint8"
+        },
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "lpOf",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "lp",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "from",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        }
+      ],
+      "name": "moveLP",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "AssetId",
+          "name": "asset",
+          "type": "uint8"
+        }
+      ],
+      "name": "onLoss",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "PoolId",
+          "name": "p",
+          "type": "uint8"
+        }
+      ],
+      "name": "oracle",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "spotWad",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "twapWad",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "pOWad",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "low24Wad",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "high24Wad",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "kNow",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "k6h",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "kMin24",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct OracleView",
+          "name": "o",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "PoolId",
+          "name": "p",
+          "type": "uint8"
+        }
+      ],
+      "name": "poke",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "PoolId",
+          "name": "p",
+          "type": "uint8"
+        }
+      ],
+      "name": "pool",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "AssetId",
+              "name": "x",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint256",
+              "name": "curveX",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "curveU",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "lpTotal",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "sharesX",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "sharesU",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct PoolState",
+          "name": "s",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "poolCount",
+      "outputs": [
+        {
+          "internalType": "uint8",
+          "name": "n",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "PoolId",
+          "name": "p",
+          "type": "uint8"
+        }
+      ],
+      "name": "poolHolder",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "holder",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "AssetId",
+          "name": "x",
+          "type": "uint8"
+        }
+      ],
+      "name": "poolOf",
+      "outputs": [
+        {
+          "internalType": "PoolId",
+          "name": "p",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "PoolId",
+          "name": "p",
+          "type": "uint8"
+        },
+        {
+          "internalType": "bool",
+          "name": "buyX",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amountIn",
+          "type": "uint256"
+        }
+      ],
+      "name": "quote",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "amountOut",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "PoolId",
+          "name": "p",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint256",
+          "name": "lp",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "minX",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "minU",
+          "type": "uint256"
+        },
+        {
+          "internalType": "enum SwapMode",
+          "name": "mode",
+          "type": "uint8"
+        }
+      ],
+      "name": "removeLiquidity",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "amountX",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amountU",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "notionalUsd",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "PoolId",
+          "name": "p",
+          "type": "uint8"
+        },
+        {
+          "internalType": "bool",
+          "name": "buyX",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amountIn",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "minOut",
+          "type": "uint256"
+        },
+        {
+          "internalType": "enum SwapMode",
+          "name": "mode",
+          "type": "uint8"
+        }
+      ],
+      "name": "swap",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "amountOut",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "notionalUsd",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "anchorLossUsd",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct SwapResult",
+          "name": "r",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "PoolId",
+          "name": "p",
+          "type": "uint8"
+        },
+        {
+          "internalType": "address",
+          "name": "from",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "lp",
+          "type": "uint256"
+        }
+      ],
+      "name": "transferLP",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ]
+}

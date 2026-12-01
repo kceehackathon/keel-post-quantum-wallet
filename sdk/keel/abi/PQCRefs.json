@@ -1,0 +1,32 @@
+{
+  "contractName": "PQCRefs",
+  "sourceName": "contracts/app/lib/PQGate.sol",
+  "abi": [
+    {
+      "inputs": [],
+      "name": "PQC_KEY_STATUS",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "PQC_VERIFY",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ]
+}

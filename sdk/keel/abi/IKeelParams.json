@@ -1,0 +1,176 @@
+{
+  "contractName": "IKeelParams",
+  "sourceName": "contracts/app/interfaces/IKeelParams.sol",
+  "abi": [
+    {
+      "inputs": [],
+      "name": "defaultLimits",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint128",
+              "name": "eNewPerDayUsd",
+              "type": "uint128"
+            },
+            {
+              "internalType": "uint128",
+              "name": "ePayeePerDayUsd",
+              "type": "uint128"
+            },
+            {
+              "internalType": "uint128",
+              "name": "eSwapPerDayUsd",
+              "type": "uint128"
+            },
+            {
+              "internalType": "uint128",
+              "name": "eBorrowMaxUsd",
+              "type": "uint128"
+            },
+            {
+              "internalType": "uint128",
+              "name": "dailyTotalUsd",
+              "type": "uint128"
+            }
+          ],
+          "internalType": "struct Limits",
+          "name": "l",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "fusdUnit",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "unit",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "AssetId",
+          "name": "asset",
+          "type": "uint8"
+        }
+      ],
+      "name": "marketParams",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint16",
+              "name": "r1Bps",
+              "type": "uint16"
+            },
+            {
+              "internalType": "uint16",
+              "name": "uStarBps",
+              "type": "uint16"
+            },
+            {
+              "internalType": "uint32",
+              "name": "r2Bps",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint16",
+              "name": "reserveFactorBps",
+              "type": "uint16"
+            },
+            {
+              "internalType": "uint16",
+              "name": "cfBps",
+              "type": "uint16"
+            },
+            {
+              "internalType": "uint16",
+              "name": "ltBps",
+              "type": "uint16"
+            },
+            {
+              "internalType": "uint16",
+              "name": "ceilingBps",
+              "type": "uint16"
+            },
+            {
+              "internalType": "uint16",
+              "name": "borrowCapUBps",
+              "type": "uint16"
+            },
+            {
+              "internalType": "uint16",
+              "name": "bufferBps",
+              "type": "uint16"
+            },
+            {
+              "internalType": "bool",
+              "name": "collateralEnabled",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "borrowEnabled",
+              "type": "bool"
+            }
+          ],
+          "internalType": "struct MarketParams",
+          "name": "p",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "PoolId",
+          "name": "pool",
+          "type": "uint8"
+        }
+      ],
+      "name": "poolParams",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint16",
+              "name": "feeBps",
+              "type": "uint16"
+            },
+            {
+              "internalType": "uint16",
+              "name": "protocolFeeBps",
+              "type": "uint16"
+            },
+            {
+              "internalType": "uint16",
+              "name": "lpCfBps",
+              "type": "uint16"
+            },
+            {
+              "internalType": "uint16",
+              "name": "lpLtBps",
+              "type": "uint16"
+            }
+          ],
+          "internalType": "struct PoolParams",
+          "name": "p",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ]
+}

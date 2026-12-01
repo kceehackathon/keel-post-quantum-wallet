@@ -1,0 +1,16 @@
+{
+  "contractName": "ClearText",
+  "sourceName": "contracts/app/lib/ClearText.sol",
+  "abi": [
+    {
+      "inputs": [],
+      "name": "BadSymbol",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "TextTooLong",
+      "type": "error"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "contractName": "FixedPointMath",
+  "sourceName": "contracts/app/lib/FixedPointMath.sol",
+  "abi": [
+    {
+      "inputs": [],
+      "name": "ExpOverflow",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "LnWadUndefined",
+      "type": "error"
+    }
+  ]
+}

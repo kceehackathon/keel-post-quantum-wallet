@@ -1,0 +1,521 @@
+{
+  "contractName": "IKeelLens",
+  "sourceName": "contracts/app/interfaces/IKeelLens.sol",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "accountView",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "bool",
+              "name": "opened",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "closed",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint64",
+              "name": "sessionUntilBlock",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "frozenUntil",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "pinnedKeyHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bool",
+              "name": "chainKeyMatches",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint256[8]",
+              "name": "supply",
+              "type": "uint256[8]"
+            },
+            {
+              "internalType": "uint256[8]",
+              "name": "debt",
+              "type": "uint256[8]"
+            },
+            {
+              "internalType": "uint256[7]",
+              "name": "lpUnits",
+              "type": "uint256[7]"
+            },
+            {
+              "internalType": "uint16",
+              "name": "collateralMask",
+              "type": "uint16"
+            },
+            {
+              "internalType": "uint256",
+              "name": "balanceUsdMid",
+              "type": "uint256"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "uint256",
+                  "name": "hCfBps",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "hLtBps",
+                  "type": "uint256"
+                }
+              ],
+              "internalType": "struct Health",
+              "name": "health",
+              "type": "tuple"
+            },
+            {
+              "internalType": "uint256",
+              "name": "canBorrowUsd",
+              "type": "uint256"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "uint256",
+                  "name": "eNewDay",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "eNewMonth",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "ePayeeDay",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "ePayeeMonth",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "eSwapDay",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "eSwapMonth",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "eLossDay",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "eLossMonth",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "eBorrowLeft",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "qStrangerDay",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "totalDay",
+                  "type": "uint256"
+                }
+              ],
+              "internalType": "struct Allowances",
+              "name": "allowances",
+              "type": "tuple"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "uint128",
+                  "name": "eNewPerDayUsd",
+                  "type": "uint128"
+                },
+                {
+                  "internalType": "uint128",
+                  "name": "ePayeePerDayUsd",
+                  "type": "uint128"
+                },
+                {
+                  "internalType": "uint128",
+                  "name": "eSwapPerDayUsd",
+                  "type": "uint128"
+                },
+                {
+                  "internalType": "uint128",
+                  "name": "eBorrowMaxUsd",
+                  "type": "uint128"
+                },
+                {
+                  "internalType": "uint128",
+                  "name": "dailyTotalUsd",
+                  "type": "uint128"
+                }
+              ],
+              "internalType": "struct Limits",
+              "name": "limits",
+              "type": "tuple"
+            },
+            {
+              "internalType": "address",
+              "name": "safeAccount",
+              "type": "address"
+            },
+            {
+              "internalType": "uint8",
+              "name": "sheetUsesLeft",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint8",
+              "name": "guardianK",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint8",
+              "name": "guardianN",
+              "type": "uint8"
+            }
+          ],
+          "internalType": "struct AccountView",
+          "name": "v",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "AssetId",
+          "name": "x",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint256",
+          "name": "q",
+          "type": "uint256"
+        }
+      ],
+      "name": "exitValue",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "borrowRefUsd",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "liqRefUsd",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "offset",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "limit",
+          "type": "uint256"
+        }
+      ],
+      "name": "heldOf",
+      "outputs": [
+        {
+          "internalType": "uint256[]",
+          "name": "ids",
+          "type": "uint256[]"
+        },
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "internalType": "enum HeldKind",
+              "name": "kind",
+              "type": "uint8"
+            },
+            {
+              "internalType": "enum HeldState",
+              "name": "state",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint64",
+              "name": "queuedAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "readyAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "expiresAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "contentHash",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct HeldItem[]",
+          "name": "items",
+          "type": "tuple[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "AssetId",
+          "name": "asset",
+          "type": "uint8"
+        }
+      ],
+      "name": "marketView",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "cash",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "supplyShares",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "debtShares",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "supplyIndex",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "borrowIndex",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "reserve",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "lossFactor",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint64",
+              "name": "lastAccrual",
+              "type": "uint64"
+            }
+          ],
+          "internalType": "struct MarketState",
+          "name": "m",
+          "type": "tuple"
+        },
+        {
+          "internalType": "uint256",
+          "name": "supplyRateBps",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "borrowRateBps",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "PoolId",
+          "name": "p",
+          "type": "uint8"
+        }
+      ],
+      "name": "poolView",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "AssetId",
+              "name": "x",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint256",
+              "name": "curveX",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "curveU",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "lpTotal",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "sharesX",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "sharesU",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct PoolState",
+          "name": "s",
+          "type": "tuple"
+        },
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "spotWad",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "twapWad",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "pOWad",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "low24Wad",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "high24Wad",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "kNow",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "k6h",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "kMin24",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct OracleView",
+          "name": "o",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "walletKeyToday",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "toNewPeople",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "toPayees",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "swaps",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "borrow",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ]
+}

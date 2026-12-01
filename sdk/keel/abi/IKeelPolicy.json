@@ -1,0 +1,1064 @@
+{
+  "contractName": "IKeelPolicy",
+  "sourceName": "contracts/app/interfaces/IKeelPolicy.sol",
+  "abi": [
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "heldId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "enum HeldKind",
+          "name": "kind",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "readyAt",
+          "type": "uint64"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "expiresAt",
+          "type": "uint64"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes",
+          "name": "content",
+          "type": "bytes"
+        }
+      ],
+      "name": "Held",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "heldId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "enum Authority",
+          "name": "by",
+          "type": "uint8"
+        }
+      ],
+      "name": "HeldCancelled",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "heldId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "enum HeldKind",
+          "name": "kind",
+          "type": "uint8"
+        }
+      ],
+      "name": "HeldExecuted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "components": [
+            {
+              "internalType": "uint128",
+              "name": "eNewPerDayUsd",
+              "type": "uint128"
+            },
+            {
+              "internalType": "uint128",
+              "name": "ePayeePerDayUsd",
+              "type": "uint128"
+            },
+            {
+              "internalType": "uint128",
+              "name": "eSwapPerDayUsd",
+              "type": "uint128"
+            },
+            {
+              "internalType": "uint128",
+              "name": "eBorrowMaxUsd",
+              "type": "uint128"
+            },
+            {
+              "internalType": "uint128",
+              "name": "dailyTotalUsd",
+              "type": "uint128"
+            }
+          ],
+          "indexed": false,
+          "internalType": "struct Limits",
+          "name": "limits",
+          "type": "tuple"
+        }
+      ],
+      "name": "LimitsChanged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "payee",
+          "type": "address"
+        }
+      ],
+      "name": "PayeeRemoved",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "payee",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "activeAt",
+          "type": "uint64"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "sealedLabelRef",
+          "type": "bytes32"
+        }
+      ],
+      "name": "PayeeSaved",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "safeAccount",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "sheetTip",
+          "type": "bytes32"
+        }
+      ],
+      "name": "SafeAccountSet",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "increaseUsd",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "decreaseUsd",
+          "type": "uint256"
+        }
+      ],
+      "name": "adjustEDebt",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "allowancesOf",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "eNewDay",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "eNewMonth",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "ePayeeDay",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "ePayeeMonth",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "eSwapDay",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "eSwapMonth",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "eLossDay",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "eLossMonth",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "eBorrowLeft",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "qStrangerDay",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "totalDay",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct Allowances",
+          "name": "al",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "heldId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "enum Authority",
+          "name": "by",
+          "type": "uint8"
+        }
+      ],
+      "name": "cancel",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "internalType": "enum HeldKind",
+              "name": "kind",
+              "type": "uint8"
+            },
+            {
+              "internalType": "enum HeldState",
+              "name": "state",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint64",
+              "name": "queuedAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "readyAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "expiresAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "contentHash",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct HeldItem",
+          "name": "item",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "from",
+          "type": "address"
+        }
+      ],
+      "name": "clearOnMove",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "heldId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes",
+          "name": "content",
+          "type": "bytes"
+        }
+      ],
+      "name": "consume",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "internalType": "enum HeldKind",
+              "name": "kind",
+              "type": "uint8"
+            },
+            {
+              "internalType": "enum HeldState",
+              "name": "state",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint64",
+              "name": "queuedAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "readyAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "expiresAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "contentHash",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct HeldItem",
+          "name": "item",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "preimage",
+          "type": "bytes32"
+        }
+      ],
+      "name": "consumeSheet",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "safeAccount",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "eDebtOf",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "eDebtUsd",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "escrowHolder",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "holder",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "heldId",
+          "type": "uint256"
+        }
+      ],
+      "name": "escrowOf",
+      "outputs": [
+        {
+          "internalType": "AssetId",
+          "name": "asset",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint256",
+          "name": "shares",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "flagsOf",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "autoRepay",
+          "type": "bool"
+        },
+        {
+          "internalType": "address",
+          "name": "agent",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "heldId",
+          "type": "uint256"
+        }
+      ],
+      "name": "heldItem",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "internalType": "enum HeldKind",
+              "name": "kind",
+              "type": "uint8"
+            },
+            {
+              "internalType": "enum HeldState",
+              "name": "state",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint64",
+              "name": "queuedAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "readyAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "expiresAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "contentHash",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct HeldItem",
+          "name": "item",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "payee",
+          "type": "address"
+        }
+      ],
+      "name": "isActivePayee",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "active",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "limitsOf",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint128",
+              "name": "eNewPerDayUsd",
+              "type": "uint128"
+            },
+            {
+              "internalType": "uint128",
+              "name": "ePayeePerDayUsd",
+              "type": "uint128"
+            },
+            {
+              "internalType": "uint128",
+              "name": "eSwapPerDayUsd",
+              "type": "uint128"
+            },
+            {
+              "internalType": "uint128",
+              "name": "eBorrowMaxUsd",
+              "type": "uint128"
+            },
+            {
+              "internalType": "uint128",
+              "name": "dailyTotalUsd",
+              "type": "uint128"
+            }
+          ],
+          "internalType": "struct Limits",
+          "name": "l",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "payee",
+          "type": "address"
+        }
+      ],
+      "name": "payeeOf",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint64",
+              "name": "activeAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "rampEndsAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "sealedLabelRef",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct PayeeInfo",
+          "name": "info",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "enum HeldKind",
+          "name": "kind",
+          "type": "uint8"
+        },
+        {
+          "internalType": "bytes",
+          "name": "content",
+          "type": "bytes"
+        },
+        {
+          "internalType": "uint64",
+          "name": "delay",
+          "type": "uint64"
+        }
+      ],
+      "name": "queue",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "heldId",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "payee",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "sealedLabelRef",
+          "type": "bytes32"
+        }
+      ],
+      "name": "queuePayee",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "heldId",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "valueUsd",
+          "type": "uint256"
+        },
+        {
+          "internalType": "enum DestType",
+          "name": "dest",
+          "type": "uint8"
+        },
+        {
+          "internalType": "enum Authority",
+          "name": "by",
+          "type": "uint8"
+        },
+        {
+          "internalType": "bool",
+          "name": "allowHold",
+          "type": "bool"
+        }
+      ],
+      "name": "recordOutflow",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "hold",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "notionalUsd",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "anchorLossUsd",
+          "type": "uint256"
+        },
+        {
+          "internalType": "enum Authority",
+          "name": "by",
+          "type": "uint8"
+        }
+      ],
+      "name": "recordSwap",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "payee",
+          "type": "address"
+        }
+      ],
+      "name": "removePayee",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "agent",
+          "type": "address"
+        }
+      ],
+      "name": "setAgent",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "bool",
+          "name": "on",
+          "type": "bool"
+        }
+      ],
+      "name": "setAutoRepay",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "heldId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "AssetId",
+          "name": "asset",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint256",
+          "name": "shares",
+          "type": "uint256"
+        }
+      ],
+      "name": "setEscrow",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "components": [
+            {
+              "internalType": "uint128",
+              "name": "eNewPerDayUsd",
+              "type": "uint128"
+            },
+            {
+              "internalType": "uint128",
+              "name": "ePayeePerDayUsd",
+              "type": "uint128"
+            },
+            {
+              "internalType": "uint128",
+              "name": "eSwapPerDayUsd",
+              "type": "uint128"
+            },
+            {
+              "internalType": "uint128",
+              "name": "eBorrowMaxUsd",
+              "type": "uint128"
+            },
+            {
+              "internalType": "uint128",
+              "name": "dailyTotalUsd",
+              "type": "uint128"
+            }
+          ],
+          "internalType": "struct Limits",
+          "name": "l",
+          "type": "tuple"
+        },
+        {
+          "internalType": "bool",
+          "name": "raise",
+          "type": "bool"
+        }
+      ],
+      "name": "setLimits",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "heldId",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "safeAccount",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "sheetTip",
+          "type": "bytes32"
+        }
+      ],
+      "name": "setSafe",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "heldId",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "sheetOf",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "safeAccount",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "sheetTip",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint8",
+          "name": "usesLeft",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "useECancel",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ]
+}
