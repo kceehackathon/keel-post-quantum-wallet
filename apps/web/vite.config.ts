@@ -50,7 +50,8 @@ export default defineConfig(({ mode }) => {
     approver: { approve: resolve(here, "approve.html") },
   } as const;
   const input = mode === "app" ? pages.app : mode === "approver" ? pages.approver : { ...pages.app, ...pages.approver };
-  const outDir = mode === "app" ? "dist/app" : mode === "approver" ? "dist/approver" : "dist";
+  // On Vercel each project builds one document, so both use the host's default output folder (dist).
+  const outDir = process.env.VERCEL ? "dist" : mode === "app" ? "dist/app" : mode === "approver" ? "dist/approver" : "dist";
 
   return {
     root: here,
