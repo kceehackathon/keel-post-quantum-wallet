@@ -10,7 +10,7 @@ Written for the "Post-Quantum dApp" track of Build Before Q-Day (QoreChain Devel
 
 Current interface, shot on a local test chain. Every screen at desktop and phone width: [apps/web/docs/redesign/](apps/web/docs/redesign/).
 
-**Demo video (5 minutes):** https://youtu.be/ZOFhk8CSZZ8 is a walkthrough of the hosted app on Diana: it shows how each screen is used, step by step. The reasoning behind the design (what each key may do, the limits, what was and was not tested) is in this README and the documents it links.
+**Demo video (3 minutes):** https://youtu.be/oUB0eURnmh0 shows the hosted app in use on Diana. A longer walkthrough (5 minutes) goes through each screen step by step: https://youtu.be/ZOFhk8CSZZ8. The reasoning behind the design (what each key may do, the limits, what was and was not tested) is in this README and the documents it links.
 
 **Try it:** https://keel-wallet.vercel.app is this repository's web app built against the live `diana-m4` deployment. The Approver is served from a separate origin (https://keel-approver.vercel.app/approve.html) and opens as a second window, so allow pop-ups for the site and keep that window open. What a visitor needs to know first: a new account needs a little test QOR for fees; a deposit is credited only while our keeper script is running ([Run it](#run-it)); the first load reads the account's history from the chain and can take up to a minute.
 
