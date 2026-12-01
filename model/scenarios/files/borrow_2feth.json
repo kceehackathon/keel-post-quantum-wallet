@@ -1,0 +1,30 @@
+{
+  "name": "exit-value borrowing on the design pool (A5.6, A8.5): 2 fETH in 30 / 90,000 backs at most 2,812.50 (EQ); the wallet key stops at health 2.00 and 250",
+  "markets": ["fUSD", "fETH"],
+  "steps": [
+    { "type": "listPool", "asset": 1 },
+    { "type": "mint", "to": "lp0", "asset": 1, "amount": "30u" },
+    { "type": "mint", "to": "lp0", "asset": 0, "amount": "90000u" },
+    { "type": "mint", "to": "saver", "asset": 0, "amount": "200000u" },
+    { "type": "mint", "to": "bola", "asset": 1, "amount": "2u" },
+    { "type": "open", "account": "lp0" },
+    { "type": "open", "account": "saver" },
+    { "type": "open", "account": "bola" },
+    { "type": "deposit", "account": "lp0", "asset": 1, "amount": "30u" },
+    { "type": "deposit", "account": "lp0", "asset": 0, "amount": "90000u" },
+    { "type": "deposit", "account": "saver", "asset": 0, "amount": "200000u" },
+    { "type": "deposit", "account": "bola", "asset": 1, "amount": "2u" },
+    { "type": "addLiquidity", "account": "lp0", "by": "EQ", "pool": 0, "maxX": "30u", "maxU": "90000u" },
+    { "type": "setCollateral", "account": "bola", "by": "EQ", "asset": 1, "on": true },
+    { "type": "borrow", "account": "bola", "by": "EQ", "asset": 0, "amount": "100u", "expect": { "ok": false, "error": "PriceProtection" }, "note": "pool younger than 30 minutes" },
+    { "runFor": 93600, "every": 600 },
+    { "type": "startSession", "account": "bola", "untilBlock": 10080000 },
+    { "type": "borrow", "account": "bola", "by": "EQ", "asset": 0, "amount": "2812.51u", "expect": { "ok": false, "error": "Unhealthy" } },
+    { "type": "borrow", "account": "bola", "by": "E", "asset": 0, "amount": "251u", "expect": { "ok": false, "error": "LimitExceeded", "args": [5] } },
+    { "type": "borrow", "account": "bola", "by": "E", "asset": 0, "amount": "40u", "expect": { "ok": false, "error": "BadAmount" }, "note": "minimum debt 50" },
+    { "type": "borrow", "account": "bola", "by": "E", "asset": 0, "amount": "250u", "expect": { "ok": true } },
+    { "type": "borrow", "account": "bola", "by": "EQ", "asset": 0, "amount": "2562u", "expect": { "ok": true }, "note": "2,812 in total" },
+    { "type": "borrow", "account": "bola", "by": "EQ", "asset": 0, "amount": "1u", "expect": { "ok": false, "error": "Unhealthy" } },
+    { "type": "liquidate", "caller": "saver", "account": "bola", "debtAsset": 0, "coll": { "id": 1, "isPool": false }, "mode": "B", "expect": { "ok": false, "error": "NotLiquidatable" } }
+  ]
+}

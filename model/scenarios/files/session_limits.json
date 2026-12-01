@@ -1,0 +1,28 @@
+{
+  "name": "wallet-key session limits (A6.3, A13 row 2): the 101st fUSD to new people is refused, outside needs a payee",
+  "markets": ["fUSD", "fETH"],
+  "steps": [
+    { "type": "mint", "to": "ada", "asset": 0, "amount": "5000u" },
+    { "type": "open", "account": "ada" },
+    { "type": "open", "account": "bola" },
+    { "type": "deposit", "account": "ada", "asset": 0, "amount": "5000u" },
+    { "type": "send", "account": "ada", "by": "E", "to": "bola", "asset": 0, "amount": "10u", "expect": { "ok": false, "error": "NoSession" }, "note": "logged out: 0" },
+    { "type": "startSession", "account": "ada", "untilBlock": 10017000, "expect": { "ok": true } },
+    { "type": "send", "account": "ada", "by": "E", "to": "bola", "asset": 0, "amount": "60u", "expect": { "ok": true } },
+    { "type": "send", "account": "ada", "by": "E", "to": "outsider", "asset": 0, "amount": "40u", "expect": { "ok": true }, "note": "claimable to an address without an account" },
+    { "type": "send", "account": "ada", "by": "E", "to": "bola", "asset": 0, "amount": "1", "expect": { "ok": false, "error": "LimitExceeded", "args": [1] }, "note": "101st" },
+    { "type": "withdraw", "account": "ada", "by": "E", "to": "outsider", "asset": 0, "amount": "1u", "dest": "NEW", "expect": { "ok": false, "error": "OutsideNeedsPayee" } },
+    { "type": "createLink", "account": "ada", "by": "E", "asset": 0, "amount": "1u", "secret": "x", "expect": { "ok": false, "error": "LimitExceeded", "args": [1] } },
+    { "type": "send", "account": "ada", "by": "EQ", "to": "bola", "asset": 0, "amount": "1000u", "expect": { "ok": true }, "note": "strong key: 1,000 instant" },
+    { "type": "send", "account": "ada", "by": "EQ", "to": "bola", "asset": 0, "amount": "1u", "expect": { "ok": true }, "note": "over qStranger: held 24 h, not refused" },
+    { "type": "advance", "seconds": 86000 },
+    { "type": "execute", "heldId": 0, "expect": { "ok": false, "error": "HeldNotExecutable" }, "note": "not ready" },
+    { "type": "advance", "seconds": 400 },
+    { "type": "execute", "heldId": 0, "expect": { "ok": true } },
+    { "type": "advance", "seconds": 3600 },
+    { "type": "send", "account": "ada", "by": "E", "to": "bola", "asset": 0, "amount": "1", "expect": { "ok": false, "error": "NoSession" }, "note": "session (17,280 blocks) has ended" },
+    { "type": "freeze", "account": "ada", "expect": { "ok": true } },
+    { "type": "startSession", "account": "ada", "untilBlock": 10080000, "expect": { "ok": false, "error": "AccountFrozen" } },
+    { "type": "repay", "account": "ada", "asset": 0, "amount": "1u", "expect": { "ok": true }, "note": "repay works while frozen (nothing owed)" }
+  ]
+}
