@@ -12,7 +12,7 @@ Current interface, shot on a local test chain. Every screen at desktop and phone
 
 **Demo video (3 minutes):** https://youtu.be/oUB0eURnmh0 shows the hosted app in use on Diana. A longer walkthrough (5 minutes) goes through each screen step by step: https://youtu.be/ZOFhk8CSZZ8. The reasoning behind the design (what each key may do, the limits, what was and was not tested) is in this README and the documents it links.
 
-**Try it:** https://keel-wallet.vercel.app is this repository's web app built against the live `diana-m4` deployment. The Approver is served from a separate origin (https://keel-approver.vercel.app/approve.html) and opens as a second window, so allow pop-ups for the site and keep that window open. What a visitor needs to know first: a new account needs a little test QOR for fees; a deposit is credited only while our keeper script is running ([Run it](#run-it)); the first load reads the account's history from the chain and can take up to a minute.
+**Try it:** https://keel-wallet.vercel.app is this repository's web app built against the live `diana-m4` deployment. The Approver is served from a separate origin (https://keel-approver.vercel.app/approve.html) and opens as a second window, so allow pop-ups for the site and keep that window open. What a visitor needs to know first: a new account needs a little test QOR for fees; a deposit is credited by a keeper job that GitHub Actions runs about every 5 minutes, so it can show "waiting" for 5 to 15 minutes ([Run it](#run-it)); the first load reads the account's history from the chain and can take up to a minute.
 
 ## How Keel works, in pictures
 
@@ -209,7 +209,7 @@ Contract comments still use internal milestone labels from development; source i
 | Feature | Status on `diana-m4` | Evidence |
 |---|---|---|
 | Open account, Approver key registered on chain and pinned, log in and out (scoped window plus session, one approval) | Run live | [docs/LIVE_APP_RUN.md](docs/LIVE_APP_RUN.md) steps 4 to 6, 29 |
-| Deposit by address; credit | Run live. Crediting is done by a keeper script our team runs; without it deposits stay "waiting" | step 7 |
+| Deposit by address; credit | Run live. Crediting is done by a keeper script, run on a schedule by GitHub Actions ([.github/workflows/keeper.yml](.github/workflows/keeper.yml)); until it runs a deposit stays "waiting" | step 7 |
 | Send with the everyday key within limits; withdrawal refused for the everyday key, done with the Approver | Run live | steps 8 to 10 |
 | 24-hour hold of a large send, cancel | Hold run live; the 24 hours elapsing was not run on Diana (tested locally) | step 11 |
 | Pay links, claim in a second browser profile | Run live | steps 12, 19 |
@@ -251,7 +251,7 @@ Bounds at the default limits (fUSD): everyday key logged out 0; logged in at mos
 - **A stolen recovery sheet is a total loss.**
 - **Liquidation depends on pool liquidity.** With only the pool-sale path, liquidations wait while a sale fails its price floor, and bad debt can grow (FORMAL_SAFETY C2).
 - **Borrowing has not been exercised end to end on the live deployment.**
-- **Testnet only, our own test tokens.** `pqcVerify` works only on the testnet today; QoreChain's validators and consensus are trusted. Deposits are credited by a keeper script and fees by a test faucet script that our team runs.
+- **Testnet only, our own test tokens.** `pqcVerify` works only on the testnet today; QoreChain's validators and consensus are trusted. Deposits are credited by a keeper script that a scheduled GitHub Actions job runs (if that job stops, deposits wait); test fees come from a faucet script that our team runs by hand.
 
 Security reports: [SECURITY.md](SECURITY.md).
 
@@ -280,7 +280,7 @@ The counterexample and sealed-deployment command passed (11 tests, about 3 minut
 cd apps/web && VITE_KEEL_NETWORK=diana-m4 npx vite build && npx vite preview --port 4173
 ```
 
-Crediting a deposit and the fee faucet are scripts in `scripts/keeper/` that need the team's funded test account, so a visitor's deposit will show "waiting" unless the keeper is running. `scripts/keeper/poke.mjs` (also run by us, about hourly) advances each pool's slow reference price when nobody has traded; anyone may call the same two functions. The scripted full run is [apps/web/scripts/diana-walkthrough.mjs](apps/web/scripts/diana-walkthrough.mjs) ([apps/web/README.md](apps/web/README.md), [docs/LIVE_APP_RUN.md](docs/LIVE_APP_RUN.md) "Run it again").
+Crediting a deposit is done by `scripts/keeper/keeper.mjs`, and `scripts/keeper/poke.mjs` advances each pool's slow reference price about hourly when nobody has traded. Both are run by a scheduled GitHub Actions job ([.github/workflows/keeper.yml](.github/workflows/keeper.yml)) from throwaway testnet accounts held as repository secrets, so nobody's computer has to be on; GitHub often starts scheduled runs late, so a deposit can show "waiting" for 5 to 15 minutes. The functions they call are open to anyone. The fee faucet (`scripts/keeper/faucet.mjs`) is still run by hand with the team's funded test account. The scripted full run is [apps/web/scripts/diana-walkthrough.mjs](apps/web/scripts/diana-walkthrough.mjs) ([apps/web/README.md](apps/web/README.md), [docs/LIVE_APP_RUN.md](docs/LIVE_APP_RUN.md) "Run it again").
 
 ## Repository map
 

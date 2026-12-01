@@ -212,4 +212,4 @@ the SDK's `DirectTransport`, the same messages the browser's `postMessage` carri
 ## Not done yet
 
 * Guardians, key adoption and request money are not built. Swap and earn and the Borrowing screen (limit, room left, raise and cancel) run against `diana-m4`; a real loan, repayment and liquidation were not exercised on Diana (`docs/LIVE_APP_RUN.md`), and the web app has no borrow or repay form.
-* On Diana the deposit keeper and the test fee/fUSD faucet are scripts outside this app (`scripts/keeper/`).
+* On Diana the deposit keeper and the test fee/fUSD faucet are scripts outside this app (`scripts/keeper/`). The keeper and the pool refresh run on a schedule in GitHub Actions (`.github/workflows/keeper.yml`); the faucet is run by hand.
