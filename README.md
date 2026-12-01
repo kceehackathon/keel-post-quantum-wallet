@@ -14,6 +14,152 @@ Current interface, shot on a local test chain. Every screen at desktop and phone
 
 **Try it:** https://keel-wallet.vercel.app is this repository's web app built against the live `diana-m4` deployment. The Approver is served from a separate origin (https://keel-approver.vercel.app/approve.html) and opens as a second window, so allow pop-ups for the site and keep that window open. What a visitor needs to know first: a new account needs a little test QOR for fees; a deposit is credited only while our keeper script is running ([Run it](#run-it)); the first load reads the account's history from the chain and can take up to a minute.
 
+## How Keel works, in pictures
+
+The demo video starts on the home screen of an account that is already set up and logged in. These diagrams show the whole system, including what happens before that point. Every number is a default from [docs/LIMITS.md](docs/LIMITS.md).
+
+### 1. The parts
+
+```mermaid
+flowchart LR
+  subgraph B["Your browser"]
+    direction TB
+    APP["Keel app<br/>keel-wallet.vercel.app<br/>holds the everyday wallet key (ECDSA)"]
+    APR["Approver window<br/>keel-approver.vercel.app<br/>holds the ML-DSA-87 key,<br/>encrypted under a passphrase"]
+    APP -- "request: please approve this call" --> APR
+    APR -- "ML-DSA-87 signature, or a refusal" --> APP
+  end
+
+  subgraph Q["QoreChain Diana testnet"]
+    direction TB
+    ADM["Chain admission<br/>login window: lets the wallet key reach<br/>only KeelAccounts and ClaimDesk"]
+    REG["PQC key registry<br/>pqcKeyStatus precompile"]
+    VER["Signature check<br/>pqcVerify precompile"]
+    subgraph K["Keel contracts (sealed, no admin)"]
+      direction TB
+      ACC["KeelAccounts<br/>entry point for every action"]
+      REN["KeelRender<br/>writes the text that gets signed"]
+      POL["KeelPolicy<br/>limits, holds, saved payees"]
+      LED["KeelLedger<br/>balances"]
+      MOD["KeelPools and KeelCredit<br/>swap, earn, borrowing"]
+      DESK["ClaimDesk and DepositBox<br/>pay links, deposits by address"]
+      ACC --> REN
+      ACC --> POL
+      ACC --> LED
+      ACC --> MOD
+      ACC --> DESK
+    end
+    ADM --> ACC
+    ACC -- "is this signature valid for this text?" --> VER
+    ACC -- "which key did this account register?" --> REG
+  end
+
+  APP -- "transactions signed by the wallet key" --> ADM
+  APR -. "reads the signing text from the contract<br/>(never from the app page)" .-> REN
+  KEEPER["Helper scripts run by the team<br/>credit deposits, refresh pool prices"] --> DESK
+```
+
+Two keys, two windows, two web addresses. The app page can only *ask* the Approver for a signature. The Approver fetches the text to sign from the contract itself, so a tampered app page cannot show you one thing and have you sign another.
+
+### 2. Setting up an account (the part the video skips)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor U as You
+  participant A as Keel app
+  participant P as Approver window
+  participant C as QoreChain Diana
+  participant K as Keel contracts
+
+  U->>A: Make this browser's wallet key
+  U->>P: Create the Approver key and choose a passphrase
+  Note over P: ML-DSA-87 key, stored encrypted. You save a backup.
+  U->>A: Add a little test QOR for fees
+  A->>P: Ask for proof that you hold the Approver key
+  P-->>A: Proof of possession (ML-DSA-87 signature)
+  A->>C: Register the Approver key for this account
+  Note over C: From now on the chain knows which ML-DSA-87 key belongs to the account
+  P-->>U: Show the 24 words of the recovery sheet, then test you on them
+  Note over U,K: The words lead to a second "safe account" that must itself accept the role
+  A->>P: Ask to open the account and log in
+  P->>K: Read the text to sign from the contract
+  P-->>U: Show the text in plain words
+  U->>P: Approve
+  P-->>A: Signature
+  A->>C: Open the login window (only Keel's two contracts are allowed)
+  A->>K: Open the account and start a session
+  K->>C: Check the signature (pqcVerify) and pin the registered key (pqcKeyStatus)
+  K-->>A: Account open, logged in. The video starts here.
+```
+
+| 1. Wallet key | 2. Approver key | 4. Register on chain |
+|---|---|---|
+| [![Step 1](apps/web/docs/redesign/desktop/01-onboard-1-wallet-key.png)](apps/web/docs/redesign/desktop/01-onboard-1-wallet-key.png) | [![Step 2](apps/web/docs/redesign/desktop/30-approver-create-key.png)](apps/web/docs/redesign/desktop/30-approver-create-key.png) | [![Step 4](apps/web/docs/redesign/desktop/33-approver-request-register.png)](apps/web/docs/redesign/desktop/33-approver-request-register.png) |
+
+| 5. Recovery sheet | 6. Open and log in | The approval for step 6 |
+|---|---|---|
+| [![Step 5](apps/web/docs/redesign/desktop/34-approver-sheet-words.png)](apps/web/docs/redesign/desktop/34-approver-sheet-words.png) | [![Step 6](apps/web/docs/redesign/desktop/06-onboard-6-open-and-log-in.png)](apps/web/docs/redesign/desktop/06-onboard-6-open-and-log-in.png) | [![Approval](apps/web/docs/redesign/desktop/36-approver-request-open-login.png)](apps/web/docs/redesign/desktop/36-approver-request-open-login.png) |
+
+Screens shot on a local test chain; the recovery words shown belong to a throwaway test account.
+
+### 3. What happens when you send money
+
+```mermaid
+flowchart TD
+  S["You press Send"] --> L{"Logged in?"}
+  L -- "No" --> R0["Refused. Logged out, the chain itself<br/>turns the wallet key's transactions away"]
+  L -- "Yes" --> W{"Inside the wallet key's<br/>daily allowance?<br/>100 to new people,<br/>500 to saved payees"}
+  W -- "Yes" --> OK1["Sent at once<br/>with the wallet key alone"]
+  W -- "No" --> AP["The Approver window shows<br/>the contract's own text"]
+  AP --> D{"You approve?"}
+  D -- "No" --> R1["Nothing happens"]
+  D -- "Yes" --> V["The contract rebuilds the same text and<br/>asks pqcVerify to check the signature"]
+  V --> Q{"Within the Approver's instant allowance?<br/>1,000 a day to addresses not saved,<br/>2,000 a day to a payee in its first 7 days"}
+  Q -- "Yes" --> OK2["Sent at once"]
+  Q -- "No" --> H["Held for 24 hours.<br/>You can cancel it at any time before it runs"]
+  H --> OK3["Runs after the wait if nobody cancelled"]
+```
+
+Withdrawing out of Keel works the same way, with one stricter rule: the wallet key alone can withdraw only to a saved payee. To any other address the contract refuses it and the Approver is needed.
+
+### 4. One approval, step by step
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor U as You
+  participant A as Keel app
+  participant P as Approver window
+  participant K as KeelAccounts
+  participant V as pqcVerify precompile
+
+  A->>P: Request: this call, for this account
+  P->>K: render(account, call), read straight from the chain
+  K-->>P: The text, for example "KEEL v1 WITHDRAW" with amount, address, nonce, deadline
+  Note over P: The Approver also builds the text itself and refuses if the two differ
+  P-->>U: Show the text
+  U->>P: Approve (passphrase if the Approver is locked)
+  P-->>A: ML-DSA-87 signature over exactly that text
+  A->>K: Send the call with the signature
+  K->>K: Build the text again from the call it received
+  K->>V: Is this signature valid for this text and the pinned key?
+  V-->>K: Yes or no
+  Note over K: Anything other than a clean "yes" stops the action
+  K-->>A: Done, or refused with a reason
+```
+
+### 5. What a thief gets
+
+| The thief has | What they can do | What stops them |
+|---|---|---|
+| The wallet key, while you are logged out | Nothing through Keel: 0 | The chain refuses the transactions at admission (measured on Diana) |
+| The wallet key, while you are logged in | At most 110 fUSD a day and 550 per 30 days, and they can freeze the account or log you out | The daily allowance in `KeelPolicy` |
+| Both keys | At most 1,110 fUSD in the first 24 hours (1,600 if a price manipulation was already in place for a day), for an account that never raised its borrow limit | Larger sends wait 24 hours and you can cancel them. After 24 hours there is no fixed bound: what nobody cancels leaves |
+| The recovery sheet | Everything | Nothing. Keep the 24 words offline |
+
+The app's "Thief view" page runs the first two rows as real attacks against your own account so you can watch the result. Full attacker list: [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
+
 ## Quick start
 
 Requires Node 24 and npm 11.
