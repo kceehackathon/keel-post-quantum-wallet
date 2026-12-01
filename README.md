@@ -10,6 +10,8 @@ Written for the "Post-Quantum dApp" track of Build Before Q-Day (QoreChain Devel
 
 Current interface, shot on a local test chain. Every screen at desktop and phone width: [apps/web/docs/redesign/](apps/web/docs/redesign/).
 
+**Try it:** https://keel-wallet.vercel.app is this repository's web app built against the live `diana-m4` deployment. The Approver is served from a separate origin (https://keel-approver.vercel.app/approve.html) and opens as a second window, so allow pop-ups for the site and keep that window open. What a visitor needs to know first: a new account needs a little test QOR for fees; a deposit is credited only while our keeper script is running ([Run it](#run-it)); the first load reads the account's history from the chain and can take up to a minute.
+
 ## Quick start
 
 Requires Node 24 and npm 11.
@@ -122,13 +124,15 @@ The counterexample and sealed-deployment command passed (11 tests, about 3 minut
 
 **The web app on a local chain:** see [Quick start](#quick-start) and [apps/web/README.md](apps/web/README.md).
 
-**The web app against `diana-m4`** (needs network access; a new account needs a little test QOR for fees):
+**The hosted build:** https://keel-wallet.vercel.app (app) and https://keel-approver.vercel.app/approve.html (Approver) are two Vercel projects built from this repository's `main` branch with `npm run build:app` and `npm run build:approver`, each pinned to the other's origin ([apps/web/README.md](apps/web/README.md) "Hosting"). Allow pop-ups: the Approver opens as its own window.
+
+**The same build on your machine against `diana-m4`** (needs network access; a new account needs a little test QOR for fees):
 
 ```sh
 cd apps/web && VITE_KEEL_NETWORK=diana-m4 npx vite build && npx vite preview --port 4173
 ```
 
-Crediting a deposit and the fee faucet are scripts in `scripts/keeper/` that need the team's funded test account, so a visitor's deposit will show "waiting" unless the keeper is running. The scripted full run is [apps/web/scripts/diana-walkthrough.mjs](apps/web/scripts/diana-walkthrough.mjs) ([apps/web/README.md](apps/web/README.md), [docs/LIVE_APP_RUN.md](docs/LIVE_APP_RUN.md) "Run it again").
+Crediting a deposit and the fee faucet are scripts in `scripts/keeper/` that need the team's funded test account, so a visitor's deposit will show "waiting" unless the keeper is running. `scripts/keeper/poke.mjs` (also run by us, about hourly) advances each pool's slow reference price when nobody has traded; anyone may call the same two functions. The scripted full run is [apps/web/scripts/diana-walkthrough.mjs](apps/web/scripts/diana-walkthrough.mjs) ([apps/web/README.md](apps/web/README.md), [docs/LIVE_APP_RUN.md](docs/LIVE_APP_RUN.md) "Run it again").
 
 ## Repository map
 

@@ -168,6 +168,13 @@ VITE_KEEL_NETWORK=diana-m4 VITE_APPROVER_ORIGIN=https://approve.keel.example npm
 `http://127.0.0.1:4174`). With `VITE_APPROVER_ORIGIN` set, the app uses the SDK's `CrossOriginTransport`; both sides
 pin each other's origin. Default (unset) is the same origin, for local development.
 
+**The hosted pair.** https://keel-wallet.vercel.app (app) and https://keel-approver.vercel.app/approve.html (Approver)
+are two Vercel projects on this repository, both with Root Directory `apps/web`. The app project builds with
+`npm run build:app` and `VITE_APPROVER_ORIGIN=https://keel-approver.vercel.app`; the Approver project builds with
+`npm run build:approver` and `VITE_APP_ORIGINS=https://keel-wallet.vercel.app`; both set `VITE_KEEL_NETWORK=diana-m4`.
+On Vercel either build writes to `dist` (the host's default output folder) instead of `dist/app` or `dist/approver`.
+The Approver origin serves only `approve.html`, so its root address answers 404.
+
 **Honest limitation of the single-origin build.** When the app and the Approver share an origin, any script that runs
 on the app page (a compromised dependency, an XSS bug) can open the Approver's IndexedDB and, while the Approver is
 unlocked, reach its memory: the "both keys" case of ARCHITECTURE A3.6. The Safety page says this whenever the build is
