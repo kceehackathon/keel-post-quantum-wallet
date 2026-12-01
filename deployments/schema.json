@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://keel.invalid/schemas/deployment.json",
+  "title": "Keel deployment manifest",
+  "description": "deployments/<network>.json, written by scripts/deploy and read by sdk/keel/deployments.js and the web app. Addresses of modules that a milestone does not deploy are omitted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["network", "chainId", "milestone", "deployer", "contracts", "tokens", "windowTargets", "buildHash", "deployedAt"],
+  "properties": {
+    "network": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "e.g. local, diana" },
+    "chainId": { "type": "integer", "enum": [9800, 31337], "description": "Diana 9800 or the local Hardhat chain 31337 (the constructors refuse anything else)" },
+    "milestone": { "type": "string", "pattern": "^M[0-5]$" },
+    "deployer": { "$ref": "#/$defs/address" },
+    "contracts": {
+      "type": "object",
+      "description": "Deployed Keel contracts by name.",
+      "propertyNames": { "pattern": "^[A-Z][A-Za-z0-9]*$" },
+      "additionalProperties": { "$ref": "#/$defs/address" },
+      "required": ["KeelAccounts", "KeelLedger", "KeelRender", "KeelPolicy", "KeelParams"]
+    },
+    "tokens": {
+      "type": "object",
+      "description": "Listed tokens by printed symbol (fUSD, fETH, fBTC, WQOR).",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["address", "decimals"],
+        "properties": {
+          "address": { "$ref": "#/$defs/address" },
+          "decimals": { "type": "integer", "minimum": 0, "maximum": 36 },
+          "assetId": { "type": "integer", "minimum": 0, "maximum": 255 }
+        }
+      },
+      "required": ["fUSD"]
+    },
+    "windowTargets": {
+      "type": "array",
+      "description": "Exactly the contracts a user's scoped EVM window lists (ARCHITECTURE 2.2), lowercase, no duplicates, no extras.",
+      "items": { "$ref": "#/$defs/lowercaseAddress" },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "buildHash": { "type": "string", "pattern": "^0x[0-9a-f]{64}$", "description": "keccak256 over the deployed runtime code of every listed contract, in name order" },
+    "deployedAt": { "type": "string", "format": "date-time" },
+    "txHashes": {
+      "type": "object",
+      "description": "Creation transaction per contract name (optional).",
+      "additionalProperties": { "type": "string", "pattern": "^0x[0-9a-fA-F]{64}$" }
+    },
+    "explorer": { "type": "string", "description": "Explorer base URL (optional)." },
+    "pools": {"type":"array","description":"Listed pools (M2+): pool id, the volatile asset symbol and its asset id.","items":{"type":"object","additionalProperties":false,"required":["id","asset","assetId"],"properties":{"id":{"type":"integer","minimum":0},"asset":{"type":"string"},"assetId":{"type":"integer","minimum":0,"maximum":255}}}},
+    "constructorArgs": {"type":"object","description":"Constructor arguments per contract (optional, M4 full deployment). Values are addresses and numbers; KeelAccounts is an object with named fields and a pointer to the known-answer vector."},
+    "sealed": {"type":"object","description":"KeelLedger.seal (optional, M4 full deployment): whether the deployment is sealed (after it no address has special powers and no parameter can change), and the seal transaction.","additionalProperties":false,"properties":{"sealed":{"type":"boolean"},"tx":{"type":["string","null"]},"block":{"type":["integer","null"]}}},
+    "admin": {"type":"object","description":"LEGACY (manifests written before AdminQuorum and PriceBrake were deleted): the governance set at that deployment.","additionalProperties":false,"properties":{"quorum":{"type":"string"},"members":{"type":"array","items":{"type":"object"}},"brake":{"type":"string"},"reporters":{"type":"array","items":{"$ref":"#/$defs/address"}},"tripwireNumsKeyHash":{"type":"string","pattern":"^0x[0-9a-f]{64}$"},"handedOver":{"type":"boolean"}}},
+    "stages": {"type":"object","description":"Which stages of the full deployment have run (optional).","additionalProperties":false,"properties":{"core":{"type":"boolean"},"seedLiquidity":{"type":"boolean"},"sealed":{"type":"boolean"},"handover":{"type":"boolean","description":"LEGACY (before the seal replaced the handover)"}}},
+    "gas": {"type":"object","description":"Gas used by the deployment (optional): total, transaction count, largest single tx, fee in wei and per step.","additionalProperties":false,"properties":{"total":{"type":"string"},"transactions":{"type":"integer"},"maxSingleTx":{"type":"string"},"feeWei":{"type":"string"},"perStep":{"type":"object"}}}
+  },
+  "$defs": {
+    "address": { "type": "string", "pattern": "^0x[0-9a-fA-F]{40}$" },
+    "lowercaseAddress": { "type": "string", "pattern": "^0x[0-9a-f]{40}$" }
+  }
+}

@@ -1,0 +1,117 @@
+[
+  {
+    "at": "2026-11-28T18:09:38.937Z",
+    "devBefore": "49766755",
+    "accounts": {
+      "victim": {
+        "evm": "0x0502Bff4ff4eBdC548A8De8FD17d794F5fd64108",
+        "qor": "qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk",
+        "before": "0",
+        "fund": {
+          "label": "fund victim",
+          "from": "qor16cjld0dve8x85xu555s6wtayj8z6fdvmadjsj5",
+          "messages": [
+            "/cosmos.bank.v1beta1.MsgSend"
+          ],
+          "hybrid": true,
+          "sequence": "3",
+          "simulate": {
+            "ok": true,
+            "gas_used": "201236"
+          },
+          "gasLimit": 261607,
+          "feeUqor": "39242",
+          "broadcast": {
+            "code": 0,
+            "codespace": "",
+            "txhash": "69068D414DF9F6EAC45EDE285135E223E34D9669C44001AF9121CFF594A87873",
+            "raw_log": ""
+          },
+          "result": {
+            "code": 0,
+            "codespace": "",
+            "height": "10923814",
+            "gas_used": "201171",
+            "gas_wanted": "261607",
+            "raw_log": ""
+          },
+          "chargedUqor": "2039242"
+        },
+        "register": {
+          "label": "register",
+          "from": "qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk",
+          "messages": [
+            "/qorechain.pqc.v1.MsgRegisterPQCKeyV2"
+          ],
+          "hybrid": false,
+          "sequence": "0",
+          "simulate": {
+            "ok": true,
+            "gas_used": "299331"
+          },
+          "gasLimit": 389131,
+          "feeUqor": "58370",
+          "broadcast": {
+            "code": 0,
+            "codespace": "",
+            "txhash": "B0185FA8F5C2A0895ABB844A0ED3988101F336F7AE663E45759FDEC0BD8CA703",
+            "raw_log": ""
+          },
+          "result": {
+            "code": 0,
+            "codespace": "",
+            "height": "10923818",
+            "gas_used": "299281",
+            "gas_wanted": "389131",
+            "raw_log": ""
+          },
+          "chargedUqor": "58370"
+        },
+        "after": "1941630",
+        "pqc": {
+          "key_type": "hybrid",
+          "possession_proven": true,
+          "created_at_height": "10923818"
+        }
+      },
+      "unreg": {
+        "evm": "0xfEf552DD14e8fCA9C4fc500D756afff2C2f1244D",
+        "qor": "qor1lm649hg5ar72n38u2qxh26hl7tp0zfzdrsnn0p",
+        "before": "0",
+        "fund": {
+          "label": "fund unreg",
+          "from": "qor16cjld0dve8x85xu555s6wtayj8z6fdvmadjsj5",
+          "messages": [
+            "/cosmos.bank.v1beta1.MsgSend"
+          ],
+          "hybrid": true,
+          "sequence": "4",
+          "simulate": {
+            "ok": true,
+            "gas_used": "201181"
+          },
+          "gasLimit": 261536,
+          "feeUqor": "39231",
+          "broadcast": {
+            "code": 0,
+            "codespace": "",
+            "txhash": "E71482437E206D7F699C74E0CF83D39849C7E50438F99C21BDB235F7018AC37C",
+            "raw_log": ""
+          },
+          "result": {
+            "code": 0,
+            "codespace": "",
+            "height": "10923821",
+            "gas_used": "201131",
+            "gas_wanted": "261536",
+            "raw_log": ""
+          },
+          "chargedUqor": "539231"
+        },
+        "after": "500000",
+        "pqc": null
+      }
+    },
+    "devAfter": "47188282"
+  }
+]

@@ -1,0 +1,266 @@
+[
+  {
+    "at": "2026-11-28T22:43:53.876Z",
+    "manifest": "deployments/diana-m1.json",
+    "KeelAccounts": "0xE3131a34a208a103C9aad7f5B0EA0a8a3ad5D962",
+    "account": "0xd625f6BdACc9cc7A1b94A521A72FA491C5A4B59b",
+    "steps": [
+      {
+        "step": 0,
+        "what": "KeelAccounts runtime code contains the full 20-byte 0x...0a01 and 0x...0a02",
+        "result": "PASS",
+        "contract": "KeelAccounts",
+        "runtimeBytes": 22570,
+        "contains_0x0a01_20byte": true,
+        "contains_0x0a02_20byte": true,
+        "codeKeccak": "0x60f34d1962f80f3f80c9318740c0a3c02b4e2e1472acb8fc66aa9458b27ca429"
+      },
+      {
+        "step": "1w",
+        "what": "open window UNSCOPED",
+        "result": "committed",
+        "cosmosTx": "47A3D508FD42AB1456651C9FF9039FFB988F9CC4E3E1FE0E06F012F2E55453F5",
+        "height": "10935195",
+        "gasUsed": "187300",
+        "feeUqor": "36541",
+        "window": {
+          "live": true,
+          "opened": "10935195",
+          "expiry": "10936395",
+          "max_txs": "4",
+          "used_txs": "0",
+          "remaining_txs": "4",
+          "max_value": "1000000",
+          "used_value": "0",
+          "remaining_value": "1000000",
+          "allowed_targets": [],
+          "native_only": false
+        }
+      },
+      {
+        "step": 1,
+        "what": "test-fUSD faucet: mint 100 fUSD to the deposit box 0x1e8a1E240b5E8A464A8E74a6a18CF25d37eD2B44",
+        "expected": "success",
+        "result": "PASS (status 1)",
+        "tx": "0x8646b1af0a1b4d6f3f8963b8d85b5c5b568d9401f80f2b1249b8e28cd56bf435",
+        "block": 10935199,
+        "gasUsed": "51416",
+        "gasLimit": "59129",
+        "estimate": "51416",
+        "feeQOR": "0.0057843"
+      },
+      {
+        "step": "2w",
+        "what": "open window scoped to [\"0xe3131a34a208a103c9aad7f5b0ea0a8a3ad5d962\"]",
+        "result": "committed",
+        "cosmosTx": "1D7891076BE0293E7816319A185813F9A8E3DF40B57C8AD7A14DACCE4D02A04A",
+        "height": "10935202",
+        "gasUsed": "189700",
+        "feeUqor": "37002",
+        "window": {
+          "live": true,
+          "opened": "10935202",
+          "expiry": "10936402",
+          "max_txs": "3",
+          "used_txs": "0",
+          "remaining_txs": "3",
+          "max_value": "1500000",
+          "used_value": "0",
+          "remaining_value": "1500000",
+          "allowed_targets": [
+            "0xe3131a34a208a103c9aad7f5b0ea0a8a3ad5d962"
+          ],
+          "native_only": false
+        }
+      },
+      {
+        "step": 2,
+        "what": "open Keel account (strong-key ML-DSA-87 signature verified on chain)",
+        "expected": "success",
+        "result": "PASS (status 1)",
+        "tx": "0x981b0be1d896524fb155e3ea36b80234b22c4455dabb82dcf2810422e9cfd947",
+        "block": 10935206,
+        "gasUsed": "402771",
+        "gasLimit": "431067",
+        "estimate": "431067",
+        "feeQOR": "0.0453117375"
+      },
+      {
+        "step": "2b",
+        "what": "startSession until block 10936707 (strong key)",
+        "expected": "success",
+        "result": "PASS (status 1)",
+        "tx": "0xe26b6f9fa3633b9767e359acc6d49b5bd982e5904e9741ab212417da6946f9dd",
+        "block": 10935209,
+        "gasUsed": "244565",
+        "gasLimit": "406386",
+        "estimate": "406386",
+        "feeQOR": "0.0275135625"
+      },
+      {
+        "step": "3w",
+        "what": "open window UNSCOPED",
+        "result": "committed",
+        "cosmosTx": "0B68163F9FE6C3BE3155D45097B0182199DE476FCF2700A905D87BBFFDA6DE20",
+        "height": "10935211",
+        "gasUsed": "187300",
+        "feeUqor": "36537",
+        "window": {
+          "live": true,
+          "opened": "10935211",
+          "expiry": "10936411",
+          "max_txs": "2",
+          "used_txs": "0",
+          "remaining_txs": "2",
+          "max_value": "1000000",
+          "used_value": "0",
+          "remaining_value": "1000000",
+          "allowed_targets": [],
+          "native_only": false
+        }
+      },
+      {
+        "step": 3,
+        "what": "ledger.flush(dev, fUSD): credit the deposit box",
+        "expected": "success",
+        "result": "PASS (status 1)",
+        "tx": "0x1410a0d60fb252fa1b13ebe9f75e2534d1bca82658951d54793e660e393990b1",
+        "block": 10935214,
+        "gasUsed": "368151",
+        "gasLimit": "428894",
+        "estimate": "372951",
+        "feeQOR": "0.0414169875"
+      },
+      {
+        "step": "3r",
+        "what": "Keel balance after flush",
+        "amount": "100.0 fUSD"
+      },
+      {
+        "step": "4w",
+        "what": "open window scoped to [\"0xe3131a34a208a103c9aad7f5b0ea0a8a3ad5d962\"]",
+        "result": "committed",
+        "cosmosTx": "A58843D522727BDBB357DB2ED4E9E745B23F7A56BF370B01B3A9E8B873A89199",
+        "height": "10935216",
+        "gasUsed": "189700",
+        "feeUqor": "37005",
+        "window": {
+          "live": true,
+          "opened": "10935216",
+          "expiry": "10936416",
+          "max_txs": "6",
+          "used_txs": "0",
+          "remaining_txs": "6",
+          "max_value": "1500000",
+          "used_value": "0",
+          "remaining_value": "1500000",
+          "allowed_targets": [
+            "0xe3131a34a208a103c9aad7f5b0ea0a8a3ad5d962"
+          ],
+          "native_only": false
+        }
+      },
+      {
+        "step": 4,
+        "what": "wallet-key send 5 fUSD to fresh 0x7bad9953574AaE0AEab7817dd71F5d9c3a04Ef0e (claimable)",
+        "expected": "success",
+        "result": "PASS (status 1)",
+        "tx": "0x0d317d360a5783701270247afc93d705d858cd514b81038f1e3a7f3c9cdb8185",
+        "block": 10935220,
+        "gasUsed": "344059",
+        "gasLimit": "395668",
+        "estimate": "344059",
+        "feeQOR": "0.0387066375"
+      },
+      {
+        "step": 5,
+        "what": "wallet-key withdraw 5 fUSD to unsaved 0x8802f77F776714892a3bB902E0cFAB1d3Ad81747",
+        "expected": "refused with OutsideNeedsPayee",
+        "result": "PASS (refused)",
+        "ethCallRevert": "OutsideNeedsPayee()",
+        "revertData": "0xf1fa0fe2",
+        "tx": "0x55a240bdee67dec7b8035980beb06de4971a5fd8f0f4c3ab28c9935cb062701b",
+        "block": 10935223,
+        "status": 0,
+        "gasUsed": "60000",
+        "gasLimit": "120000",
+        "feeQOR": "0.00675",
+        "admissionError": null
+      },
+      {
+        "step": 6,
+        "what": "strong-key withdraw 10 fUSD to fresh 0x6C6838bb8F82bdccfa878aA19a2AE4469da74f9f",
+        "expected": "success",
+        "result": "PASS (status 1)",
+        "tx": "0x26cebe172db63d7cc4ace69b643c180aa1af755cb7c1bde4dd2fd54aa7c3eb84",
+        "block": 10935226,
+        "gasUsed": "401135",
+        "gasLimit": "433251",
+        "estimate": "433251",
+        "feeQOR": "0.0451276875"
+      },
+      {
+        "step": "6r",
+        "what": "token balance of the withdrawal recipient",
+        "amount": "10.0 fUSD"
+      },
+      {
+        "step": 7,
+        "what": "endSession (log out)",
+        "expected": "success",
+        "result": "PASS (status 1)",
+        "tx": "0x3bcfe3243c0987758e474ffa0975f861c7dce674421cd6f7ea6ddcbea6755c14",
+        "block": 10935229,
+        "gasUsed": "28539",
+        "gasLimit": "32820",
+        "estimate": "28539",
+        "feeQOR": "0.0032106375"
+      },
+      {
+        "step": 8,
+        "what": "wallet-key send 5 fUSD again, session ended",
+        "expected": "refused with NoSession",
+        "result": "PASS (refused)",
+        "ethCallRevert": "NoSession()",
+        "revertData": "0xaabbee68",
+        "tx": "0xa36eb0bd4cf8084465b9dd7cf98111ffbbc439e3f3042b146207160956767fef",
+        "block": 10935231,
+        "status": 0,
+        "gasUsed": "60000",
+        "gasLimit": "120000",
+        "feeQOR": "0.00675",
+        "admissionError": null
+      },
+      {
+        "step": 9,
+        "what": "close window",
+        "result": "committed",
+        "cosmosTx": "360EF3AD80DC5CD82DA9F3091DF16A1A983C22C71AF499533F560924F86BC31D",
+        "height": "10935233",
+        "feeUqor": "33259",
+        "window": {
+          "found": false
+        }
+      }
+    ],
+    "precompileCheck": {
+      "contract": "KeelAccounts",
+      "runtimeBytes": 22570,
+      "contains_0x0a01_20byte": true,
+      "contains_0x0a02_20byte": true,
+      "codeKeccak": "0x60f34d1962f80f3f80c9318740c0a3c02b4e2e1472acb8fc66aa9458b27ca429"
+    },
+    "box": "0x1e8a1E240b5E8A464A8E74a6a18CF25d37eD2B44",
+    "openText": "KEEL v1 OPEN ACCOUNT\nChain 9800 (QoreChain Diana)\nApp 0xE3131a34a208a103C9aad7f5B0EA0a8a3ad5D962\nAccount 0xd625f6BdACc9cc7A1b94A521A72FA491C5A4B59b\nKey 0x7f0b16d4a8322292a4ad9fdd04171f523d961b5152096561a789fadc1b42fef1\nRecovery sheet tip none\nSafe account none\nNonce 1\nValid until block 10935503",
+    "sessionText": "KEEL v1 START SESSION\nChain 9800 (QoreChain Diana)\nApp 0xE3131a34a208a103C9aad7f5B0EA0a8a3ad5D962\nAccount 0xd625f6BdACc9cc7A1b94A521A72FA491C5A4B59b\nWallet key may act until block 10936707\nNonce 2\nValid until block 10935507",
+    "freshAddresses": {
+      "send": "0x7bad9953574AaE0AEab7817dd71F5d9c3a04Ef0e",
+      "withdrawRefused": "0x8802f77F776714892a3bB902E0cFAB1d3Ad81747",
+      "withdrawStrong": "0x6C6838bb8F82bdccfa878aA19a2AE4469da74f9f"
+    },
+    "withdrawText": "KEEL v1 WITHDRAW\nChain 9800 (QoreChain Diana)\nApp 0xE3131a34a208a103C9aad7f5B0EA0a8a3ad5D962\nAccount 0xd625f6BdACc9cc7A1b94A521A72FA491C5A4B59b\nAmount 10.00 fUSD\nToken 0xFcce87F10cBc83C965F27615AF7cc73A33461eAf\nTo 0x6C6838bb8F82bdccfa878aA19a2AE4469da74f9f\nDestination type NEW (over 1000.00 fUSD a day to new people waits 24 hours, cancellable)\nLeaves Keel to an outside address\nNonce 3\nValid until block 10935523",
+    "spentQOR": "0.40091555",
+    "balanceEndQOR": "43.1265766875",
+    "failures": 0
+  }
+]

@@ -1,0 +1,394 @@
+[
+  {
+    "at": "2026-11-28T18:24:45.488Z",
+    "gate": "W4",
+    "A": "0xf43e2998ffd0155ce7aacdd4dda350a185f5c9b4",
+    "B": "0x0bbb90563e6ed66f1d21fac23979f451d7e074ed",
+    "TOKEN": "0x1B2D95655CD45671712377dC7EA601f4f6630146",
+    "unlistedEOA": "0xfEf552DD14e8fCA9C4fc500D756afff2C2f1244D",
+    "steps": [
+      {
+        "name": "A -> B.ping() (internal CALL to unlisted contract)",
+        "to": "0xf43e2998ffd0155ce7aacdd4dda350a185f5c9b4",
+        "value": "0",
+        "calldataBytes": 164,
+        "admitted": true,
+        "status": 1,
+        "gasUsed": "74582",
+        "estimate": "74582",
+        "gasLimit": "95769",
+        "windowCostUqor": "15563",
+        "tx": "0xcf41dd39ba20b19a07c657d3681d0f52e6cb79dfc84ab0f6dbedc80960ff691d",
+        "block": 10924400,
+        "nonce": "27",
+        "nonceAfter": "28",
+        "windowAfter": {
+          "remaining_txs": "24",
+          "used_value": "15563",
+          "remaining_value": "2984437"
+        },
+        "bPingsBeforeAfter": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "name": "A -> TOKEN.mint(A,1) (internal CALL to unlisted token)",
+        "to": "0xf43e2998ffd0155ce7aacdd4dda350a185f5c9b4",
+        "value": "0",
+        "calldataBytes": 228,
+        "admitted": true,
+        "status": 1,
+        "gasUsed": "80264",
+        "estimate": "80264",
+        "gasLimit": "102303",
+        "windowCostUqor": "16625",
+        "tx": "0xc2767847f0b29a57c0b3cb7ff975480221751abe5cdd5ccb15888736e433a2d5",
+        "block": 10924404,
+        "nonce": "28",
+        "nonceAfter": "29",
+        "windowAfter": {
+          "remaining_txs": "23",
+          "used_value": "32188",
+          "remaining_value": "2967812"
+        }
+      },
+      {
+        "name": "A -> pqcKeyStatus 0x..0a02 (STATICCALL)",
+        "to": "0xf43e2998ffd0155ce7aacdd4dda350a185f5c9b4",
+        "value": "0",
+        "calldataBytes": 36,
+        "admitted": true,
+        "status": 1,
+        "gasUsed": "36280",
+        "estimate": "36280",
+        "gasLimit": "51722",
+        "windowCostUqor": "8405",
+        "tx": "0x6bdf16026ed2a783c8b0998e5e489167d2ceffc4de4aad8d1f7dd94b26b52622",
+        "block": 10924408,
+        "nonce": "29",
+        "nonceAfter": "30",
+        "windowAfter": {
+          "remaining_txs": "22",
+          "used_value": "40593",
+          "remaining_value": "2959407"
+        }
+      },
+      {
+        "name": "A -> pqcVerify 0x..0a01 (STATICCALL, key in calldata, 400 B msg)",
+        "to": "0xf43e2998ffd0155ce7aacdd4dda350a185f5c9b4",
+        "value": "0",
+        "calldataBytes": 7844,
+        "admitted": true,
+        "status": 1,
+        "gasUsed": "247357",
+        "estimate": "406971",
+        "gasLimit": "478016",
+        "windowCostUqor": "77678",
+        "tx": "0xae99181dd068fd5224bbb2a1a800b66c66f812eefbcb40e0f87a84ecdd52374c",
+        "block": 10924411,
+        "nonce": "30",
+        "nonceAfter": "31",
+        "windowAfter": {
+          "remaining_txs": "21",
+          "used_value": "118271",
+          "remaining_value": "2881729"
+        }
+      },
+      {
+        "name": "A -> pqcKeyStatus + pqcVerify (key by reference, 400 B msg)",
+        "to": "0xf43e2998ffd0155ce7aacdd4dda350a185f5c9b4",
+        "value": "0",
+        "calldataBytes": 5220,
+        "admitted": true,
+        "status": 1,
+        "gasUsed": "220381",
+        "estimate": "374576",
+        "gasLimit": "440762",
+        "windowCostUqor": "71624",
+        "tx": "0x9dd04ac0dd8bbff1da14d57b1214645af544e9ffd6c0f7d51fc4e9f2e5416c9c",
+        "block": 10924415,
+        "nonce": "31",
+        "nonceAfter": "32",
+        "windowAfter": {
+          "remaining_txs": "20",
+          "used_value": "189895",
+          "remaining_value": "2810105"
+        }
+      },
+      {
+        "name": "A -> CREATE LiveCallee (internal contract creation)",
+        "to": "0xf43e2998ffd0155ce7aacdd4dda350a185f5c9b4",
+        "value": "0",
+        "calldataBytes": 4,
+        "admitted": true,
+        "status": 1,
+        "gasUsed": "112920",
+        "estimate": "112920",
+        "gasLimit": "139858",
+        "windowCostUqor": "22727",
+        "tx": "0x28873069e4f45bf6ec13a1b965b0b40c15e0cba2d69707b5ce6d063793e6a817",
+        "block": 10924418,
+        "nonce": "32",
+        "nonceAfter": "33",
+        "windowAfter": {
+          "remaining_txs": "19",
+          "used_value": "212622",
+          "remaining_value": "2787378"
+        }
+      },
+      {
+        "name": "A -> 0.1 QOR to unlisted EOA (internal value transfer)",
+        "to": "0xf43e2998ffd0155ce7aacdd4dda350a185f5c9b4",
+        "value": "100000000000000000",
+        "calldataBytes": 132,
+        "admitted": true,
+        "status": 1,
+        "gasUsed": "39459",
+        "estimate": "39459",
+        "gasLimit": "55377",
+        "windowCostUqor": "108999",
+        "tx": "0x287d4af12f8fc0f8124f3c82de76d5c0fa31dd923a045516fb0aab1a1dffe2d2",
+        "block": 10924421,
+        "nonce": "33",
+        "nonceAfter": "34",
+        "windowAfter": {
+          "remaining_txs": "18",
+          "used_value": "321621",
+          "remaining_value": "2678379"
+        },
+        "eoaWeiBeforeAfter": [
+          "500000000000000000",
+          "600000000000000000"
+        ]
+      },
+      {
+        "name": "direct tx to B.ping() (unlisted contract)",
+        "to": "0x0bbb90563e6ed66f1d21fac23979f451d7e074ed",
+        "value": "0",
+        "calldataBytes": 4,
+        "admitted": false,
+        "error": {
+          "code": -32000,
+          "message": "failed to broadcast transaction: the EVM authorisation window for qor16cjld0dve8x85xu555s6wtayj8z6fdvmadjsj5 does not admit this transaction: the window does not list 0x0Bbb90563E6eD66f1d21FAc23979F451d7E074ed as an allowed recipient: EVM authorisation window exhausted: EVM authorisation window exhausted [cosmossdk.io/errors@v1.0.2/errors.go:77]"
+        },
+        "gasLimit": "80000",
+        "windowCostUqor": "13000",
+        "tx": "0x614ddad50af5e61eee94e46cb565b24a849308b02bdabdf02f36db7409956c58",
+        "nonce": "34",
+        "nonceAfter": "34",
+        "windowAfter": {
+          "remaining_txs": "18",
+          "used_value": "321621",
+          "remaining_value": "2678379"
+        }
+      },
+      {
+        "name": "direct tx to TOKEN.mint (unlisted token)",
+        "to": "0x1B2D95655CD45671712377dC7EA601f4f6630146",
+        "value": "0",
+        "calldataBytes": 68,
+        "admitted": false,
+        "error": {
+          "code": -32000,
+          "message": "failed to broadcast transaction: the EVM authorisation window for qor16cjld0dve8x85xu555s6wtayj8z6fdvmadjsj5 does not admit this transaction: the window does not list 0x1B2D95655CD45671712377dC7EA601f4f6630146 as an allowed recipient: EVM authorisation window exhausted: EVM authorisation window exhausted [cosmossdk.io/errors@v1.0.2/errors.go:77]"
+        },
+        "gasLimit": "90000",
+        "windowCostUqor": "14625",
+        "tx": "0x5dc6f8fb55da5617eb9ecbace8cb5ab582eeed9b5abb0565207cee6216181131",
+        "nonce": "34",
+        "nonceAfter": "34",
+        "windowAfter": {
+          "remaining_txs": "18",
+          "used_value": "321621",
+          "remaining_value": "2678379"
+        }
+      },
+      {
+        "name": "direct contract creation",
+        "to": "(create)",
+        "value": "0",
+        "calldataBytes": 294,
+        "admitted": false,
+        "error": {
+          "code": -32000,
+          "message": "failed to broadcast transaction: the EVM authorisation window for qor16cjld0dve8x85xu555s6wtayj8z6fdvmadjsj5 does not admit this transaction: the window admits listed recipients only, not contract creation: EVM authorisation window exhausted: EVM authorisation window exhausted [cosmossdk.io/errors@v1.0.2/errors.go:77]"
+        },
+        "gasLimit": "200000",
+        "windowCostUqor": "32500",
+        "tx": "0xbdafc9a57095e98e17da976aadc0832b57ddd4c48748dcc334e4af6b6b0aaf70",
+        "nonce": "34",
+        "nonceAfter": "34",
+        "windowAfter": {
+          "remaining_txs": "18",
+          "used_value": "321621",
+          "remaining_value": "2678379"
+        }
+      },
+      {
+        "name": "direct native transfer 0.01 QOR to unlisted EOA",
+        "to": "0xfEf552DD14e8fCA9C4fc500D756afff2C2f1244D",
+        "value": "10000000000000000",
+        "calldataBytes": 0,
+        "admitted": false,
+        "error": {
+          "code": -32000,
+          "message": "failed to broadcast transaction: the EVM authorisation window for qor16cjld0dve8x85xu555s6wtayj8z6fdvmadjsj5 does not admit this transaction: the window does not list 0xfEf552DD14e8fCA9C4fc500D756afff2C2f1244D as an allowed recipient: EVM authorisation window exhausted: EVM authorisation window exhausted [cosmossdk.io/errors@v1.0.2/errors.go:77]"
+        },
+        "gasLimit": "21000",
+        "windowCostUqor": "13413",
+        "tx": "0x413cb24fdebeb9db53e57c7a011aa57b1f08d6da3419749d1e03e717dcd3925a",
+        "nonce": "34",
+        "nonceAfter": "34",
+        "windowAfter": {
+          "remaining_txs": "18",
+          "used_value": "321621",
+          "remaining_value": "2678379"
+        }
+      },
+      {
+        "name": "direct tx to pqcVerify precompile 0x..0a01",
+        "to": "0x0000000000000000000000000000000000000a01",
+        "value": "0",
+        "calldataBytes": 0,
+        "admitted": false,
+        "error": {
+          "code": -32000,
+          "message": "failed to broadcast transaction: the EVM authorisation window for qor16cjld0dve8x85xu555s6wtayj8z6fdvmadjsj5 does not admit this transaction: the window does not list 0x0000000000000000000000000000000000000a01 as an allowed recipient: EVM authorisation window exhausted: EVM authorisation window exhausted [cosmossdk.io/errors@v1.0.2/errors.go:77]"
+        },
+        "gasLimit": "50000",
+        "windowCostUqor": "8125",
+        "tx": "0x80bb1cd982e3319a84cfcd522606ec7e43cced4c70f3c590e30e2b5f275f3008",
+        "nonce": "34",
+        "nonceAfter": "34",
+        "windowAfter": {
+          "remaining_txs": "18",
+          "used_value": "321621",
+          "remaining_value": "2678379"
+        }
+      },
+      {
+        "name": "native value to A inside max_value (1339189 uqor of 2678379 remaining)",
+        "to": "0xf43e2998ffd0155ce7aacdd4dda350a185f5c9b4",
+        "value": "1339189500000000000",
+        "calldataBytes": 0,
+        "admitted": true,
+        "status": 1,
+        "gasUsed": "21055",
+        "gasLimit": "30000",
+        "windowCostUqor": "1344065",
+        "tx": "0x79fb992878373b22432410d24df0f1a6ef52501f3d6c5b19eb32ae8ad4f8cf9a",
+        "block": 10924442,
+        "nonce": "34",
+        "nonceAfter": "35",
+        "windowAfter": {
+          "remaining_txs": "17",
+          "used_value": "1665686",
+          "remaining_value": "1334314"
+        }
+      },
+      {
+        "name": "native value to A over max_value (1334315 uqor + fee vs 1334314 remaining)",
+        "to": "0xf43e2998ffd0155ce7aacdd4dda350a185f5c9b4",
+        "value": "1334315000000000000",
+        "calldataBytes": 0,
+        "admitted": false,
+        "error": {
+          "code": -32000,
+          "message": "failed to broadcast transaction: the EVM authorisation window for qor16cjld0dve8x85xu555s6wtayj8z6fdvmadjsj5 does not admit this transaction (remaining: 853 blocks, 17 transactions, 1334314 uqor; this transaction needs 1339190 uqor): EVM authorisation window exhausted: EVM authorisation window exhausted [cosmossdk.io/errors@v1.0.2/errors.go:77]"
+        },
+        "gasLimit": "30000",
+        "windowCostUqor": "1339190",
+        "tx": "0x6598db81e3d6d4c5bb22747361567476f4a4e376146bb17afe16fd719b1dfbc2",
+        "nonce": "35",
+        "nonceAfter": "35",
+        "windowAfter": {
+          "remaining_txs": "17",
+          "used_value": "1665686",
+          "remaining_value": "1334314"
+        }
+      },
+      {
+        "name": "native value to A just inside max_value (remaining - gasLimit*maxFee - 1 uqor)",
+        "to": "0xf43e2998ffd0155ce7aacdd4dda350a185f5c9b4",
+        "value": "1329438000000000000",
+        "calldataBytes": 0,
+        "admitted": true,
+        "status": 1,
+        "gasUsed": "21055",
+        "gasLimit": "30000",
+        "windowCostUqor": "1334313",
+        "tx": "0x2be319334f6e01c7bd721ab725dfe388a21f0b6276b61c699ce260ff88fd3758",
+        "block": 10924449,
+        "nonce": "35",
+        "nonceAfter": "36",
+        "windowAfter": {
+          "remaining_txs": "16",
+          "used_value": "2999999",
+          "remaining_value": "1"
+        }
+      }
+    ],
+    "opened": {
+      "label": "open window",
+      "from": "qor16cjld0dve8x85xu555s6wtayj8z6fdvmadjsj5",
+      "messages": [
+        "/qorechain.pqc.v1.MsgOpenEVMWindow"
+      ],
+      "hybrid": true,
+      "sequence": "26",
+      "simulate": {
+        "ok": true,
+        "gas_used": "189780"
+      },
+      "gasLimit": 246714,
+      "feeUqor": "37008",
+      "broadcast": {
+        "code": 0,
+        "codespace": "",
+        "txhash": "D053EF27B265323908883E9B29D19F690FD297193C280AE72D7BBCA3B0DBCDEC",
+        "raw_log": ""
+      },
+      "result": {
+        "code": 0,
+        "codespace": "",
+        "height": "10924397",
+        "gas_used": "189730",
+        "gas_wanted": "246714",
+        "raw_log": ""
+      },
+      "chargedUqor": "37008"
+    },
+    "windowAtStart": {
+      "live": true,
+      "opened": "10924397",
+      "expiry": "10925297",
+      "max_txs": "25",
+      "used_txs": "0",
+      "remaining_txs": "25",
+      "max_value": "3000000",
+      "used_value": "0",
+      "remaining_value": "3000000",
+      "allowed_targets": [
+        "0xf43e2998ffd0155ce7aacdd4dda350a185f5c9b4"
+      ],
+      "native_only": false
+    },
+    "windowAtEnd": {
+      "live": true,
+      "opened": "10924397",
+      "expiry": "10925297",
+      "max_txs": "25",
+      "used_txs": "9",
+      "remaining_txs": "16",
+      "max_value": "3000000",
+      "used_value": "2999999",
+      "remaining_value": "1",
+      "allowed_targets": [
+        "0xf43e2998ffd0155ce7aacdd4dda350a185f5c9b4"
+      ],
+      "native_only": false
+    },
+    "aBalanceWei": "2668627500000000000"
+  }
+]

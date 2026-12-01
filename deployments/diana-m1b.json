@@ -1,0 +1,43 @@
+{
+  "network": "diana-m1b",
+  "chainId": 9800,
+  "milestone": "M1",
+  "deployer": "0xd625f6BdACc9cc7A1b94A521A72FA491C5A4B59b",
+  "contracts": {
+    "ClaimDesk": "0xCD23E941665170c1e5c36D67364e30530b86eB17",
+    "DepositBoxFactory": "0xF3a880C3805998Fa555B6D20E3DCE05d9FD5264D",
+    "KeelAccounts": "0x06b18E8e168391e31f362F2d89c1382C3a0ad958",
+    "KeelLedger": "0xF2e4a9F25852B7Ab0F32B8e155591f2fc5D68e3a",
+    "KeelLens": "0x2F3764F7eb524DFa85F9064f05dDd12a140EA74b",
+    "KeelParams": "0x0fdD7D589626169c7511F6a96677F4e203967961",
+    "KeelPolicy": "0x8Be2d7a406C002e591ED557AF49720C4c925a9FF",
+    "KeelRender": "0x364e6801991B849a22b46dd3AA58F5604f13E7D3",
+    "WQOR": "0x7596a2eFD636785A093847F8D8DC96aC190f9E52"
+  },
+  "tokens": {
+    "fUSD": {
+      "address": "0xb3149AE7C16a8b540745197E6226d14521fed66c",
+      "decimals": 6,
+      "assetId": 0
+    }
+  },
+  "windowTargets": [
+    "0x06b18e8e168391e31f362f2d89c1382c3a0ad958",
+    "0xcd23e941665170c1e5c36d67364e30530b86eb17"
+  ],
+  "buildHash": "0x2a764966efff716d4dcf56d659c375e931b129fe8a64bd4c4f0ddb57d76180e7",
+  "deployedAt": "2026-11-28T23:51:24.953Z",
+  "txHashes": {
+    "ClaimDesk": "0x00f26e7e4bf316b16ef226c9f35b26aa77cfdbaec79233567385696afa8d794c",
+    "DepositBoxFactory": "0x10e6166150e3def38428b5e526c77163839fc1a60a14ce8733e0bce3892e4e5d",
+    "KeelAccounts": "0x271a6f6b03a032293b3f31c3bd408cda5fee33860b7c6e82b2afd53a3361f158",
+    "KeelLedger": "0x26b69c22473b04ca571f20566b5a4256b4d00c6eb9257f4ac807c7033fdc853a",
+    "KeelLens": "0xb8423fbf6efc786b0ebea03aec56464c2abdc8f873e90a61c79fbbddeadfa2c2",
+    "KeelParams": "0x256c31c0456f13a1b09cf782c5f41afc4de579ff81cfbe61a9fd487e4ad316cf",
+    "KeelPolicy": "0x7d00028dea31e986c9784f26b918f43d3d94ae9efd3c90d4a502098f32729daa",
+    "KeelRender": "0x7c548abd2aae46f450a186715883682f5e9550170b7d806912e5cdf7c6523ef5",
+    "WQOR": "0x21824031ccc03b1e163eef5654db197ff019a7044f56dee61d5966445563a42d",
+    "FUSDTestToken": "0xbf0431e646dce4cb7a43ad6c54bf9e0073122e280b1b9441ffd0f428d8031257"
+  },
+  "explorer": "https://explore.qore.network"
+}

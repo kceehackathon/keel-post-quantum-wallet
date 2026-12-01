@@ -1,0 +1,495 @@
+{
+  "network": "diana-m4",
+  "chainId": 9800,
+  "milestone": "M4",
+  "deployer": "0xd625f6BdACc9cc7A1b94A521A72FA491C5A4B59b",
+  "contracts": {
+    "ClaimDesk": "0xDadDf2FFEe18F2F606755120a9CD2933afEC92A6",
+    "DepositBoxFactory": "0x7986D501dF4Cd10C664a54557ED29cAB5375D291",
+    "KeelAccounts": "0x6A369733a1CCFf70C8448Beb1385E99E65FAfe83",
+    "KeelCredit": "0x2537e46edAA943CaCC23d1Df9C7fBBFFd1a6CD11",
+    "KeelLedger": "0x358228DA26Ec83C25A62Ba62b85e91961d7Df648",
+    "KeelLens": "0x868052dBc1A25aFA5CA15882C0Fc8fDC50068C90",
+    "KeelParams": "0x24728D50d0cE6C31d91446420Af401976e3974Ec",
+    "KeelPolicy": "0x020546973Ee19930cE8c5Ca5fbC97bA03F9660c0",
+    "KeelPools": "0x8c9C62AF8cA9f6654Ff6bFc483dAAcFb4cf23AB7",
+    "KeelRender": "0xE342366Ad39CF1806d7bFAA2238a726C860375cE",
+    "WQOR": "0x1Be06c3c4a8bD5A477Df747115CB4674AdDFB70d"
+  },
+  "tokens": {
+    "fUSD": {
+      "address": "0x9ae1706f9baC3396eF864D80AEF6cEcf038c11FE",
+      "decimals": 6,
+      "assetId": 0
+    },
+    "fETH": {
+      "address": "0x91003Ea5A500c2c62990aee73c479762abB0001E",
+      "decimals": 18,
+      "assetId": 1
+    },
+    "fBTC": {
+      "address": "0xA012652F3460F5F0D7e06F7ab424116DecA0e437",
+      "decimals": 8,
+      "assetId": 2
+    }
+  },
+  "pools": [
+    {
+      "id": 0,
+      "asset": "fETH",
+      "assetId": 1
+    },
+    {
+      "id": 1,
+      "asset": "fBTC",
+      "assetId": 2
+    }
+  ],
+  "windowTargets": [
+    "0x6a369733a1ccff70c8448beb1385e99e65fafe83",
+    "0xdaddf2ffee18f2f606755120a9cd2933afec92a6"
+  ],
+  "buildHash": "0xf1dde6f24e843452a1690ed6ceb6e515785b29dbc02914c778fa42404b98588e",
+  "deployedAt": "2026-11-30T07:03:44.694Z",
+  "txHashes": {
+    "ClaimDesk": "0x8f249707fec35eb1cd4d596d0fe9a0ed3d4aca85f468a94c70b6c4715ee0712a",
+    "DepositBoxFactory": "0xfd8c5c8cb7a67a58032f393338e3a6e3afec73e369d37035e89d472ac46c96b9",
+    "KeelAccounts": "0x128d6cc897969eff6d4493714a36af2e51c2804afbcdd0df2c8c2359f54c726d",
+    "KeelCredit": "0xef0624804427f01c620564673605520ebbbc2baf2fa65bf4344ce2b799b8a476",
+    "KeelLedger": "0xb8be27fa59472bea951159770a8878c3e0d678763f4fd766afd3289b43ac9ee7",
+    "KeelLens": "0xc959e509182d0525bcdb6f5cbe5b47f692615b491f0bbae5c954d6a943f5bfde",
+    "KeelParams": "0x922ea57dcc4503e443c2d61bfba857e95f036b244c29d2b47e3dd6f802a629dc",
+    "KeelPolicy": "0xeb191c84a964d413e4e4e6a70748eebd00a780d458fc7fb404d64befc369ea30",
+    "KeelPools": "0x6d02a1a4aa842a92187820f673e9226c682f77fe6e074d3f804629797cbeb80a",
+    "KeelRender": "0x571b64f98bd0021aafd26defd89736990856047885d7eaa4916eb91e1e285daf",
+    "WQOR": "0x0fc13429e5a65a06ed54c82cd34721887de1b8f26ec83a9661b074a55a9bf6ea",
+    "FUSDTestToken": "0xc21e06ddbc67a9d8339dc37c4b14ec91726bafb813ca7c745082e14c7861e5c0",
+    "TestFETH": "0x6960280e5673ab4df8977c2739ffeb9058207c5fcbef621e3af2247afb8e82cf",
+    "TestFBTC": "0xa7a50cff86694cc5ac4903e64df99bba2dec534ea36061549f7d970c6d1788f8"
+  },
+  "constructorArgs": {
+    "KeelParams": [
+      6
+    ],
+    "KeelLedger": [],
+    "KeelRender": [
+      "0x358228DA26Ec83C25A62Ba62b85e91961d7Df648"
+    ],
+    "KeelPolicy": [
+      "0x358228DA26Ec83C25A62Ba62b85e91961d7Df648",
+      "0x24728D50d0cE6C31d91446420Af401976e3974Ec"
+    ],
+    "WQOR": [],
+    "DepositBoxFactory": [
+      "0x358228DA26Ec83C25A62Ba62b85e91961d7Df648",
+      "0x1Be06c3c4a8bD5A477Df747115CB4674AdDFB70d"
+    ],
+    "KeelPools": [
+      "0x358228DA26Ec83C25A62Ba62b85e91961d7Df648",
+      "0x24728D50d0cE6C31d91446420Af401976e3974Ec"
+    ],
+    "KeelCredit": [
+      "0x358228DA26Ec83C25A62Ba62b85e91961d7Df648",
+      "0x8c9C62AF8cA9f6654Ff6bFc483dAAcFb4cf23AB7",
+      "0x24728D50d0cE6C31d91446420Af401976e3974Ec",
+      "0x020546973Ee19930cE8c5Ca5fbC97bA03F9660c0"
+    ],
+    "ClaimDesk": [
+      "0x358228DA26Ec83C25A62Ba62b85e91961d7Df648",
+      "0x6A369733a1CCFf70C8448Beb1385E99E65FAfe83"
+    ],
+    "KeelAccounts": {
+      "ledger": "0x358228DA26Ec83C25A62Ba62b85e91961d7Df648",
+      "policy": "0x020546973Ee19930cE8c5Ca5fbC97bA03F9660c0",
+      "render": "0xE342366Ad39CF1806d7bFAA2238a726C860375cE",
+      "pools": "0x8c9C62AF8cA9f6654Ff6bFc483dAAcFb4cf23AB7",
+      "credit": "0x2537e46edAA943CaCC23d1Df9C7fBBFFd1a6CD11",
+      "claimDesk": "0xDadDf2FFEe18F2F606755120a9CD2933afEC92A6",
+      "guardians": "0x0000000000000000000000000000000000000000",
+      "params": "0x24728D50d0cE6C31d91446420Af401976e3974Ec",
+      "knownAnswerTest": "katVector() of scripts/deploy/lib/kat.js (pk keccak256 0x09435c3f55becec4bf6e114ca7b013c9186a79dd5f7d2c44b017132f2e1ba1ba)"
+    },
+    "KeelLens": [
+      "0x6A369733a1CCFf70C8448Beb1385E99E65FAfe83"
+    ]
+  },
+  "sealed": {
+    "sealed": true,
+    "tx": "0xb707e20fcf7e67cfd85d237e734b10b298e2fe238c70e297c42d59429d1be89f",
+    "block": 11014967
+  },
+  "stages": {
+    "core": true,
+    "seedLiquidity": true,
+    "sealed": true
+  },
+  "gas": {
+    "total": "41308167",
+    "transactions": 60,
+    "maxSingleTx": "7337125",
+    "feeWei": "4647168787500000000",
+    "perStep": {
+      "deploy.fUSD": {
+        "gasUsed": "627583",
+        "gasLimit": "690342",
+        "tx": "0xc21e06ddbc67a9d8339dc37c4b14ec91726bafb813ca7c745082e14c7861e5c0",
+        "stage": "core"
+      },
+      "deploy.fETH": {
+        "gasUsed": "682622",
+        "gasLimit": "750885",
+        "tx": "0x6960280e5673ab4df8977c2739ffeb9058207c5fcbef621e3af2247afb8e82cf",
+        "stage": "core"
+      },
+      "deploy.fBTC": {
+        "gasUsed": "682622",
+        "gasLimit": "750885",
+        "tx": "0xa7a50cff86694cc5ac4903e64df99bba2dec534ea36061549f7d970c6d1788f8",
+        "stage": "core"
+      },
+      "deploy.KeelParams": {
+        "gasUsed": "366219",
+        "gasLimit": "402841",
+        "tx": "0x922ea57dcc4503e443c2d61bfba857e95f036b244c29d2b47e3dd6f802a629dc",
+        "stage": "core"
+      },
+      "deploy.KeelLedger": {
+        "gasUsed": "3604235",
+        "gasLimit": "3964659",
+        "tx": "0xb8be27fa59472bea951159770a8878c3e0d678763f4fd766afd3289b43ac9ee7",
+        "stage": "core"
+      },
+      "deploy.KeelRender": {
+        "gasUsed": "2426003",
+        "gasLimit": "2668604",
+        "tx": "0x571b64f98bd0021aafd26defd89736990856047885d7eaa4916eb91e1e285daf",
+        "stage": "core"
+      },
+      "deploy.KeelPolicy": {
+        "gasUsed": "4036334",
+        "gasLimit": "4439968",
+        "tx": "0xeb191c84a964d413e4e4e6a70748eebd00a780d458fc7fb404d64befc369ea30",
+        "stage": "core"
+      },
+      "deploy.WQOR": {
+        "gasUsed": "350138",
+        "gasLimit": "385152",
+        "tx": "0x0fc13429e5a65a06ed54c82cd34721887de1b8f26ec83a9661b074a55a9bf6ea",
+        "stage": "core"
+      },
+      "deploy.DepositBoxFactory": {
+        "gasUsed": "597936",
+        "gasLimit": "657730",
+        "tx": "0xfd8c5c8cb7a67a58032f393338e3a6e3afec73e369d37035e89d472ac46c96b9",
+        "stage": "core"
+      },
+      "deploy.KeelPools": {
+        "gasUsed": "5211561",
+        "gasLimit": "5790026",
+        "tx": "0x6d02a1a4aa842a92187820f673e9226c682f77fe6e074d3f804629797cbeb80a",
+        "stage": "core"
+      },
+      "deploy.KeelCredit": {
+        "gasUsed": "4904639",
+        "gasLimit": "5448732",
+        "tx": "0xef0624804427f01c620564673605520ebbbc2baf2fa65bf4344ce2b799b8a476",
+        "stage": "core"
+      },
+      "deploy.ClaimDesk": {
+        "gasUsed": "1643831",
+        "gasLimit": "1808215",
+        "tx": "0x8f249707fec35eb1cd4d596d0fe9a0ed3d4aca85f468a94c70b6c4715ee0712a",
+        "stage": "core"
+      },
+      "deploy.KeelAccounts": {
+        "gasUsed": "7337125",
+        "gasLimit": "8333768",
+        "tx": "0x128d6cc897969eff6d4493714a36af2e51c2804afbcdd0df2c8c2359f54c726d",
+        "stage": "core"
+      },
+      "deploy.KeelLens": {
+        "gasUsed": "3642457",
+        "gasLimit": "4006703",
+        "tx": "0xc959e509182d0525bcdb6f5cbe5b47f692615b491f0bbae5c954d6a943f5bfde",
+        "stage": "core"
+      },
+      "wire.ledger": {
+        "gasUsed": "179903",
+        "gasLimit": "197894",
+        "tx": "0x15ffc760abfabd49976f6ecdcccc8aa71c89878412f0a4edeb746a47d3581261",
+        "stage": "core"
+      },
+      "wire.policy": {
+        "gasUsed": "69220",
+        "gasLimit": "76142",
+        "tx": "0x62b85ef564848648468b4d98e33562a814e27c7f6bbccd80b5a0c3c3490f9a5c",
+        "stage": "core"
+      },
+      "wire.pools": {
+        "gasUsed": "66826",
+        "gasLimit": "73509",
+        "tx": "0xd01d308f0c87e0d9b12043bdb7d26c5d130fcf294473336fcec6ee2199a064d7",
+        "stage": "core"
+      },
+      "wire.credit": {
+        "gasUsed": "44252",
+        "gasLimit": "48678",
+        "tx": "0xc89d679a6c2733d1b20c17c492dbef1f5d4566f713b6a718077da993157fac2c",
+        "stage": "core"
+      },
+      "mint.fUSD": {
+        "gasUsed": "68528",
+        "gasLimit": "75381",
+        "tx": "0x2852d71f4ecddc6ef0e99e16f10156bdf75f9af9b79bd0d23249ef08d835114c",
+        "stage": "core"
+      },
+      "seed.fUSD": {
+        "gasUsed": "51543",
+        "gasLimit": "56698",
+        "tx": "0x547ac74ac68cd26c856b7fc4d55c07b5ab9b96948afce6e9db5101c14efd52f1",
+        "stage": "core"
+      },
+      "list.fUSD": {
+        "gasUsed": "261449",
+        "gasLimit": "287594",
+        "tx": "0xf0cebdeb71ef0051ade1e72dd1b8baffa401f2cb3c2d5b9a2b55eba731699e51",
+        "stage": "core"
+      },
+      "mint.fETH": {
+        "gasUsed": "68966",
+        "gasLimit": "75863",
+        "tx": "0x948891ab4c27a42e653585a942ab3c483c569de46d740122315566b3493a59b9",
+        "stage": "core"
+      },
+      "seed.fETH": {
+        "gasUsed": "46765",
+        "gasLimit": "56722",
+        "tx": "0x0554878912d47b28f01409628e11854e79867667064e1a8cd39beebcfc707ae3",
+        "stage": "core"
+      },
+      "list.fETH": {
+        "gasUsed": "261397",
+        "gasLimit": "287537",
+        "tx": "0x03d50c0f6c957ecb04175704b795b5e3df7e591a01bd41030eeaddbd3266d3eb",
+        "stage": "core"
+      },
+      "mint.fBTC": {
+        "gasUsed": "68966",
+        "gasLimit": "75863",
+        "tx": "0x65eeee48bb0114c34704307fb19988024c4225170b40e8e61d53c38e051e85ed",
+        "stage": "core"
+      },
+      "seed.fBTC": {
+        "gasUsed": "46765",
+        "gasLimit": "56722",
+        "tx": "0xd85fac28988ba1313691feab368a2f8596dc12c5c133f2ccb4732dcd9cdc8fe0",
+        "stage": "core"
+      },
+      "list.fBTC": {
+        "gasUsed": "261433",
+        "gasLimit": "287577",
+        "tx": "0x49a29816f8c8bcbda3a69c1e079374cc27d1ad676173ae06796f724f1bb55f3f",
+        "stage": "core"
+      },
+      "list.pool.fETH": {
+        "gasUsed": "88526",
+        "gasLimit": "97379",
+        "tx": "0x3aeefb43eda350697a6b9f1ca1bbc3dcf849b083bb515005ac2ee925539b61b8",
+        "stage": "core"
+      },
+      "list.pool.fBTC": {
+        "gasUsed": "88526",
+        "gasLimit": "97379",
+        "tx": "0x429d19a57ab7635b095a77adeefe7c3ebda7d310d6034a211efea1c333624b04",
+        "stage": "core"
+      },
+      "fusd.reserve": {
+        "gasUsed": "29655",
+        "gasLimit": "37901",
+        "tx": "0x4927080e16c803b728435d2c688a45af35a691096aa23634ad7ebb425b8dc5e1",
+        "stage": "core"
+      },
+      "reserve.sweep": {
+        "gasUsed": "41189",
+        "gasLimit": "46104",
+        "tx": "0xd60ea6ae3652c8337c2fcd264daf56cc94f0aeb9ae4f6f64c0f743d7e927017b",
+        "stage": "core"
+      },
+      "seed.open": {
+        "gasUsed": "396642",
+        "gasLimit": "449664",
+        "tx": "0x64d4be5d3e320c43d85c16487ae7efabf03d4e23483914eac4622f077dae2c73",
+        "stage": "seed-liquidity"
+      },
+      "seed.mint.fETH.1": {
+        "gasUsed": "51926",
+        "gasLimit": "57119",
+        "tx": "0x23a7d016992435e2dded13b59d2d0a59cff1ccc5876450efb11802b73d8298ee",
+        "stage": "seed-liquidity"
+      },
+      "seed.flush.fETH": {
+        "gasUsed": "368141",
+        "gasLimit": "410236",
+        "tx": "0x97de27aa66df7e75f6bbebf9f0bc00264c2e551664cecb63bf5bab1d2ac85242",
+        "stage": "seed-liquidity"
+      },
+      "seed.mint.fUSD.1": {
+        "gasUsed": "51428",
+        "gasLimit": "56571",
+        "tx": "0xb19d90c4d830fd5f286af76413a5ffe19511b9bf7ea71fae61413989aae55e23",
+        "stage": "seed-liquidity"
+      },
+      "seed.mint.fUSD.2": {
+        "gasUsed": "34328",
+        "gasLimit": "37761",
+        "tx": "0xd4b5cc95191f6f6970c885dce0763df5844d13aa13e6045bc51a56440a6b3134",
+        "stage": "seed-liquidity"
+      },
+      "seed.mint.fUSD.3": {
+        "gasUsed": "34328",
+        "gasLimit": "37761",
+        "tx": "0x0b6f992058d8d9cf734297569217e536aefc6e5a400e9391f44721c3ac643186",
+        "stage": "seed-liquidity"
+      },
+      "seed.mint.fUSD.4": {
+        "gasUsed": "34328",
+        "gasLimit": "37761",
+        "tx": "0x2ec3c9729f1cadd42c6582a21ca89c9c5c8f3d08d58358090ba1cc3870179f77",
+        "stage": "seed-liquidity"
+      },
+      "seed.mint.fUSD.5": {
+        "gasUsed": "34328",
+        "gasLimit": "37761",
+        "tx": "0x2e02c914c35041442aa3f4334b0bb544c9ed58166c971aaeb2d8795c77e6c4fd",
+        "stage": "seed-liquidity"
+      },
+      "seed.mint.fUSD.6": {
+        "gasUsed": "34328",
+        "gasLimit": "37761",
+        "tx": "0x79f90122245a55d9b72eed4ff867ba0efa053faee58cf699c533e1822b7a3632",
+        "stage": "seed-liquidity"
+      },
+      "seed.mint.fUSD.7": {
+        "gasUsed": "34328",
+        "gasLimit": "37761",
+        "tx": "0xa8942fe9fdb6ff0f8af9634883c83e036c351c5c3d66c8822f05ca0c59893a7b",
+        "stage": "seed-liquidity"
+      },
+      "seed.mint.fUSD.8": {
+        "gasUsed": "34328",
+        "gasLimit": "37761",
+        "tx": "0x6703e77d651646c6db74204e36d9bf5bdb709ba61a5feead2270397d5289a8c7",
+        "stage": "seed-liquidity"
+      },
+      "seed.mint.fUSD.9": {
+        "gasUsed": "34328",
+        "gasLimit": "37761",
+        "tx": "0x5cb47ba5c0a7f2ae33c79a96fc025b08044cb43a97e1b65472b5219eea02c1cf",
+        "stage": "seed-liquidity"
+      },
+      "seed.mint.fUSD.10": {
+        "gasUsed": "34328",
+        "gasLimit": "37761",
+        "tx": "0x25d7bf1f7ac55b646015669f40588f230cf9766a6211e0081742a0ff38e5501b",
+        "stage": "seed-liquidity"
+      },
+      "seed.mint.fUSD.11": {
+        "gasUsed": "34328",
+        "gasLimit": "37761",
+        "tx": "0x2842f3b23c983d085e7b6c76219aa624e9fb1486de99c6c250271d56e598140c",
+        "stage": "seed-liquidity"
+      },
+      "seed.mint.fUSD.12": {
+        "gasUsed": "34328",
+        "gasLimit": "37761",
+        "tx": "0xa2713cf7d7fac435aa4f2b26b88064ca6ef1ff018eac31cb432bbac09e7afb2e",
+        "stage": "seed-liquidity"
+      },
+      "seed.mint.fUSD.13": {
+        "gasUsed": "34328",
+        "gasLimit": "37761",
+        "tx": "0x5b9114e9165d6287800939d9fe49ccf646a0b26b772d9c549bdbcd3c60dc5bbd",
+        "stage": "seed-liquidity"
+      },
+      "seed.mint.fUSD.14": {
+        "gasUsed": "34328",
+        "gasLimit": "37761",
+        "tx": "0x8a90933dfe8df24d621a454e00ec556d6953971d4d81f441bd85a7a42c7417eb",
+        "stage": "seed-liquidity"
+      },
+      "seed.mint.fUSD.15": {
+        "gasUsed": "34328",
+        "gasLimit": "37761",
+        "tx": "0x319a2acb931b7eb13693e0f62b86a66edbd48aa775571f7e841f3c65de6e2e52",
+        "stage": "seed-liquidity"
+      },
+      "seed.mint.fUSD.16": {
+        "gasUsed": "34328",
+        "gasLimit": "37761",
+        "tx": "0xd3a71962a97fbaff52e2a24a44b9b65a02bbf0efcaef5478140f8de38576f7e8",
+        "stage": "seed-liquidity"
+      },
+      "seed.mint.fUSD.17": {
+        "gasUsed": "34328",
+        "gasLimit": "37761",
+        "tx": "0x36ac3cfe66379cc3c9b18092f3365c107fd9307e808dcb10b0d99964cc0cc82c",
+        "stage": "seed-liquidity"
+      },
+      "seed.mint.fUSD.18": {
+        "gasUsed": "34328",
+        "gasLimit": "37761",
+        "tx": "0xa23cf6bd4152035c724454b44fbc2aa592d55c72aa2cdeaee45e84c6a5fef42b",
+        "stage": "seed-liquidity"
+      },
+      "seed.flush.fUSD": {
+        "gasUsed": "100860",
+        "gasLimit": "116226",
+        "tx": "0xb46c0da8697b0c3b87504be82a43fe8d16e43af3bb935c1da8e4235da83fb7f5",
+        "stage": "seed-liquidity"
+      },
+      "seed.mint.fBTC.1": {
+        "gasUsed": "51878",
+        "gasLimit": "57066",
+        "tx": "0x690d965b686f2e0e71133509cee29af64139f80da281b04c68a435e9f039d0d9",
+        "stage": "seed-liquidity"
+      },
+      "seed.flush.fBTC": {
+        "gasUsed": "100828",
+        "gasLimit": "116191",
+        "tx": "0xc89cd5f764d4f867fcda7c5d908d362867dcf8dff69764f46a1b4c1d152075cc",
+        "stage": "seed-liquidity"
+      },
+      "seed.add.fETH": {
+        "gasUsed": "711365",
+        "gasLimit": "762193",
+        "tx": "0x24d0802aefbe5fbfede9dd4343e765b281de6e6a08592ab8ae7c3854ba4078e1",
+        "stage": "seed-liquidity"
+      },
+      "seed.poke.fETH": {
+        "gasUsed": "135376",
+        "gasLimit": "148914",
+        "tx": "0x394a6a826a3e3da64fc6ca40a6072312657079b1ba5f3068d37f3cfd1755f93e",
+        "stage": "seed-liquidity"
+      },
+      "seed.add.fBTC": {
+        "gasUsed": "704079",
+        "gasLimit": "759542",
+        "tx": "0xa1016004a98a6edb9a04092fbc2310e5269719495b94d3fecae88e8e8123251c",
+        "stage": "seed-liquidity"
+      },
+      "seed.poke.fBTC": {
+        "gasUsed": "144307",
+        "gasLimit": "158738",
+        "tx": "0x3a20bed91b15d24625c0e856438aeb2d7f10762b5c29181e96d5846bebd0dbc9",
+        "stage": "seed-liquidity"
+      },
+      "seal.ledger": {
+        "gasUsed": "50547",
+        "gasLimit": "55602",
+        "tx": "0xb707e20fcf7e67cfd85d237e734b10b298e2fe238c70e297c42d59429d1be89f",
+        "stage": "seal"
+      }
+    }
+  },
+  "explorer": "https://explore.qore.network"
+}

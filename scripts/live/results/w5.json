@@ -1,0 +1,199 @@
+[
+  {
+    "at": "2026-11-28T18:25:52.444Z",
+    "gate": "W5",
+    "open1": {
+      "label": "open window",
+      "from": "qor16cjld0dve8x85xu555s6wtayj8z6fdvmadjsj5",
+      "messages": [
+        "/qorechain.pqc.v1.MsgOpenEVMWindow"
+      ],
+      "hybrid": true,
+      "sequence": "36",
+      "simulate": {
+        "ok": true,
+        "gas_used": "187350"
+      },
+      "gasLimit": 243555,
+      "feeUqor": "36534",
+      "broadcast": {
+        "code": 0,
+        "codespace": "",
+        "txhash": "7AC43676DE933B2BEE710B50D7DDD75BF7A39F5C2D9A45A8B0FF9FA1FBFED7C8",
+        "raw_log": ""
+      },
+      "result": {
+        "code": 0,
+        "codespace": "",
+        "height": "10924480",
+        "gas_used": "187300",
+        "gas_wanted": "243555",
+        "raw_log": ""
+      },
+      "chargedUqor": "36534"
+    },
+    "baseline": {
+      "label": "baseline self-transfer",
+      "from": "0xd625f6BdACc9cc7A1b94A521A72FA491C5A4B59b",
+      "to": "0xd625f6BdACc9cc7A1b94A521A72FA491C5A4B59b",
+      "value": "0",
+      "calldataBytes": 0,
+      "nonce": "37",
+      "gasLimit": "21000",
+      "maxFeePerGas": "162500000000",
+      "windowCostUqor": "3413",
+      "signedHash": "0x590d37c3ed71a16fb43699246fe2c7ee7c039d4f9e694c74691e60f5a516bb10",
+      "admitted": true,
+      "hash": "0x590d37c3ed71a16fb43699246fe2c7ee7c039d4f9e694c74691e60f5a516bb10",
+      "status": 1,
+      "block": 10924482,
+      "gasUsed": "21000",
+      "effectiveGasPrice": "112500000000",
+      "feeQOR": "0.0023625",
+      "contractAddress": null,
+      "logs": 0,
+      "nonceAfter": "38",
+      "weiCharged": "2362500000000000"
+    },
+    "held": {
+      "nonceNow": "38",
+      "H1": {
+        "nonce": "39",
+        "hash": "0xfefd110e321cd36300b0484ffcc56ab7aab234762551454eb3eb132a4029362a"
+      },
+      "H2": {
+        "nonce": "40",
+        "hash": "0x5aedf753b8115d827152f493a218844c78803d39e29f9d129d5c1ad72d1c8528"
+      }
+    },
+    "close": {
+      "label": "close window",
+      "from": "qor16cjld0dve8x85xu555s6wtayj8z6fdvmadjsj5",
+      "messages": [
+        "/qorechain.pqc.v1.MsgCloseEVMWindow"
+      ],
+      "hybrid": true,
+      "sequence": "38",
+      "simulate": {
+        "ok": true,
+        "gas_used": "170581"
+      },
+      "gasLimit": 221756,
+      "feeUqor": "33264",
+      "broadcast": {
+        "code": 0,
+        "codespace": "",
+        "txhash": "41C9B2741E4B3A04D94CEF04DA9A8731E0F9A4105D322BDBBB615706B6719E5E",
+        "raw_log": ""
+      },
+      "result": {
+        "code": 0,
+        "codespace": "",
+        "height": "10924485",
+        "gas_used": "170492",
+        "gas_wanted": "221756",
+        "raw_log": ""
+      },
+      "chargedUqor": "33264"
+    },
+    "windowAfterClose": {
+      "found": false
+    },
+    "evmHeightAtFreshAttempt": "10924486",
+    "freshAfterClose": {
+      "label": "fresh tx right after close",
+      "from": "0xd625f6BdACc9cc7A1b94A521A72FA491C5A4B59b",
+      "to": "0xd625f6BdACc9cc7A1b94A521A72FA491C5A4B59b",
+      "value": "0",
+      "calldataBytes": 0,
+      "nonce": "39",
+      "gasLimit": "21000",
+      "maxFeePerGas": "162500000000",
+      "windowCostUqor": "3413",
+      "signedHash": "0x4581d364454d7affd858232f843aee876d6513f0d3220cdcc3eec5f67203f59f",
+      "admitted": false,
+      "error": {
+        "code": -32000,
+        "message": "failed to broadcast transaction: account qor16cjld0dve8x85xu555s6wtayj8z6fdvmadjsj5 has no open EVM authorisation window; open one with MsgOpenEVMWindow, signed on the Cosmos lane with the account's post-quantum key: no open EVM authorisation window: no open EVM authorisation window [cosmossdk.io/errors@v1.0.2/errors.go:77]"
+      },
+      "nonceAfter": "39",
+      "weiCharged": "0"
+    },
+    "H1viaRpc": {
+      "admitted": false,
+      "error": {
+        "code": -32000,
+        "message": "failed to broadcast transaction: account qor16cjld0dve8x85xu555s6wtayj8z6fdvmadjsj5 has no open EVM authorisation window; open one with MsgOpenEVMWindow, signed on the Cosmos lane with the account's post-quantum key: no open EVM authorisation window: no open EVM authorisation window [cosmossdk.io/errors@v1.0.2/errors.go:77]"
+      }
+    },
+    "H1viaLcd": {
+      "code": 26,
+      "codespace": "pqc",
+      "txhash": "7D1541937EB54A62667D4429E00516F6E6B3EBA16CCCA81D05F8981662B0FEC3",
+      "raw_log": "account qor16cjld0dve8x85xu555s6wtayj8z6fdvmadjsj5 has no open EVM authorisation window; open one with MsgOpenEVMWindow, signed on the Cosmos lane with the account's post-quantum key: no open EVM authorisation window"
+    },
+    "nonceAfterRefusals": "39",
+    "open2": {
+      "label": "open window",
+      "from": "qor16cjld0dve8x85xu555s6wtayj8z6fdvmadjsj5",
+      "messages": [
+        "/qorechain.pqc.v1.MsgOpenEVMWindow"
+      ],
+      "hybrid": true,
+      "sequence": "39",
+      "simulate": {
+        "ok": true,
+        "gas_used": "187389"
+      },
+      "gasLimit": 243606,
+      "feeUqor": "36541",
+      "broadcast": {
+        "code": 0,
+        "codespace": "",
+        "txhash": "CF73B3E29CC405065BE212869D3BEB2434F88EB93970623567EAFD995EF2449A",
+        "raw_log": ""
+      },
+      "result": {
+        "code": 0,
+        "codespace": "",
+        "height": "10924495",
+        "gas_used": "187300",
+        "gas_wanted": "243606",
+        "raw_log": ""
+      },
+      "chargedUqor": "36541"
+    },
+    "nonceAfterReopen": "40",
+    "H1afterReopen": {
+      "admitted": false,
+      "error": {
+        "code": -32000,
+        "message": "failed to broadcast transaction: nonce too low: next nonce 40, tx nonce 39: internal [cosmossdk.io/errors@v1.0.2/errors.go:77]"
+      }
+    },
+    "H2afterReopen": {
+      "admitted": true,
+      "hash": "0x5aedf753b8115d827152f493a218844c78803d39e29f9d129d5c1ad72d1c8528",
+      "status": 1,
+      "block": 10924497,
+      "gasUsed": "21000",
+      "effectiveGasPrice": "112500000000",
+      "feeQOR": "0.0023625",
+      "contractAddress": null,
+      "logs": 0
+    },
+    "windowEnd": {
+      "live": true,
+      "opened": "10924495",
+      "expiry": "10924795",
+      "max_txs": "5",
+      "used_txs": "1",
+      "remaining_txs": "4",
+      "max_value": "2000000",
+      "used_value": "3413",
+      "remaining_value": "1996587",
+      "allowed_targets": [],
+      "native_only": false
+    }
+  }
+]

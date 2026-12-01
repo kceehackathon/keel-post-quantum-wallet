@@ -1,0 +1,482 @@
+[
+  {
+    "at": "2026-11-28T18:12:58.691Z",
+    "gate": "W2",
+    "victim": {
+      "evm": "0x0502Bff4ff4eBdC548A8De8FD17d794F5fd64108",
+      "qor": "qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk"
+    },
+    "before": {
+      "uqor": "1941630",
+      "wei": "1941630000000000000",
+      "nonce": "1",
+      "window": {
+        "found": false
+      }
+    },
+    "attempts": [
+      {
+        "lane": "evm",
+        "name": "EVM plain transfer 0.01 QOR to dev",
+        "signedHash": "0x337f4bb0449b30e750c60bed014b984b0305d21bee6ad0c474bbf413db76b609",
+        "nonce": "1",
+        "viaEthSendRawTransaction": {
+          "admitted": false,
+          "error": {
+            "code": -32000,
+            "message": "failed to broadcast transaction: account qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk has no open EVM authorisation window; open one with MsgOpenEVMWindow, signed on the Cosmos lane with the account's post-quantum key: no open EVM authorisation window: no open EVM authorisation window [cosmossdk.io/errors@v1.0.2/errors.go:77]"
+          }
+        },
+        "viaLcdMsgEthereumTx": {
+          "code": 26,
+          "codespace": "pqc",
+          "txhash": "DD99529A66902C3E1AB6032A42B6D5B65D8B9CA29E157E1E6B4DEA302D911110",
+          "raw_log": "account qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk has no open EVM authorisation window; open one with MsgOpenEVMWindow, signed on the Cosmos lane with the account's post-quantum key: no open EVM authorisation window"
+        },
+        "nonceAfter": "1"
+      },
+      {
+        "lane": "evm",
+        "name": "EVM contract call TestToken.mint(victim,1)",
+        "signedHash": "0x0d94e1d992ed6cb384dd3aa49e1a1d0ff02be1506a5f535891ed1689241f3ba5",
+        "nonce": "1",
+        "viaEthSendRawTransaction": {
+          "admitted": false,
+          "error": {
+            "code": -32000,
+            "message": "failed to broadcast transaction: account qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk has no open EVM authorisation window; open one with MsgOpenEVMWindow, signed on the Cosmos lane with the account's post-quantum key: no open EVM authorisation window: no open EVM authorisation window [cosmossdk.io/errors@v1.0.2/errors.go:77]"
+          }
+        },
+        "viaLcdMsgEthereumTx": {
+          "code": 26,
+          "codespace": "pqc",
+          "txhash": "DFFA5754DF94DAC4FE1F56694694BB4EEE026F99599E44442856357ABF3B2141",
+          "raw_log": "account qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk has no open EVM authorisation window; open one with MsgOpenEVMWindow, signed on the Cosmos lane with the account's post-quantum key: no open EVM authorisation window"
+        },
+        "nonceAfter": "1"
+      },
+      {
+        "lane": "evm",
+        "name": "EVM contract creation (LiveCallee)",
+        "signedHash": "0xf4635cd8b36e870cf433ce2c26f9777262ccbd00ce44033d6d3ce06db8cd9131",
+        "nonce": "1",
+        "viaEthSendRawTransaction": {
+          "admitted": false,
+          "error": {
+            "code": -32000,
+            "message": "failed to broadcast transaction: account qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk has no open EVM authorisation window; open one with MsgOpenEVMWindow, signed on the Cosmos lane with the account's post-quantum key: no open EVM authorisation window: no open EVM authorisation window [cosmossdk.io/errors@v1.0.2/errors.go:77]"
+          }
+        },
+        "viaLcdMsgEthereumTx": {
+          "code": 26,
+          "codespace": "pqc",
+          "txhash": "4BD9AE4F27CDF773ABB2E50F10164562E78F816CA7E7AED6FC3BA483AFAFC444",
+          "raw_log": "account qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk has no open EVM authorisation window; open one with MsgOpenEVMWindow, signed on the Cosmos lane with the account's post-quantum key: no open EVM authorisation window"
+        },
+        "nonceAfter": "1"
+      },
+      {
+        "lane": "cosmos",
+        "name": "MsgSend 0.01 QOR classical-only (no PQC extension)",
+        "r": {
+          "label": "",
+          "from": "qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk",
+          "messages": [
+            "/cosmos.bank.v1beta1.MsgSend"
+          ],
+          "hybrid": false,
+          "sequence": "1",
+          "simulate": {
+            "ok": true,
+            "gas_used": "133837"
+          },
+          "gasLimit": 300000,
+          "feeUqor": "45000",
+          "broadcast": {
+            "code": 20,
+            "codespace": "pqc",
+            "txhash": "026AD4FB65B231A1F7EA68D96A6F978837990D66A159C3C41A0C47D731E580F0",
+            "raw_log": "account qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk has a registered PQC key and must include the hybrid signature extension (hybrid mode: required): hybrid PQC signature required"
+          },
+          "chargedUqor": "0"
+        }
+      },
+      {
+        "lane": "cosmos",
+        "name": "MsgSend 0.01 QOR hybrid with a random (unregistered) ML-DSA key",
+        "r": {
+          "label": "",
+          "from": "qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk",
+          "messages": [
+            "/cosmos.bank.v1beta1.MsgSend"
+          ],
+          "hybrid": true,
+          "sequence": "1",
+          "simulate": {
+            "ok": true,
+            "gas_used": "187449"
+          },
+          "gasLimit": 300000,
+          "feeUqor": "45000",
+          "broadcast": {
+            "code": 21,
+            "codespace": "pqc",
+            "txhash": "0B3C8CAB249AD0F22F2D0A559CD5DC42D97F60665E1F6F67074C0F857D8211EB",
+            "raw_log": "PQC signature verification failed for qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk: hybrid PQC signature verification failed"
+          },
+          "chargedUqor": "0"
+        }
+      },
+      {
+        "lane": "cosmos",
+        "name": "MsgSend 0.01 QOR hybrid with a DIFFERENT registered account's key (dev)",
+        "r": {
+          "label": "",
+          "from": "qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk",
+          "messages": [
+            "/cosmos.bank.v1beta1.MsgSend"
+          ],
+          "hybrid": true,
+          "sequence": "1",
+          "simulate": {
+            "ok": true,
+            "gas_used": "187449"
+          },
+          "gasLimit": 300000,
+          "feeUqor": "45000",
+          "broadcast": {
+            "code": 21,
+            "codespace": "pqc",
+            "txhash": "FD519DA5A2D52E95C5FF17FEFC712DAC1C7CA89AAD325EABAD3B8A718C23B05E",
+            "raw_log": "PQC signature verification failed for qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk: hybrid PQC signature verification failed"
+          },
+          "chargedUqor": "0"
+        }
+      },
+      {
+        "lane": "cosmos",
+        "name": "CONTROL MsgSend 1 uqor hybrid with the victim's own registered key",
+        "r": {
+          "label": "",
+          "from": "qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk",
+          "messages": [
+            "/cosmos.bank.v1beta1.MsgSend"
+          ],
+          "hybrid": true,
+          "sequence": "1",
+          "simulate": {
+            "ok": true,
+            "gas_used": "187409"
+          },
+          "gasLimit": 243632,
+          "feeUqor": "36545",
+          "broadcast": {
+            "code": 0,
+            "codespace": "",
+            "txhash": "02CEAD36E2B6F17138B847A722746429816EF10FF15D9697F297371644A5CBDB",
+            "raw_log": ""
+          },
+          "result": {
+            "code": 0,
+            "codespace": "",
+            "height": "10923955",
+            "gas_used": "187359",
+            "gas_wanted": "243632",
+            "raw_log": ""
+          },
+          "chargedUqor": "36546"
+        }
+      }
+    ],
+    "unregControl": {
+      "before": {
+        "uqor": "500000",
+        "wei": "500000000000000000",
+        "nonce": "0",
+        "window": {
+          "found": false
+        }
+      },
+      "rpc": {
+        "admitted": false,
+        "error": {
+          "code": -32000,
+          "message": "failed to broadcast transaction: account qor1lm649hg5ar72n38u2qxh26hl7tp0zfzdrsnn0p has no usable registered post-quantum key; the EVM lane requires one, like every other lane: no open EVM authorisation window: no open EVM authorisation window [cosmossdk.io/errors@v1.0.2/errors.go:77]"
+        }
+      },
+      "after": {
+        "uqor": "500000",
+        "wei": "500000000000000000",
+        "nonce": "0",
+        "window": {
+          "found": false
+        }
+      }
+    },
+    "after": {
+      "uqor": "1905084",
+      "wei": "1905084000000000000",
+      "nonce": "2",
+      "window": {
+        "found": false
+      }
+    },
+    "victimPqcAfter": {
+      "key_type": "hybrid",
+      "possession_proven": true,
+      "created_at_height": "10923818"
+    }
+  },
+  {
+    "at": "2026-11-28T18:28:35.458Z",
+    "gate": "W2",
+    "victim": {
+      "evm": "0x0502Bff4ff4eBdC548A8De8FD17d794F5fd64108",
+      "qor": "qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk"
+    },
+    "before": {
+      "uqor": "1905084",
+      "wei": "1905084000000000000",
+      "nonce": "2",
+      "window": {
+        "found": false
+      }
+    },
+    "attempts": [
+      {
+        "lane": "evm",
+        "name": "EVM plain transfer 0.01 QOR to dev",
+        "signedHash": "0xc6cdcaed689a8722bdec8d20a14b4d9a616e75b2088679a1a91172b8e9a1bd5c",
+        "nonce": "2",
+        "viaEthSendRawTransaction": {
+          "admitted": false,
+          "error": {
+            "code": -32000,
+            "message": "failed to broadcast transaction: account qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk has no open EVM authorisation window; open one with MsgOpenEVMWindow, signed on the Cosmos lane with the account's post-quantum key: no open EVM authorisation window: no open EVM authorisation window [cosmossdk.io/errors@v1.0.2/errors.go:77]"
+          }
+        },
+        "viaLcdMsgEthereumTx": {
+          "code": 26,
+          "codespace": "pqc",
+          "txhash": "BC25441CBAB1BAE56616C880F296194C59C06FE07482A29B4738103BC63235B4",
+          "raw_log": "account qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk has no open EVM authorisation window; open one with MsgOpenEVMWindow, signed on the Cosmos lane with the account's post-quantum key: no open EVM authorisation window"
+        },
+        "nonceAfter": "2"
+      },
+      {
+        "lane": "evm",
+        "name": "EVM contract call TestToken.mint(victim,1)",
+        "signedHash": "0x2769c201808ccb6f05918324410e9246f050c5b2d0ffe12f8e595924fe7b9408",
+        "nonce": "2",
+        "viaEthSendRawTransaction": {
+          "admitted": false,
+          "error": {
+            "code": -32000,
+            "message": "failed to broadcast transaction: account qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk has no open EVM authorisation window; open one with MsgOpenEVMWindow, signed on the Cosmos lane with the account's post-quantum key: no open EVM authorisation window: no open EVM authorisation window [cosmossdk.io/errors@v1.0.2/errors.go:77]"
+          }
+        },
+        "viaLcdMsgEthereumTx": {
+          "code": 26,
+          "codespace": "pqc",
+          "txhash": "8F81C884069E4A9B218E4AECF395A944AF4742F0A9046F949F8FF997B70F1FA3",
+          "raw_log": "account qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk has no open EVM authorisation window; open one with MsgOpenEVMWindow, signed on the Cosmos lane with the account's post-quantum key: no open EVM authorisation window"
+        },
+        "nonceAfter": "2"
+      },
+      {
+        "lane": "evm",
+        "name": "EVM contract creation (LiveCallee)",
+        "signedHash": "0x839e270e817cf84b912882cc1aa8039b924eb7f76c63eca174cf53ecdee9e682",
+        "nonce": "2",
+        "viaEthSendRawTransaction": {
+          "admitted": false,
+          "error": {
+            "code": -32000,
+            "message": "failed to broadcast transaction: account qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk has no open EVM authorisation window; open one with MsgOpenEVMWindow, signed on the Cosmos lane with the account's post-quantum key: no open EVM authorisation window: no open EVM authorisation window [cosmossdk.io/errors@v1.0.2/errors.go:77]"
+          }
+        },
+        "viaLcdMsgEthereumTx": {
+          "code": 26,
+          "codespace": "pqc",
+          "txhash": "DC625277B6361DE01CA9EC1853FD10E90422D284E4DCDC4BE0E222C7B80AC5D0",
+          "raw_log": "account qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk has no open EVM authorisation window; open one with MsgOpenEVMWindow, signed on the Cosmos lane with the account's post-quantum key: no open EVM authorisation window"
+        },
+        "nonceAfter": "2"
+      },
+      {
+        "lane": "cosmos",
+        "name": "MsgSend 0.01 QOR classical-only (no PQC extension)",
+        "r": {
+          "label": "",
+          "from": "qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk",
+          "messages": [
+            "/cosmos.bank.v1beta1.MsgSend"
+          ],
+          "hybrid": false,
+          "sequence": "2",
+          "simulate": {
+            "ok": true,
+            "gas_used": "133798"
+          },
+          "gasLimit": 300000,
+          "feeUqor": "45000",
+          "broadcast": {
+            "code": 20,
+            "codespace": "pqc",
+            "txhash": "AC3D0FBB122EB0601DD7EE373E039D0FD9CCCE7DBA8071A30B21FC5C9E4F904C",
+            "raw_log": "account qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk has a registered PQC key and must include the hybrid signature extension (hybrid mode: required): hybrid PQC signature required"
+          },
+          "chargedUqor": "0"
+        }
+      },
+      {
+        "lane": "cosmos",
+        "name": "MsgSend 0.01 QOR hybrid with a random (unregistered) ML-DSA key",
+        "r": {
+          "label": "",
+          "from": "qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk",
+          "messages": [
+            "/cosmos.bank.v1beta1.MsgSend"
+          ],
+          "hybrid": true,
+          "sequence": "2",
+          "simulate": {
+            "ok": true,
+            "gas_used": "187449"
+          },
+          "gasLimit": 300000,
+          "feeUqor": "45000",
+          "broadcast": {
+            "code": 21,
+            "codespace": "pqc",
+            "txhash": "A45A7EACADB646E4C89E26FB8220DABFA522520F6F8165DC828749CFDB3E3972",
+            "raw_log": "PQC signature verification failed for qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk: hybrid PQC signature verification failed"
+          },
+          "chargedUqor": "0"
+        }
+      },
+      {
+        "lane": "cosmos",
+        "name": "MsgSend 0.01 QOR hybrid with a DIFFERENT registered account's key (dev)",
+        "r": {
+          "label": "",
+          "from": "qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk",
+          "messages": [
+            "/cosmos.bank.v1beta1.MsgSend"
+          ],
+          "hybrid": true,
+          "sequence": "2",
+          "simulate": {
+            "ok": true,
+            "gas_used": "187449"
+          },
+          "gasLimit": 300000,
+          "feeUqor": "45000",
+          "broadcast": {
+            "code": 21,
+            "codespace": "pqc",
+            "txhash": "EEDE9DC4BDB43679614AE3C699292A90931A0C77E8F0A78146EEB550F64706C0",
+            "raw_log": "PQC signature verification failed for qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk: hybrid PQC signature verification failed"
+          },
+          "chargedUqor": "0"
+        }
+      },
+      {
+        "lane": "cosmos",
+        "name": "CONTROL MsgSend 1 uqor hybrid with the victim's own registered key",
+        "r": {
+          "label": "",
+          "from": "qor1q5ptla8lf67u2j9gm68azltefa0avsgg6axmgk",
+          "messages": [
+            "/cosmos.bank.v1beta1.MsgSend"
+          ],
+          "hybrid": true,
+          "sequence": "2",
+          "simulate": {
+            "ok": true,
+            "gas_used": "187409"
+          },
+          "gasLimit": 243632,
+          "feeUqor": "36545",
+          "broadcast": {
+            "code": 0,
+            "codespace": "",
+            "txhash": "29B73599756D30F4D4BADC749BC9C1F7DFF0BEF5CECBF797955553F1933E9D24",
+            "raw_log": ""
+          },
+          "result": {
+            "code": 0,
+            "codespace": "",
+            "height": "10924599",
+            "gas_used": "187359",
+            "gas_wanted": "243632",
+            "raw_log": ""
+          },
+          "chargedUqor": "36546"
+        }
+      }
+    ],
+    "unregControl": {
+      "before": {
+        "uqor": "600000",
+        "wei": "600000000000000000",
+        "nonce": "0",
+        "window": {
+          "found": false
+        }
+      },
+      "rpc": {
+        "admitted": false,
+        "error": {
+          "code": -32000,
+          "message": "failed to broadcast transaction: account qor1lm649hg5ar72n38u2qxh26hl7tp0zfzdrsnn0p has no usable registered post-quantum key; the EVM lane requires one, like every other lane: no open EVM authorisation window: no open EVM authorisation window [cosmossdk.io/errors@v1.0.2/errors.go:77]"
+        }
+      },
+      "cosmosClassicalSend": {
+        "label": "",
+        "from": "qor1lm649hg5ar72n38u2qxh26hl7tp0zfzdrsnn0p",
+        "messages": [
+          "/cosmos.bank.v1beta1.MsgSend"
+        ],
+        "hybrid": false,
+        "sequence": "0",
+        "simulate": {
+          "ok": false,
+          "http": 500,
+          "code": 2,
+          "message": "spendable balance 600000uqor is smaller than 750000uqor: insufficient funds: insufficient funds [cosmos/cosmos-sdk@v0.53.8/x/auth/ante/fee.go:137] with gas used: '25797'"
+        },
+        "gasLimit": 300000,
+        "feeUqor": "45000",
+        "broadcast": {
+          "code": 8,
+          "codespace": "pqc",
+          "txhash": "C1257408F5B771861BB53D8C0D7462A53EC02C7ECC986D849D76900F39564432",
+          "raw_log": "account has no PQC key and classical fallback is disabled: classical fallback not allowed"
+        },
+        "chargedUqor": "0"
+      },
+      "after": {
+        "uqor": "600000",
+        "wei": "600000000000000000",
+        "nonce": "0",
+        "window": {
+          "found": false
+        }
+      }
+    },
+    "after": {
+      "uqor": "1868538",
+      "wei": "1868538000000000000",
+      "nonce": "3",
+      "window": {
+        "found": false
+      }
+    },
+    "victimPqcAfter": {
+      "key_type": "hybrid",
+      "possession_proven": true,
+      "created_at_height": "10923818"
+    }
+  }
+]
