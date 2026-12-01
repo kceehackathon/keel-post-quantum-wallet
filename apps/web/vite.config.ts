@@ -5,7 +5,7 @@
 //   npm run build:approver  -> dist/approver/   the Approver only; set VITE_APP_ORIGINS to the app's origin(s)
 // The two-origin pair is the recommended deployment (README "Hosting"): on one origin, any script that runs on the
 // app page can reach the Approver's storage. Nothing in the code changes between the two; only these values do.
-import { defineConfig, loadEnv } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { execSync } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -38,6 +38,24 @@ function manifestPath(network: string, explicit?: string): string {
   return p;
 }
 
+/**
+ * The SDK (sdk/keel) lives outside this package. Where the repository root has no node_modules of its own (a hosted
+ * build installs only apps/web), its imports of @noble/hashes would stay unresolved, so resolve them from this
+ * package. Only the SDK is redirected: ethers keeps its own 1.x copy.
+ */
+function sdkDeps(): Plugin {
+  const sdkDir = resolve(repoRoot, "sdk").split("\\").join("/") + "/";
+  return {
+    name: "keel-sdk-deps",
+    enforce: "pre",
+    async resolveId(source, importer) {
+      if (!importer || !source.startsWith("@noble/hashes")) return null;
+      if (!importer.split("\\").join("/").includes(sdkDir)) return null;
+      return this.resolve(source, resolve(here, "src/index.ts"), { skipSelf: true });
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, here, "");
   const network = env.VITE_KEEL_NETWORK || "local";
@@ -55,7 +73,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     root: here,
-    plugins: [react()],
+    plugins: [sdkDeps(), react()],
     define: {
       __KEEL_BUILD__: JSON.stringify({ commit: gitCommit(), builtAt: new Date().toISOString(), target: mode === "app" || mode === "approver" ? mode : "both" }),
     },
