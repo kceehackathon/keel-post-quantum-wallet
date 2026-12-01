@@ -15,14 +15,15 @@ const here = __dirname;
 const repoRoot = resolve(here, "../..");
 
 function gitCommit(): string {
+  // A hosted build (Vercel, Netlify) is always an exact commit, and the host names it in the environment.
+  const hosted = process.env.VERCEL_GIT_COMMIT_SHA || process.env.COMMIT_REF || "";
+  if (hosted) return hosted.slice(0, 12);
   try {
     const c = execSync("git rev-parse --short=12 HEAD", { cwd: here, stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
     const dirty = execSync("git status --porcelain -- .", { cwd: here, stdio: ["ignore", "pipe", "ignore"] }).toString().trim() ? "+changes" : "";
     return c + dirty;
   } catch {
-    // Hosted builds (Vercel) have no .git directory; the host passes the commit in the environment instead.
-    const hosted = process.env.VERCEL_GIT_COMMIT_SHA || process.env.COMMIT_REF || "";
-    return hosted ? hosted.slice(0, 12) : "unknown";
+    return "unknown";
   }
 }
 
