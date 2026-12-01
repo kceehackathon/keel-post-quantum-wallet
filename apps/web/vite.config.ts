@@ -20,7 +20,9 @@ function gitCommit(): string {
     const dirty = execSync("git status --porcelain -- .", { cwd: here, stdio: ["ignore", "pipe", "ignore"] }).toString().trim() ? "+changes" : "";
     return c + dirty;
   } catch {
-    return "unknown";
+    // Hosted builds (Vercel) have no .git directory; the host passes the commit in the environment instead.
+    const hosted = process.env.VERCEL_GIT_COMMIT_SHA || process.env.COMMIT_REF || "";
+    return hosted ? hosted.slice(0, 12) : "unknown";
   }
 }
 
