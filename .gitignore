@@ -1,0 +1,16 @@
+node_modules/
+artifacts/
+cache/
+coverage/
+.env
+.env.*
+*.key
+*.pem
+*.sk
+*.secret
+secrets/
+keys/
+*.keystore
+apps/web/node_modules/
+apps/web/dist/
+*.tmp.js

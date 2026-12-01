@@ -1,0 +1,56 @@
+{
+  "name": "keel",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Keel: a post-quantum wallet account on the QoreChain Diana testnet. The everyday ECDSA key spends only a small daily allowance; larger actions need an ML-DSA-87 signature checked on chain by the pqcVerify precompile.",
+  "engines": {
+    "node": ">=24",
+    "npm": ">=11"
+  },
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "test:fast": "node -e \"process.exit(require('child_process').spawnSync(process.execPath,['node_modules/hardhat/internal/cli/bootstrap.js','test'],{stdio:'inherit',env:{...process.env,RENDER_PARITY_N:'500',KEEL_FUZZ_SEQS:'200',KEEL_FUZZ_SEQS_MONTH:'100'}}).status??1)\"",
+    "test:app": "npm run --silent hh:dir -- test/app",
+    "test:model": "npm run --silent hh:dir -- test/model",
+    "fuzz:long": "npm run --silent hh:dir -- test/app KEEL_FUZZ=long",
+    "invariants": "npm run --silent hh:dir -- test/app/invariants",
+    "invariants:campaign": "node -e \"process.exit(require('child_process').spawnSync(process.execPath,['node_modules/hardhat/internal/cli/bootstrap.js','test','test/app/invariants/campaign.test.js'],{stdio:'inherit',env:{...process.env}}).status??1)\"",
+    "invariants:long": "node -e \"process.exit(require('child_process').spawnSync(process.execPath,['node_modules/hardhat/internal/cli/bootstrap.js','test','test/app/invariants/campaign.test.js'],{stdio:'inherit',env:{...process.env,KEEL_INVARIANT:'long'}}).status??1)\"",
+    "invariants:seeded-bugs": "node scripts/invariants/seeded-bugs.js",
+    "hh:dir": "node -e \"const fs=require('fs'),p=require('path'),a=process.argv.slice(1),d=a[0],env=Object.fromEntries(a.slice(1).map(x=>x.split('=')));const w=x=>fs.existsSync(x)?fs.readdirSync(x,{withFileTypes:true}).flatMap(e=>e.isDirectory()?w(p.join(x,e.name)):/\\.test\\.js$/.test(e.name)?[p.join(x,e.name)]:[]):[];const f=w(d);if(!f.length){console.log('no tests under '+d);process.exit(0)}process.exit(require('child_process').spawnSync(process.execPath,['node_modules/hardhat/internal/cli/bootstrap.js','test',...f],{stdio:'inherit',env:{...process.env,...env}}).status??1)\"",
+    "experiment:baseline": "hardhat test test/experiments/baseline-drain.test.js",
+    "probe:diana": "node scripts/probe-diana.mjs --out docs/DIANA_PROBE.md",
+    "deploy:local": "hardhat run scripts/deploy/index.js",
+    "deploy:diana": "hardhat run scripts/deploy/index.js --network diana",
+    "live:setup": "node scripts/live/setup-accounts.mjs",
+    "live:deploy": "node scripts/live/deploy-live-contracts.mjs",
+    "live:r2": "node scripts/live/r2-pqcverify-cleartext-350-1024.mjs",
+    "live:w2": "node scripts/live/w2-loggedout-nothing-moves.mjs",
+    "live:w3": "node scripts/live/w3-wallet-key-cannot-login-or-swap-key.mjs",
+    "live:w4": "node scripts/live/w4-scoped-window-internal-calls.mjs",
+    "live:w5": "node scripts/live/w5-close-stops-next-tx.mjs",
+    "live:w7": "node scripts/live/w7-pqcverify-gas-in-tx.mjs",
+    "live:w9": "node scripts/live/w9-maxtxs-exhaustion-and-replace.mjs",
+    "export:abi": "node scripts/export-abi.js",
+    "flatten": "node scripts/flatten.js",
+    "size": "hardhat test test/app/size.test.js"
+  },
+  "devDependencies": {
+    "@noble/hashes": "2.4.0",
+    "@noble/post-quantum": "0.7.1",
+    "@nomicfoundation/hardhat-chai-matchers": "2.1.2",
+    "@nomicfoundation/hardhat-ethers": "3.1.4",
+    "@openzeppelin/contracts": "5.4.0",
+    "chai": "4.5.0",
+    "ethers": "6.17.0",
+    "hardhat": "2.30.0",
+    "solc": "0.8.28"
+  },
+  "dependencies": {
+    "@qorechain/sdk": "0.14.0",
+    "@scure/bip39": "2.4.0",
+    "hash-wasm": "4.13.0"
+  }
+}
