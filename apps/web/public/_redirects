@@ -1,0 +1,3 @@
+# Netlify: the one rewrite Keel needs (D72). The Cosmos LCD sends no CORS headers, so the browser reaches it through
+# the page's own origin. Status 200 = a proxy rewrite, not a redirect. The EVM RPC is called directly (it sends CORS).
+/lcd/*  https://api-testnet.qore.host/:splat  200

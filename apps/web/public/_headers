@@ -1,0 +1,6 @@
+# Netlify headers. The Approver must never be framed (clickjacking of the Approve button), and no page needs to be.
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff

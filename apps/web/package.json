@@ -1,0 +1,45 @@
+{
+  "name": "keel-web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Keel web app (index.html) and Approver (approve.html): two documents that talk only through the Approver protocol.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:app": "vite build --mode app",
+    "build:approver": "vite build --mode approver",
+    "preview": "vite preview",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "local:chain": "node scripts/local-chain.mjs --node",
+    "local:deploy": "node scripts/local-chain.mjs",
+    "walkthrough": "node scripts/walkthrough.mjs"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.4.0",
+    "@noble/post-quantum": "0.7.1",
+    "@scure/bip39": "2.4.0",
+    "ethers": "6.17.0",
+    "hash-wasm": "4.13.0",
+    "keel-sdk": "file:./vendor/keel-sdk",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.0",
+    "@testing-library/react": "16.1.0",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "eslint": "9.17.0",
+    "jsdom": "25.0.1",
+    "playwright-core": "1.49.1",
+    "typescript": "5.6.3",
+    "typescript-eslint": "8.18.1",
+    "vite": "5.4.21",
+    "vitest": "2.1.9"
+  }
+}

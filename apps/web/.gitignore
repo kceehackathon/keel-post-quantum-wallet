@@ -1,0 +1,10 @@
+node_modules/
+dist/
+test/.tmp/
+docs/*.tmp.png
+# output of the local walkthrough scripts (scripts/walkthrough*.mjs, scripts/screens.mjs); not kept in the repo
+docs/m2-*.png
+docs/walkthrough-*.png
+docs/two-origin-walkthrough-*.png
+docs/*walkthrough.log.txt
+docs/redesign/screens.log.txt

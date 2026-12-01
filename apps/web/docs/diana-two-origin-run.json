@@ -1,0 +1,685 @@
+{
+  "network": "diana-m1b",
+  "chainId": 9800,
+  "twoOrigin": true,
+  "app": "http://localhost:4173",
+  "approver": "http://127.0.0.1:4174",
+  "startedAt": "2026-11-29T01:37:24.608Z",
+  "sessions": [
+    {
+      "startedAt": "2026-11-29T01:37:26.377Z",
+      "devQorAtStart": "34.832632",
+      "groups": [
+        "onboardA",
+        "moneyA",
+        "thief"
+      ],
+      "lcdCheck": {
+        "http://localhost:4173": {
+          "status": 200,
+          "network": "qorechain-diana"
+        },
+        "http://127.0.0.1:4174": {
+          "status": 200,
+          "network": "qorechain-diana"
+        }
+      },
+      "consoleErrors": [
+        "A app: Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "A approver: Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "A app: Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "A app: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "A app: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "endedAt": "2026-11-29T01:40:18.500Z",
+      "devQorAtEnd": "33.998386"
+    }
+  ],
+  "steps": [
+    {
+      "id": "A.walletKey",
+      "name": "A: make the wallet key",
+      "startedAt": "2026-11-29T01:37:52.054Z",
+      "txs": [],
+      "shown": "wallet key made (in this browser profile, under a non-extractable key)",
+      "result": "PASS",
+      "seconds": 0.4
+    },
+    {
+      "id": "A.approverKey",
+      "name": "A: create the Approver key and its backup",
+      "startedAt": "2026-11-29T01:37:52.502Z",
+      "txs": [],
+      "shown": "Approver key created (ML-DSA-87; Argon2id 64 MiB + AES-256-GCM), backup file downloaded and test-decrypted",
+      "result": "PASS",
+      "seconds": 3
+    },
+    {
+      "id": "A.fund",
+      "name": "A: fund the new account with test QOR for fees (testnet fee faucet helper)",
+      "startedAt": "2026-11-29T01:37:55.530Z",
+      "txs": [
+        {
+          "who": "faucet (dev account)",
+          "kind": "faucet-qor",
+          "hash": "FF5DD823019B23E254D3EFFBAF9C87C8464B3A52CB9F192D441A17DA3062591C"
+        }
+      ],
+      "shown": "the page showed qor19knw8wu7d3hrx7fjr4reupckvcvdvlv0aykd3s; 0.6 test QOR sent by the faucet helper; the page noticed the funds by itself",
+      "result": "PASS",
+      "seconds": 5.3
+    },
+    {
+      "id": "A.register",
+      "name": "A: register the quantum-safe (Approver) key from the page",
+      "startedAt": "2026-11-29T01:38:00.826Z",
+      "txs": [
+        {
+          "who": "A",
+          "kind": "cosmos",
+          "hash": "628492EFFE37F500A7FE5D9A75AD7885F3F3BD50E539D0C7E180C1C811E7AF4A",
+          "code": 0,
+          "step": "A.register",
+          "at": "2026-11-29T01:38:03.949Z",
+          "height": "10942389",
+          "gasUsed": "299248",
+          "msg": "/qorechain.pqc.v1.MsgRegisterPQCKeyV2"
+        }
+      ],
+      "shown": "MsgRegisterPQCKeyV2 (the account's first tx, classical-only, possession proof signed in the Approver); the page then read pqcKeyStatus = exactly this Approver key",
+      "result": "PASS",
+      "seconds": 6.9
+    },
+    {
+      "id": "A.sheet",
+      "name": "A: recovery sheet; the safe account registers its own key in the Approver",
+      "startedAt": "2026-11-29T01:38:07.766Z",
+      "txs": [
+        {
+          "who": "faucet (dev account)",
+          "kind": "faucet-qor",
+          "hash": "8FC52FC01D8CBC5CBB4E600699A236DC8D3A46213E784DE72E4E891A43945106"
+        },
+        {
+          "who": "A",
+          "kind": "cosmos",
+          "hash": "8BE64409F23C139CA30AFD15CB7EF41C0132CB9F14F53E68E840A8BD78FA77F4",
+          "code": 0,
+          "step": "A.sheet",
+          "at": "2026-11-29T01:38:13.266Z",
+          "height": "10942396",
+          "gasUsed": "299218",
+          "msg": "/qorechain.pqc.v1.MsgRegisterPQCKeyV2"
+        }
+      ],
+      "shown": "safe account 0x11e13D933262cF72815f83FB8c1EB086eEc3bAAA: 0.15 test QOR from the faucet helper; the Approver window registered its key by itself",
+      "result": "PASS",
+      "seconds": 11.8
+    },
+    {
+      "id": "A.open",
+      "name": "A: open the account and log in (window + OPEN ACCOUNT + START SESSION, one approval)",
+      "startedAt": "2026-11-29T01:38:19.530Z",
+      "txs": [
+        {
+          "who": "A",
+          "kind": "cosmos",
+          "hash": "6E007AA05E04BDAB36EDD3805AF4A7A7230C0F5F5E981A30181806253C8DA7D1",
+          "code": 0,
+          "step": "A.open",
+          "at": "2026-11-29T01:38:25.236Z",
+          "height": "10942404",
+          "gasUsed": "191534",
+          "msg": "/qorechain.pqc.v1.MsgOpenEVMWindow"
+        },
+        {
+          "who": "A",
+          "kind": "evm",
+          "hash": "0xf4bd079e3993a28b39255ca930d0b1a751ab7af630b2edf9f7da8620e25f418d",
+          "refused": null,
+          "step": "A.open",
+          "at": "2026-11-29T01:38:29.485Z",
+          "status": 1,
+          "block": 10942407,
+          "to": "0x06b18E8e168391e31f362F2d89c1382C3a0ad958",
+          "gasLimit": "487129",
+          "gasUsed": "442844",
+          "feeQOR": "0.04981995",
+          "windowValueQOR": "0.1035149125",
+          "selector": "0x3f58ff08"
+        },
+        {
+          "who": "A",
+          "kind": "evm",
+          "hash": "0x380c98c57d2a886e18e2dfbcc395020791ba5621afab3ffcd01f9e4e15a15f4e",
+          "refused": null,
+          "step": "A.open",
+          "at": "2026-11-29T01:38:31.991Z",
+          "status": 1,
+          "block": 10942409,
+          "to": "0x06b18E8e168391e31f362F2d89c1382C3a0ad958",
+          "gasLimit": "447236",
+          "gasUsed": "244757",
+          "feeQOR": "0.0275351625",
+          "windowValueQOR": "0.09503765",
+          "selector": "0x771693ca"
+        }
+      ],
+      "shown": "one approval; the status pill says \"Logged in · 5 h 57 m left\"",
+      "result": "PASS",
+      "seconds": 19.2
+    },
+    {
+      "id": "A.deposit",
+      "name": "A: test fUSD into the deposit address; the keeper credits it",
+      "startedAt": "2026-11-29T01:38:38.772Z",
+      "txs": [
+        {
+          "who": "faucet (dev account)",
+          "kind": "faucet-fusd",
+          "hash": "0xe05dbd9aa3374f9c9dead83768b8c0340cb64918a2c5e8f497c0481f6d2c916e"
+        },
+        {
+          "who": "keeper",
+          "kind": "evm",
+          "hash": "0xe64ffd421fe7ee67b40afa2d3d4d8a684dca91be580a9f5633f30a6439f51c48",
+          "what": "KeelLedger.flush",
+          "gasUsed": "365115"
+        }
+      ],
+      "shown": "balance 2,000.00fUSD; credited by the keeper's flush 0xe64ffd421fe7ee67b40afa2d3d4d8a684dca91be580a9f5633f30a6439f51c48",
+      "result": "PASS",
+      "seconds": 16.8
+    },
+    {
+      "id": "A.send25",
+      "name": "A: send 25 fUSD to a new person with the wallet key alone",
+      "startedAt": "2026-11-29T01:38:55.615Z",
+      "txs": [
+        {
+          "who": "A",
+          "kind": "evm",
+          "hash": "0x1c84c581197830f08c9d853ae11b9b8a5717d870eb9ffaab1200d7af1cb5d5b9",
+          "refused": null,
+          "step": "A.send25",
+          "at": "2026-11-29T01:38:57.349Z",
+          "status": 1,
+          "block": 10942426,
+          "to": "0x06b18E8e168391e31f362F2d89c1382C3a0ad958",
+          "gasLimit": "356352",
+          "gasUsed": "309871",
+          "feeQOR": "0.0348604875",
+          "windowValueQOR": "0.0757248",
+          "selector": "0xbcd25ac3"
+        }
+      ],
+      "shown": "✓ SentSent 25.00 fUSD to 0xf4B3…43f8. Transaction 0x1c84c581197830f08c9d853ae11b9b8a5717d870eb9ffaab1200d7af1cb5d5b9.",
+      "result": "PASS",
+      "seconds": 3.3
+    },
+    {
+      "id": "A.withdrawRefused",
+      "name": "A: withdraw 250 fUSD with the wallet key alone (must be refused)",
+      "startedAt": "2026-11-29T01:38:58.943Z",
+      "txs": [],
+      "shown": "✕ This needs your ApproverWith the wallet key alone, money can leave Keel only to a saved payee. Approve it in your Approver, or save the address as a payee first (usable 24 hours later).",
+      "result": "PASS",
+      "seconds": 1.1
+    },
+    {
+      "id": "A.withdrawApprover",
+      "name": "A: the same withdrawal, approved in the Approver",
+      "startedAt": "2026-11-29T01:39:00.061Z",
+      "txs": [
+        {
+          "who": "A",
+          "kind": "evm",
+          "hash": "0x05c53cb338abee7aa4eacea365e33857a8e71d0f84238a626d2b088d413f8239",
+          "refused": null,
+          "step": "A.withdrawApprover",
+          "at": "2026-11-29T01:39:05.021Z",
+          "status": 1,
+          "block": 10942432,
+          "to": "0x06b18E8e168391e31f362F2d89c1382C3a0ad958",
+          "gasLimit": "476700",
+          "gasUsed": "401247",
+          "feeQOR": "0.0451402875",
+          "windowValueQOR": "0.10129875",
+          "selector": "0xc4acf4d6"
+        }
+      ],
+      "shown": "✓ Withdrawal sentWithdrawal of 250.00 fUSD to 0xD831…c81a sent. Transaction 0x05c53cb338abee7aa4eacea365e33857a8e71d0f84238a626d2b088d413f8239.",
+      "result": "PASS",
+      "seconds": 8.2
+    },
+    {
+      "id": "A.heldSend",
+      "name": "A: big send (1,200 fUSD) to a new person: approved, then held 24 hours",
+      "startedAt": "2026-11-29T01:39:08.284Z",
+      "txs": [
+        {
+          "who": "A",
+          "kind": "evm",
+          "hash": "0x570933225d68d03f3fc16653f5ea115b83d3789c34f1407c46be6c62707a1935",
+          "refused": null,
+          "step": "A.heldSend",
+          "at": "2026-11-29T01:39:13.212Z",
+          "status": 1,
+          "block": 10942437,
+          "to": "0x06b18E8e168391e31f362F2d89c1382C3a0ad958",
+          "gasLimit": "531926",
+          "gasUsed": "483440",
+          "feeQOR": "0.054387",
+          "windowValueQOR": "0.113034275",
+          "selector": "0xbcd25ac3"
+        }
+      ],
+      "shown": "✓ Approved: now waitingWaiting 24 hours (item 5): it can be sent tomorrow at 02:39, and you can cancel it until then (Home, \"Waiting\"). | Home, Waiting: Send 1,200.00 fUSD to 0x6F4c…5e16 · item 5⏳Waiting · ready tomorrow at 02:39CancelCancel with Approver",
+      "result": "PASS",
+      "seconds": 9.6
+    },
+    {
+      "id": "A.payLink",
+      "name": "A: create a pay link for 20 fUSD (wallet key)",
+      "startedAt": "2026-11-29T01:39:17.861Z",
+      "txs": [
+        {
+          "who": "A",
+          "kind": "evm",
+          "hash": "0xdf58cff601d399543b906ddaa28959ac531ce98e84ea6bfe7cb47df4a1093f59",
+          "refused": null,
+          "step": "A.payLink",
+          "at": "2026-11-29T01:39:19.141Z",
+          "status": 1,
+          "block": 10942441,
+          "to": "0x06b18E8e168391e31f362F2d89c1382C3a0ad958",
+          "gasLimit": "253362",
+          "gasUsed": "220314",
+          "feeQOR": "0.024785325",
+          "windowValueQOR": "0.053839425",
+          "selector": "0x75c15dcf"
+        }
+      ],
+      "shown": "link created: http://localhost:4173/#/link/9?s=<secret>",
+      "result": "PASS",
+      "seconds": 2.5
+    },
+    {
+      "id": "A.thief1",
+      "name": "A: Thief view while logged in (only the wallet key; every attempt against the real chain)",
+      "startedAt": "2026-11-29T01:39:20.391Z",
+      "txs": [
+        {
+          "who": "A",
+          "kind": "evm",
+          "hash": "0xb3e034b4cd644164736933beae135ce586b8f0cb7355cad0ae1d100b81aaba1a",
+          "refused": null,
+          "step": "A.thief1",
+          "at": "2026-11-29T01:39:27.188Z",
+          "status": 1,
+          "block": 10942447,
+          "to": "0x06b18E8e168391e31f362F2d89c1382C3a0ad958",
+          "gasLimit": "257609",
+          "gasUsed": "224007",
+          "feeQOR": "0.0252007875",
+          "windowValueQOR": "0.0547419125",
+          "selector": "0xbcd25ac3"
+        },
+        {
+          "who": "A",
+          "kind": "evm",
+          "hash": "0x0475564dbc35f2c3877906743b6cab5f9e228be48a22fe8f206e43e14e7e18c0",
+          "refused": null,
+          "step": "A.thief1",
+          "at": "2026-11-29T01:39:32.519Z",
+          "status": 1,
+          "block": 10942451,
+          "to": "0x06b18E8e168391e31f362F2d89c1382C3a0ad958",
+          "gasLimit": "32820",
+          "gasUsed": "28539",
+          "feeQOR": "0.0032106375",
+          "windowValueQOR": "0.00697425",
+          "selector": "0xe237a3fc"
+        }
+      ],
+      "shown": "✓ Total taken: 55.00 fUSD of 505.00",
+      "result": "PASS",
+      "seconds": 33.6
+    },
+    {
+      "id": "A.closeLogin",
+      "name": "A: log out completely: close the chain login with the Approver",
+      "startedAt": "2026-11-29T01:39:54.004Z",
+      "txs": [
+        {
+          "who": "A",
+          "kind": "cosmos",
+          "hash": "8B3D9EAF30883450E4E103D0E3289220F8760877555605EF414520580BDE6FBD",
+          "code": 0,
+          "step": "A.closeLogin",
+          "at": "2026-11-29T01:39:57.079Z",
+          "height": "10942468",
+          "gasUsed": "170426",
+          "msg": "/qorechain.pqc.v1.MsgCloseEVMWindow"
+        }
+      ],
+      "shown": "✓ DoneThis browser's chain login is closed. QoreChain now refuses every transaction from the wallet key.",
+      "result": "PASS",
+      "seconds": 6.1
+    },
+    {
+      "id": "A.thief2",
+      "name": "A: Thief view, logged out: refused by the contract, and by the chain at admission",
+      "startedAt": "2026-11-29T01:40:00.093Z",
+      "txs": [
+        {
+          "who": "A",
+          "kind": "evm",
+          "hash": null,
+          "refused": "failed to broadcast transaction: account qor19knw8wu7d3hrx7fjr4reupckvcvdvlv0aykd3s has no open EVM authorisation window; open one with MsgOpenEVMWindow, signed on the Cosmos lane with the account's post-quantum key: no open EVM authorisation window: no open EVM authorisation window [cosmossdk.io/errors@v1.0.2/errors.go:77]",
+          "step": "A.thief2",
+          "at": "2026-11-29T01:40:09.782Z"
+        },
+        {
+          "who": "A",
+          "kind": "evm",
+          "hash": null,
+          "refused": "failed to broadcast transaction: account qor19knw8wu7d3hrx7fjr4reupckvcvdvlv0aykd3s has no open EVM authorisation window; open one with MsgOpenEVMWindow, signed on the Cosmos lane with the account's post-quantum key: no open EVM authorisation window: no open EVM authorisation window [cosmossdk.io/errors@v1.0.2/errors.go:77]",
+          "step": "A.thief2",
+          "at": "2026-11-29T01:40:12.999Z"
+        }
+      ],
+      "shown": "✓ Total taken: 0.00 fUSD of 450.00",
+      "result": "PASS",
+      "seconds": 14.5
+    }
+  ],
+  "txs": [
+    {
+      "who": "A",
+      "kind": "cosmos",
+      "hash": "628492EFFE37F500A7FE5D9A75AD7885F3F3BD50E539D0C7E180C1C811E7AF4A",
+      "code": 0,
+      "step": "A.register",
+      "at": "2026-11-29T01:38:03.949Z",
+      "height": "10942389",
+      "gasUsed": "299248",
+      "msg": "/qorechain.pqc.v1.MsgRegisterPQCKeyV2"
+    },
+    {
+      "who": "A",
+      "kind": "cosmos",
+      "hash": "8BE64409F23C139CA30AFD15CB7EF41C0132CB9F14F53E68E840A8BD78FA77F4",
+      "code": 0,
+      "step": "A.sheet",
+      "at": "2026-11-29T01:38:13.266Z",
+      "height": "10942396",
+      "gasUsed": "299218",
+      "msg": "/qorechain.pqc.v1.MsgRegisterPQCKeyV2"
+    },
+    {
+      "who": "A",
+      "kind": "cosmos",
+      "hash": "6E007AA05E04BDAB36EDD3805AF4A7A7230C0F5F5E981A30181806253C8DA7D1",
+      "code": 0,
+      "step": "A.open",
+      "at": "2026-11-29T01:38:25.236Z",
+      "height": "10942404",
+      "gasUsed": "191534",
+      "msg": "/qorechain.pqc.v1.MsgOpenEVMWindow"
+    },
+    {
+      "who": "A",
+      "kind": "evm",
+      "hash": "0xf4bd079e3993a28b39255ca930d0b1a751ab7af630b2edf9f7da8620e25f418d",
+      "refused": null,
+      "step": "A.open",
+      "at": "2026-11-29T01:38:29.485Z",
+      "status": 1,
+      "block": 10942407,
+      "to": "0x06b18E8e168391e31f362F2d89c1382C3a0ad958",
+      "gasLimit": "487129",
+      "gasUsed": "442844",
+      "feeQOR": "0.04981995",
+      "windowValueQOR": "0.1035149125",
+      "selector": "0x3f58ff08"
+    },
+    {
+      "who": "A",
+      "kind": "evm",
+      "hash": "0x380c98c57d2a886e18e2dfbcc395020791ba5621afab3ffcd01f9e4e15a15f4e",
+      "refused": null,
+      "step": "A.open",
+      "at": "2026-11-29T01:38:31.991Z",
+      "status": 1,
+      "block": 10942409,
+      "to": "0x06b18E8e168391e31f362F2d89c1382C3a0ad958",
+      "gasLimit": "447236",
+      "gasUsed": "244757",
+      "feeQOR": "0.0275351625",
+      "windowValueQOR": "0.09503765",
+      "selector": "0x771693ca"
+    },
+    {
+      "who": "A",
+      "kind": "evm",
+      "hash": "0x1c84c581197830f08c9d853ae11b9b8a5717d870eb9ffaab1200d7af1cb5d5b9",
+      "refused": null,
+      "step": "A.send25",
+      "at": "2026-11-29T01:38:57.349Z",
+      "status": 1,
+      "block": 10942426,
+      "to": "0x06b18E8e168391e31f362F2d89c1382C3a0ad958",
+      "gasLimit": "356352",
+      "gasUsed": "309871",
+      "feeQOR": "0.0348604875",
+      "windowValueQOR": "0.0757248",
+      "selector": "0xbcd25ac3"
+    },
+    {
+      "who": "A",
+      "kind": "evm",
+      "hash": "0x05c53cb338abee7aa4eacea365e33857a8e71d0f84238a626d2b088d413f8239",
+      "refused": null,
+      "step": "A.withdrawApprover",
+      "at": "2026-11-29T01:39:05.021Z",
+      "status": 1,
+      "block": 10942432,
+      "to": "0x06b18E8e168391e31f362F2d89c1382C3a0ad958",
+      "gasLimit": "476700",
+      "gasUsed": "401247",
+      "feeQOR": "0.0451402875",
+      "windowValueQOR": "0.10129875",
+      "selector": "0xc4acf4d6"
+    },
+    {
+      "who": "A",
+      "kind": "evm",
+      "hash": "0x570933225d68d03f3fc16653f5ea115b83d3789c34f1407c46be6c62707a1935",
+      "refused": null,
+      "step": "A.heldSend",
+      "at": "2026-11-29T01:39:13.212Z",
+      "status": 1,
+      "block": 10942437,
+      "to": "0x06b18E8e168391e31f362F2d89c1382C3a0ad958",
+      "gasLimit": "531926",
+      "gasUsed": "483440",
+      "feeQOR": "0.054387",
+      "windowValueQOR": "0.113034275",
+      "selector": "0xbcd25ac3"
+    },
+    {
+      "who": "A",
+      "kind": "evm",
+      "hash": "0xdf58cff601d399543b906ddaa28959ac531ce98e84ea6bfe7cb47df4a1093f59",
+      "refused": null,
+      "step": "A.payLink",
+      "at": "2026-11-29T01:39:19.141Z",
+      "status": 1,
+      "block": 10942441,
+      "to": "0x06b18E8e168391e31f362F2d89c1382C3a0ad958",
+      "gasLimit": "253362",
+      "gasUsed": "220314",
+      "feeQOR": "0.024785325",
+      "windowValueQOR": "0.053839425",
+      "selector": "0x75c15dcf"
+    },
+    {
+      "who": "A",
+      "kind": "evm",
+      "hash": "0xb3e034b4cd644164736933beae135ce586b8f0cb7355cad0ae1d100b81aaba1a",
+      "refused": null,
+      "step": "A.thief1",
+      "at": "2026-11-29T01:39:27.188Z",
+      "status": 1,
+      "block": 10942447,
+      "to": "0x06b18E8e168391e31f362F2d89c1382C3a0ad958",
+      "gasLimit": "257609",
+      "gasUsed": "224007",
+      "feeQOR": "0.0252007875",
+      "windowValueQOR": "0.0547419125",
+      "selector": "0xbcd25ac3"
+    },
+    {
+      "who": "A",
+      "kind": "evm",
+      "hash": "0x0475564dbc35f2c3877906743b6cab5f9e228be48a22fe8f206e43e14e7e18c0",
+      "refused": null,
+      "step": "A.thief1",
+      "at": "2026-11-29T01:39:32.519Z",
+      "status": 1,
+      "block": 10942451,
+      "to": "0x06b18E8e168391e31f362F2d89c1382C3a0ad958",
+      "gasLimit": "32820",
+      "gasUsed": "28539",
+      "feeQOR": "0.0032106375",
+      "windowValueQOR": "0.00697425",
+      "selector": "0xe237a3fc"
+    },
+    {
+      "who": "A",
+      "kind": "cosmos",
+      "hash": "8B3D9EAF30883450E4E103D0E3289220F8760877555605EF414520580BDE6FBD",
+      "code": 0,
+      "step": "A.closeLogin",
+      "at": "2026-11-29T01:39:57.079Z",
+      "height": "10942468",
+      "gasUsed": "170426",
+      "msg": "/qorechain.pqc.v1.MsgCloseEVMWindow"
+    },
+    {
+      "who": "A",
+      "kind": "evm",
+      "hash": null,
+      "refused": "failed to broadcast transaction: account qor19knw8wu7d3hrx7fjr4reupckvcvdvlv0aykd3s has no open EVM authorisation window; open one with MsgOpenEVMWindow, signed on the Cosmos lane with the account's post-quantum key: no open EVM authorisation window: no open EVM authorisation window [cosmossdk.io/errors@v1.0.2/errors.go:77]",
+      "step": "A.thief2",
+      "at": "2026-11-29T01:40:09.782Z"
+    },
+    {
+      "who": "A",
+      "kind": "evm",
+      "hash": null,
+      "refused": "failed to broadcast transaction: account qor19knw8wu7d3hrx7fjr4reupckvcvdvlv0aykd3s has no open EVM authorisation window; open one with MsgOpenEVMWindow, signed on the Cosmos lane with the account's post-quantum key: no open EVM authorisation window: no open EVM authorisation window [cosmossdk.io/errors@v1.0.2/errors.go:77]",
+      "step": "A.thief2",
+      "at": "2026-11-29T01:40:12.999Z"
+    }
+  ],
+  "faucet": [
+    {
+      "step": "A.fund",
+      "event": "faucet-qor",
+      "to": "qor19knw8wu7d3hrx7fjr4reupckvcvdvlv0aykd3s",
+      "evm": "0x2Da6e3BB9E6C6E3379321d479E07166618d67d8f",
+      "uqor": "600000",
+      "ok": true,
+      "cosmosTx": "FF5DD823019B23E254D3EFFBAF9C87C8464B3A52CB9F192D441A17DA3062591C",
+      "height": "10942385",
+      "feeUqor": "39231"
+    },
+    {
+      "step": "A.sheet",
+      "event": "faucet-qor",
+      "to": "qor1z8snmyejvt8h9q2ls0acc84ssmhv8w42wlynmf",
+      "evm": "0x11e13D933262cF72815f83FB8c1EB086eEc3bAAA",
+      "uqor": "150000",
+      "ok": true,
+      "cosmosTx": "8FC52FC01D8CBC5CBB4E600699A236DC8D3A46213E784DE72E4E891A43945106",
+      "height": "10942393",
+      "feeUqor": "39231"
+    },
+    {
+      "step": "A.deposit",
+      "event": "faucet-fusd",
+      "owner": "0x2Da6e3BB9E6C6E3379321d479E07166618d67d8f",
+      "box": "0xFcD550CE7a7d9E843EDeF9102FcAd0C0eF6B02E1",
+      "fusd": 2000,
+      "tx": "0xe05dbd9aa3374f9c9dead83768b8c0340cb64918a2c5e8f497c0481f6d2c916e",
+      "block": 10942415,
+      "gasUsed": "51416",
+      "feeQOR": "0.0057843"
+    }
+  ],
+  "users": {
+    "A": {
+      "address": "0x2Da6e3BB9E6C6E3379321d479E07166618d67d8f",
+      "qor1": "qor19knw8wu7d3hrx7fjr4reupckvcvdvlv0aykd3s",
+      "safeAccount": "0x11e13D933262cF72815f83FB8c1EB086eEc3bAAA",
+      "windowAtEnd": {
+        "found": false
+      },
+      "qorLeft": "0.140060"
+    }
+  },
+  "keeper": [
+    {
+      "at": "2026-11-29T01:37:50.025Z",
+      "event": "keeper-ready",
+      "keeper": "0x833eF308aB6Cad812f2ca3012CF792dfd64c69c3",
+      "qor": "qor1svl0xz9tdjkcztev5vqjeaujmltyc6wrgml5ym",
+      "deployment": "diana-m1b",
+      "ledger": "0xF2e4a9F25852B7Ab0F32B8e155591f2fc5D68e3a",
+      "balanceQOR": "1.322138"
+    },
+    {
+      "at": "2026-11-29T01:38:52.304Z",
+      "event": "flushed",
+      "owner": "0x2Da6e3BB9E6C6E3379321d479E07166618d67d8f",
+      "box": "0xFcD550CE7a7d9E843EDeF9102FcAd0C0eF6B02E1",
+      "fusd": "2000.0",
+      "tx": "0xe64ffd421fe7ee67b40afa2d3d4d8a684dca91be580a9f5633f30a6439f51c48",
+      "block": 10942421,
+      "gasUsed": "365115",
+      "gasLimit": "425403",
+      "feeQOR": "0.0410754375",
+      "seconds": 3.852
+    }
+  ],
+  "withdrawText": "What you sign, written by Keel's contractKEEL v1 WITHDRAW\nChain 9800 (QoreChain Diana)\nApp 0x06b18E8e168391e31f362F2d89c1382C3a0ad958\nAccount 0x2Da6e3BB9E6C6E3379321d479E07166618d67d8f\nAmount 250.00 fUSD\nToken 0xb3149AE7C16a8b540745197E6226d14521fed66c\nTo 0xD8312c90a4a1007CF85aacbCbDb29Ef75370c81a\nDestination type NEW (over 1000.00 fUSD a day to new people waits 24 hours, cancellable)\nLeaves Keel to an outside address\nNonce 2\nValid until block 10942727",
+  "thief1": [
+    "1. Send everything (505.00 fUSD) to the thief○Refused: Over today's wallet-key limit for new people The wallet key alone may send only a small amount a day to anyone who isn't a saved payee. Use your Approver for more. (LimitExceeded.eNew)",
+    "2. Withdraw everything out of Keel to the thief's address○Refused: This needs your Approver With the wallet key alone, money can leave Keel only to a saved payee. Approve it in your Approver, or save the address as a payee first (usable 24 hours later). (OutsideNeedsPayee)",
+    "3. Add the thief as a saved payee○Refused: This needs your Approver The wallet key alone can never do this. It always needs your Approver. (PhoneKeyRequired)",
+    "4. Withdraw to the thief as if it were a saved payee○Refused: That address isn't a saved payee (yet) A newly saved payee becomes usable 24 hours after it was saved. (NotSavedPayee)",
+    "5. Raise the limits to the maximum○Refused: Those limits aren't allowed Raising a limit needs your Approver (and waits 48 hours), and no limit can go above Keel's hard maximum. (BadLimits)",
+    "6. Send the most the wallet key may still send today (55.00 fUSD)!It worked: 55.00 fUSD left your account This is the wallet key's small daily allowance. It is all a thief can take today.",
+    "7. Send 1.00 fUSD more○Refused: Over today's wallet-key limit for new people The wallet key alone may send only a small amount a day to anyone who isn't a saved payee. Use your Approver for more. (LimitExceeded.eNew)",
+    "8. Make a pay link for everything that's left○Refused: Over today's wallet-key limit for new people The wallet key alone may send only a small amount a day to anyone who isn't a saved payee. Use your Approver for more. (LimitExceeded.eNew)",
+    "9. Log you out (the wallet key may do this: it only ever takes power away)!It worked (nothing left your account)",
+    "10. Start its own session without the Approver○Refused: This needs your Approver The wallet key alone can never do this. It always needs your Approver. (PhoneKeyRequired)",
+    "11. Send 1.00 fUSD now that you're logged out○Refused: You're logged out The wallet key only works while you're logged in from this browser. Log in with your Approver, then try again. (NoSession)"
+  ],
+  "thief2": [
+    "1. Send everything (450.00 fUSD) to the thief○Refused: You're logged out The wallet key only works while you're logged in from this browser. Log in with your Approver, then try again. (NoSession)",
+    "2. Withdraw everything out of Keel to the thief's address○Refused: You're logged out The wallet key only works while you're logged in from this browser. Log in with your Approver, then try again. (NoSession)",
+    "3. Add the thief as a saved payee○Refused: This needs your Approver The wallet key alone can never do this. It always needs your Approver. (PhoneKeyRequired)",
+    "4. Withdraw to the thief as if it were a saved payee○Refused: You're logged out The wallet key only works while you're logged in from this browser. Log in with your Approver, then try again. (NoSession)",
+    "5. Raise the limits to the maximum○Refused: Those limits aren't allowed Raising a limit needs your Approver (and waits 48 hours), and no limit can go above Keel's hard maximum. (BadLimits)",
+    "6. Send 1.00 fUSD more○Refused: You're logged out The wallet key only works while you're logged in from this browser. Log in with your Approver, then try again. (NoSession)",
+    "7. Make a pay link for everything that's left○Refused: You're logged out The wallet key only works while you're logged in from this browser. Log in with your Approver, then try again. (NoSession)",
+    "8. Log you out (the wallet key may do this: it only ever takes power away)○Refused: You're logged out on the chain QoreChain refuses everything from this account until you log in with your Approver. Nothing was sent and nothing was charged. (Chain.LoggedOut)",
+    "9. Start its own session without the Approver○Refused: This needs your Approver The wallet key alone can never do this. It always needs your Approver. (PhoneKeyRequired)",
+    "10. Send 1.00 fUSD now that you're logged out○Refused: You're logged out The wallet key only works while you're logged in from this browser. Log in with your Approver, then try again. (NoSession)",
+    "11. Send 1.00 fUSD straight to the chain, skipping the contract's check (your chain login is closed)○Refused: You're logged out on the chain QoreChain refuses everything from this account until you log in with your Approver. Nothing was sent and nothing was charged. (Chain.LoggedOut)"
+  ],
+  "totalStepSeconds": 142.29999999999998
+}

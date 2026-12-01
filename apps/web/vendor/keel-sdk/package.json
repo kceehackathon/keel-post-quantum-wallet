@@ -1,0 +1,13 @@
+{
+  "name": "keel-sdk",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Thin entry points onto the repo's sdk/keel (CommonJS) so Vite pre-bundles and converts it. The app document imports ./app only; the Approver document imports ./approver.",
+  "exports": {
+    "./app": "./app.cjs",
+    "./approver": "./approver.cjs",
+    "./shared": "./shared.cjs",
+    "./inpage": "./inpage.mjs",
+    "./qore-cosmos": "./qore-cosmos.mjs"
+  }
+}

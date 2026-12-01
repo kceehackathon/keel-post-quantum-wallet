@@ -1,0 +1,18 @@
+{
+  "note": "Local test chain (Hardhat 31337): the REAL Keel M2 contracts (pools); only the precompiles, the test tokens, the login model and the market maker are stand-ins.",
+  "KeelAccounts": "real KeelAccounts (P13, with KeelAccountsExt behind its fallback)",
+  "KeelPools": "real KeelPools (P20)",
+  "KeelPolicy": "real KeelPolicy",
+  "KeelLedger": "real KeelLedger",
+  "KeelRender": "real KeelRender (R1 + R2)",
+  "KeelParams": "real KeelParams",
+  "ClaimDesk": "real ClaimDesk",
+  "DepositBoxFactory": "real DepositBoxFactory",
+  "WQOR": "real WQOR",
+  "KeelLens": "not deployed in this build: the app reads the component contracts directly (same numbers)",
+  "tokens": "fUSD, fETH, fBTC: KeelTestToken (public mint); WQOR: the real wrapper of the local chain's native coin",
+  "pools": "fETH/fUSD pool 0, fBTC/fUSD pool 1, WQOR/fUSD pool 2: first liquidity by the local market maker (a real Keel account, strong-key adds)",
+  "marketMaker": "0x2699DFF6cDA5b2a1F8A9772973A024737B0de41D: strong-key swaps for price history and fees (scripts/market-maker.mjs)",
+  "precompiles": "MockPqcPrecompile: valid only for triples verified off chain with real ML-DSA-87 (stands in for QoreChain's precompiles)",
+  "session": "MODEL session provider (sdk/keel/session/model.js): a local simulation of QoreChain windows"
+}

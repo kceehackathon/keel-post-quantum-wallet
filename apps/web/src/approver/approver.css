@@ -1,0 +1,35 @@
+/* The Approver: the same dark tokens as the app, but what you sign sits on a light panel of its own, the brightest
+   thing in the window. Everything else sits below it on a dashed, tinted ground labelled "Not part of what you sign". */
+.approver { max-width: 680px; margin: 0 auto; padding: 0 var(--s4) var(--s6); }
+.ap-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; min-height: 64px; border-bottom: 1px solid var(--line); margin-bottom: var(--s5); }
+.ap-main { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s5); }
+.ap-main > section > h1 + .lede { margin-top: -2px; }
+.ap-foot { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--s4); overflow-wrap: anywhere; }
+.ap-foot .mono { color: var(--soft); }
+.ap-item { margin: var(--s5) 0; }
+.ap-sub { font-size: var(--fs-md); }
+
+/* what you sign: verbatim, never truncated, monospace so every character can be checked */
+.signed { background: var(--soft); color: var(--bg); border: 2px solid var(--soft); border-radius: 12px 12px 0 0; padding: var(--s4); }
+.signed-label { font-size: var(--fs-sm); font-weight: 700; color: #2a3346; margin-bottom: var(--s2); }
+.signed-text { margin: 0; font-family: var(--mono); font-size: var(--fs-md); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--bg); max-width: none; }
+
+/* not signed: context the Approver read for you */
+.unsigned { background: var(--surface-2); border: 1px dashed var(--control); border-top-width: 0; border-radius: 0 0 12px 12px; padding: var(--s3) var(--s4) var(--s4); color: var(--soft); }
+.ap-main > section > .unsigned { border-top-width: 1px; border-radius: 12px; margin-top: var(--s4); }
+.unsigned-label { font-size: var(--fs-sm); font-weight: 700; color: var(--muted); margin-bottom: var(--s2); }
+.unsigned .notice { margin: var(--s2) 0 var(--s3); }
+.facts { display: grid; grid-template-columns: minmax(120px, 38%) 1fr; gap: var(--s2) var(--s3); margin: 0; font-size: var(--fs-sm); }
+.facts dt { color: var(--muted); font-weight: 500; }
+.facts dd { margin: 0; color: var(--soft); overflow-wrap: anywhere; }
+.facts dd .icon { width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; }
+.tone-ok { color: var(--ok) !important; font-weight: 600; }
+.tone-warn { color: var(--warn) !important; font-weight: 600; }
+.tone-bad { color: var(--bad) !important; font-weight: 700; }
+.passphrase { font-size: var(--fs-lg); color: var(--text); background: var(--sunken); border: 1px solid var(--control); border-radius: var(--radius-sm); padding: 12px 14px; letter-spacing: 0.01em; }
+@media (max-width: 520px) {
+  .facts { grid-template-columns: 1fr; gap: 2px var(--s3); }
+  .facts dd { margin-bottom: var(--s2); }
+  .ap-main { padding: 20px var(--s4); }
+  .approver { padding: 0 var(--s3) var(--s5); }
+}
