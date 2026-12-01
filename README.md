@@ -162,6 +162,10 @@ Documents in `docs/`: [ARCHITECTURE](docs/ARCHITECTURE.md) (current state, then 
 | Window | QoreChain's EVM authorisation window: while open, the chain accepts EVM transactions from the account, only to the contracts it lists. Logging in opens one. |
 | Safe account / recovery sheet | A second account, derived from 24 words, that can receive the whole position after a sheet use. It must accept the account first. |
 
+## How it was built
+
+Keel was built with AI tools under a human's direction. [AI_USAGE.md](AI_USAGE.md) says which tools, what they did, what the human did, and how the output was checked.
+
 ## Licence and credits
 
 MIT, see [LICENSE](LICENSE). Third-party code and packages, each under its own licence: OpenZeppelin Contracts 5.4.0 (MIT); Solady `FixedPointMathLib` and `LibString`, ported with attribution in the file headers (MIT); `@noble/post-quantum` 0.7.1, `@noble/hashes` 2.4.0, `ethers` 6.17.0, `hash-wasm` 4.13.0, `@scure/bip39` 2.4.0, `@qorechain/sdk` 0.14.0, React, Vite, Hardhat, vitest, playwright-core; the Figtree font (SIL OFL 1.1, licence in `apps/web/public/fonts/`). Our own SDK is bundled in `apps/web/vendor/keel-sdk`.
