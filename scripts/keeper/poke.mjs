@@ -2,12 +2,13 @@
 // KeelCredit.pokeCeiling(asset) at least daily. Both functions are open to anyone ("authority ANY") and only advance
 // the pool's slow price and the collateral-ceiling ratchet; they move no value.
 //
-//   KEEL_ENV_FILE=<abs path> node scripts/keeper/poke.mjs [--deployment diana-m4] [--force | --force-pools] [--dry-run]
+//   KEEL_ENV_FILE=<abs path> node scripts/keeper/poke.mjs [--deployment diana-m4] [--force | --force-pools] [--pools-only] [--dry-run]
 //
 // Without --force it sends only what is DUE: a pool poke when the pool's last poke (oracleExt.lastTs) is 55 minutes or
 // more old, and a ceiling poke when this script's own record (test/.tmp/poke-state.json, git-ignored) says the last one
 // for that asset was 23 hours or more ago (a swap, mint or burn also pokes the pool, so the pool value is read on chain).
-// It sends from the dev account, from an EVM window scoped to exactly [KeelPools, KeelCredit]. One JSON line per action.
+// --pools-only skips the ceilings: a scheduled job that keeps no record between runs uses it, and sends the ceilings
+// from a separate daily run with --force. It sends from the dev account, from an EVM window scoped to exactly [KeelPools, KeelCredit]. One JSON line per action.
 import { ethers } from "ethers";
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -24,7 +25,7 @@ const POOLS_ABI = [
 const CREDIT_ABI = ["function pokeCeiling(uint8 asset) returns (uint256)", "function ceilings(uint8 a) view returns (uint256 collateralCeilingUsd, uint256 collateralUsedUsd, uint256 debtCeiling, uint256 debtUsed)"];
 
 /** Pokes what is due. Returns the list of actions (each with its tx hash and gas). */
-export async function pokeAll(manifest, { force = false, forcePools = false, dryRun = false, log = out } = {}) {
+export async function pokeAll(manifest, { force = false, forcePools = false, poolsOnly = false, dryRun = false, log = out } = {}) {
   const dev = live.devAccount();
   const pools = new ethers.Contract(manifest.contracts.KeelPools, POOLS_ABI, provider);
   const credit = new ethers.Contract(manifest.contracts.KeelCredit, CREDIT_ABI, provider);
@@ -38,7 +39,7 @@ export async function pokeAll(manifest, { force = false, forcePools = false, dry
     if (force || forcePools || age >= POOL_DUE_S) todo.push({ kind: "pool", name: p.asset, id: p.id, ageSeconds: age, to: manifest.contracts.KeelPools, data: pools.interface.encodeFunctionData("poke", [p.id]) });
     else log({ event: "pool-not-due", pool: p.asset, ageSeconds: age });
   }
-  for (const p of manifest.pools ?? []) {
+  for (const p of poolsOnly ? [] : manifest.pools ?? []) {
     const age = now - Number(state[key(`ceiling:${p.assetId}`)] ?? 0);
     if (force || age >= CEIL_DUE_S) todo.push({ kind: "ceiling", name: p.asset, id: p.assetId, ageSeconds: age, to: manifest.contracts.KeelCredit, data: credit.interface.encodeFunctionData("pokeCeiling", [p.assetId]) });
     else log({ event: "ceiling-not-due", asset: p.asset, ageSeconds: age });
@@ -69,7 +70,7 @@ async function main() {
   const manifest = loadManifest(flag("deployment"));
   const dev = live.devAccount();
   const before = await live.uqor(dev.qor);
-  await pokeAll(manifest, { force: args.includes("--force"), forcePools: args.includes("--force-pools"), dryRun: args.includes("--dry-run") });
+  await pokeAll(manifest, { force: args.includes("--force"), forcePools: args.includes("--force-pools"), poolsOnly: args.includes("--pools-only"), dryRun: args.includes("--dry-run") });
   out({ event: "poke-done", devSpentQOR: toQor(before - (await live.uqor(dev.qor))), devLeftQOR: toQor(await live.uqor(dev.qor)) });
 }
 

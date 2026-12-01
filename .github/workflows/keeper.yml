@@ -1,0 +1,53 @@
+# Runs Keel's two keeper duties on the Diana TESTNET without anyone's computer being on:
+#   - every 5 minutes: credit deposits waiting in deposit boxes (KeelLedger.flush) and refresh a pool's slow price
+#     when the last refresh is 55 minutes or more old (KeelPools.poke);
+#   - once a day: advance the collateral ceilings (KeelCredit.pokeCeiling).
+# All three functions are open to anyone and move no value except crediting a deposit to its own owner
+# (scripts/keeper/keeper.mjs, scripts/keeper/poke.mjs). The accounts are throwaway testnet accounts held as
+# repository secrets. GitHub may start a scheduled run several minutes late, so a deposit can wait 5 to 15 minutes.
+name: Keeper
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: keeper
+  cancel-in-progress: false
+
+jobs:
+  keeper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install
+        run: npm ci --legacy-peer-deps --ignore-scripts --no-audit --no-fund
+      - name: Testnet accounts
+        env:
+          DIANA_PRIVATE_KEY: ${{ secrets.DIANA_PRIVATE_KEY }}
+          DIANA_MLDSA_SEED: ${{ secrets.DIANA_MLDSA_SEED }}
+          LIVE_KEEPER_PK: ${{ secrets.LIVE_KEEPER_PK }}
+          LIVE_KEEPER_SEED: ${{ secrets.LIVE_KEEPER_SEED }}
+        run: |
+          umask 077
+          test -n "$DIANA_PRIVATE_KEY" && test -n "$DIANA_MLDSA_SEED" && test -n "$LIVE_KEEPER_PK" && test -n "$LIVE_KEEPER_SEED"
+          printf 'DIANA_PRIVATE_KEY=%s\nDIANA_MLDSA_SEED=%s\n' "$DIANA_PRIVATE_KEY" "$DIANA_MLDSA_SEED" > .env.local
+          printf 'LIVE_KEEPER_PK=%s\nLIVE_KEEPER_SEED=%s\n' "$LIVE_KEEPER_PK" "$LIVE_KEEPER_SEED" > .env.live
+      - name: Credit waiting deposits
+        run: node scripts/keeper/keeper.mjs --deployment diana-m4 --once
+      - name: Refresh pool prices when due
+        if: github.event.schedule != '23 3 * * *'
+        run: node scripts/keeper/poke.mjs --deployment diana-m4 --pools-only
+      - name: Daily ceilings
+        if: github.event.schedule == '23 3 * * *'
+        run: node scripts/keeper/poke.mjs --deployment diana-m4 --force

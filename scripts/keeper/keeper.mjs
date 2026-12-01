@@ -18,6 +18,7 @@ import { ABI, guard, live, loadManifest, logReader, provider, ensureWindow, send
 import { fundQor } from "./faucet.mjs";
 
 const out = (x) => console.log(JSON.stringify({ at: new Date().toISOString(), ...x }, (k, v) => (typeof v === "bigint" ? v.toString() : v)));
+const LOW_UQOR = 500_000n; // 0.5 QOR
 const WINDOW = { blocks: 17_280, maxTxs: 200, maxValue: 6_000_000 }; // about 6.9 h; ~0.09 QOR of window value per flush
 
 /** The keeper account: funded, registered, with a window scoped to [KeelLedger]. */
@@ -29,6 +30,8 @@ export async function prepareKeeper(manifest, { fundQorAmount = 1.5, log = out }
     log({ event: "keeper-registered", keeper: k.evm, cosmosTx: r.broadcast?.txhash, height: r.result?.height, code: r.result?.code, feeUqor: r.feeUqor });
     if (r.result?.code !== 0) throw new Error("keeper registration failed: " + JSON.stringify(r).slice(0, 400));
   }
+  // Top up from the dev account when fees run low, so an unattended (scheduled) keeper does not stop.
+  if ((await live.uqor(k.qor)) < LOW_UQOR) { log({ event: "keeper-topup", keeper: k.evm }); await fundQor(k.evm, fundQorAmount, { log }); }
   await ensureWindow(k, [manifest.contracts.KeelLedger], { txs: 3, uqor: 300_000n, open: WINDOW, log });
   return k;
 }
