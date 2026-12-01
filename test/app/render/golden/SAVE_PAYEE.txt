@@ -1,0 +1,9 @@
+KEEL v1 SAVE PAYEE
+Chain 9800 (QoreChain Diana)
+App 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed
+Account 0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359
+Payee 0xde709f2102306220921060314715629080e2fb77
+Label none
+Usable 24 hours after this is included; first 7 days at most 2000.00 fUSD a day
+Nonce 6
+Valid until block 10812500

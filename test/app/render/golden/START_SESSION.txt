@@ -1,0 +1,7 @@
+KEEL v1 START SESSION
+Chain 9800 (QoreChain Diana)
+App 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed
+Account 0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359
+Wallet key may act until block 10827500
+Nonce 1
+Valid until block 10812500

@@ -1,0 +1,2 @@
+# golden texts are exact bytes (LF, no trailing LF): never convert line endings
+* -text

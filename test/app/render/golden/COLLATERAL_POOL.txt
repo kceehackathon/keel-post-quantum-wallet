@@ -1,0 +1,9 @@
+KEEL v1 COLLATERAL
+Chain 9800 (QoreChain Diana)
+App 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed
+Account 0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359
+Collateral fBTC/fUSD pool units
+Pool token 0x8617E340B3D01FA5F11F306F4090FD50E238070D
+Use as collateral NO
+Nonce 23
+Valid until block 10812500

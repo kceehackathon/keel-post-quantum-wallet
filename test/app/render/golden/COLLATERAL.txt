@@ -1,0 +1,10 @@
+KEEL v1 COLLATERAL
+Chain 9800 (QoreChain Diana)
+App 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed
+Account 0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359
+Collateral fETH
+Token 0x52908400098527886E0F7030069857D2E4169EE7
+Use as collateral YES
+If this account's health falls below 1.00, this collateral can be sold to repay its debt
+Nonce 22
+Valid until block 10812500

@@ -1,0 +1,12 @@
+KEEL v1 SET LIMITS
+Chain 9800 (QoreChain Diana)
+App 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed
+Account 0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359
+To new people per day 100.00 fUSD
+To saved payees per day 500.00 fUSD
+Swaps per day 500.00 fUSD
+Borrowing limit (all debt) 250.00 fUSD
+All sending per day 25000.00 fUSD
+Any raise takes effect only after 48 hours, cancellable
+Nonce 7
+Valid until block 10812500

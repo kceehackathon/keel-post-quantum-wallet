@@ -1,0 +1,11 @@
+KEEL v1 ADD LIQUIDITY
+Chain 9800 (QoreChain Diana)
+App 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed
+Account 0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359
+Pool fETH/fUSD
+Pool token 0x52908400098527886E0F7030069857D2E4169EE7
+Add at most 2.00 fETH
+Add at most 6000.00 fUSD
+Receive at least 109544511501 pool units
+Nonce 12
+Valid until block 10812500

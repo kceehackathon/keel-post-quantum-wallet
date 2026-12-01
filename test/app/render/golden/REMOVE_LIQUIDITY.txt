@@ -1,0 +1,11 @@
+KEEL v1 REMOVE LIQUIDITY
+Chain 9800 (QoreChain Diana)
+App 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed
+Account 0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359
+Pool fBTC/fUSD
+Pool token 0x8617E340B3D01FA5F11F306F4090FD50E238070D
+Remove 5000000 pool units
+Receive at least 0.00000001 fBTC
+Receive at least 0.00 fUSD
+Nonce 13
+Valid until block 10812500
