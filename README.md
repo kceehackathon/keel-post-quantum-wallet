@@ -56,7 +56,7 @@ flowchart LR
 
   APP -- "transactions signed by the wallet key" --> ADM
   APR -. "reads the signing text from the contract<br/>(never from the app page)" .-> REN
-  KEEPER["Helper scripts run by the team<br/>credit deposits, refresh pool prices"] --> DESK
+  KEEPER["Keeper job on a timer (GitHub Actions)<br/>credits deposits, refreshes pool prices"] --> DESK
 ```
 
 Two keys, two windows, two web addresses. The app page can only *ask* the Approver for a signature. The Approver fetches the text to sign from the contract itself, so a tampered app page cannot show you one thing and have you sign another.
