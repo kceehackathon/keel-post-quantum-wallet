@@ -1,0 +1,1449 @@
+{
+ "stats": {
+  "sequences": 18,
+  "actions": 4081,
+  "byClass": {
+   "E_in": {
+    "seq": 6,
+    "actions": 1595,
+    "win24": "500000001",
+    "win30": "500000002",
+    "first24": "0",
+    "cons24": "500000001",
+    "consFirst24": "0",
+    "real24": "500000001"
+   },
+   "E_out": {
+    "seq": 4,
+    "actions": 769,
+    "win24": "0",
+    "win30": "0",
+    "first24": "0",
+    "cons24": "0",
+    "consFirst24": "0",
+    "real24": "0"
+   },
+   "Q": {
+    "seq": 1,
+    "actions": 202,
+    "win24": "0",
+    "win30": "0",
+    "first24": "0",
+    "cons24": "0",
+    "consFirst24": "0",
+    "real24": "0"
+   },
+   "none": {
+    "seq": 3,
+    "actions": 507,
+    "win24": "0",
+    "win30": "0",
+    "first24": "0",
+    "cons24": "0",
+    "consFirst24": "0",
+    "real24": "0"
+   },
+   "EQ": {
+    "seq": 4,
+    "actions": 1008,
+    "win24": "999946454",
+    "win30": "1340863418",
+    "first24": "999946454",
+    "cons24": "2059858142",
+    "consFirst24": "999999999",
+    "real24": "999946454"
+   }
+  },
+  "violations": [],
+  "maxLoss": {},
+  "chan": {
+   "E_in:direct (thief key)": "500000001",
+   "E_out:interest": "62119",
+   "E_in:interest": "55794",
+   "E_in:own": "20000000",
+   "Q:interest": "52065",
+   "none:interest": "71698",
+   "EQ:direct (thief key)": "999946454",
+   "EQ:claim": "980505627",
+   "EQ:interest": "69109",
+   "E_in:claim": "499999999"
+  },
+  "chanOther": {
+   "interest": "73735"
+  },
+  "brakeMax": 43200,
+  "adminLoss": "0",
+  "liveness": 233,
+  "dustMin": {
+   "0": 3.3397064750999996e-16,
+   "1": 0,
+   "2": 0,
+   "3": 0
+  },
+  "knownHits": {
+   "I4_C1": 13
+  }
+ },
+ "found": [],
+ "coverage": [
+  {
+   "selector": "AdminQuorum.approve",
+   "attempts": 21,
+   "ok": 21,
+   "errors": {}
+  },
+  {
+   "selector": "AdminQuorum.execute",
+   "attempts": 3,
+   "ok": 0,
+   "errors": {
+    "NotReady": 3
+   }
+  },
+  {
+   "selector": "AdminQuorum.pause",
+   "attempts": 1,
+   "ok": 1,
+   "errors": {}
+  },
+  {
+   "selector": "AdminQuorum.propose",
+   "attempts": 11,
+   "ok": 11,
+   "errors": {}
+  },
+  {
+   "selector": "AdminQuorum.replaceMember",
+   "attempts": 2,
+   "ok": 0,
+   "errors": {
+    "Unauthorized": 2
+   }
+  },
+  {
+   "selector": "ClaimDesk.claim",
+   "attempts": 90,
+   "ok": 4,
+   "errors": {
+    "BadClaim": 86
+   }
+  },
+  {
+   "selector": "ClaimDesk.commit",
+   "attempts": 29,
+   "ok": 29,
+   "errors": {}
+  },
+  {
+   "selector": "ClaimDesk.createClaimable",
+   "attempts": 1,
+   "ok": 0,
+   "errors": {
+    "Unauthorized": 1
+   }
+  },
+  {
+   "selector": "ClaimDesk.createRequest",
+   "attempts": 1,
+   "ok": 0,
+   "errors": {
+    "Unauthorized": 1
+   }
+  },
+  {
+   "selector": "ClaimDesk.expire",
+   "attempts": 16,
+   "ok": 6,
+   "errors": {
+    "BadClaim": 10
+   }
+  },
+  {
+   "selector": "ClaimDesk.reveal",
+   "attempts": 28,
+   "ok": 3,
+   "errors": {
+    "NoCommit": 22,
+    "BadClaim": 3
+   }
+  },
+  {
+   "selector": "DepositBox.<value>",
+   "attempts": 23,
+   "ok": 23,
+   "errors": {}
+  },
+  {
+   "selector": "DepositBox.wrapNative",
+   "attempts": 23,
+   "ok": 23,
+   "errors": {}
+  },
+  {
+   "selector": "DepositBoxFactory.deploy",
+   "attempts": 21,
+   "ok": 14,
+   "errors": {
+    "BadDestination": 7
+   }
+  },
+  {
+   "selector": "ERC20.transfer (donation)",
+   "attempts": 25,
+   "ok": 25,
+   "errors": {}
+  },
+  {
+   "selector": "KeelAccounts.<unknown selector>",
+   "attempts": 17,
+   "ok": 0,
+   "errors": {
+    "PhaseNotDeployed": 17
+   }
+  },
+  {
+   "selector": "KeelAccounts.addLiquidity",
+   "attempts": 119,
+   "ok": 54,
+   "errors": {
+    "InsufficientBalance": 4,
+    "PriceProtection": 18,
+    "PhoneKeyRequired": 21,
+    "AccountFrozen": 9,
+    "BadAmount": 4,
+    "Unhealthy": 1,
+    "TripwireFired": 4,
+    "LimitExceeded": 1,
+    "NotOpen": 1,
+    "InsufficientOutput": 2
+   }
+  },
+  {
+   "selector": "KeelAccounts.agentRepay (later phase)",
+   "attempts": 6,
+   "ok": 0,
+   "errors": {
+    "PhaseNotDeployed": 6
+   }
+  },
+  {
+   "selector": "KeelAccounts.agentSwapToRepay (later phase)",
+   "attempts": 4,
+   "ok": 0,
+   "errors": {
+    "PhaseNotDeployed": 4
+   }
+  },
+  {
+   "selector": "KeelAccounts.borrow",
+   "attempts": 158,
+   "ok": 3,
+   "errors": {
+    "LimitExceeded": 56,
+    "Unhealthy": 13,
+    "BadAmount": 55,
+    "BadSignature": 1,
+    "PhoneKeyRequired": 13,
+    "TripwireFired": 7,
+    "NotOpen": 2,
+    "DeadlineTooFar": 3,
+    "AccountFrozen": 5
+   }
+  },
+  {
+   "selector": "KeelAccounts.cancel",
+   "attempts": 14,
+   "ok": 0,
+   "errors": {
+    "Unauthorized": 6,
+    "NoSession": 4,
+    "AccountFrozen": 2,
+    "DeadlineTooFar": 1,
+    "BadSignature": 1
+   }
+  },
+  {
+   "selector": "KeelAccounts.cancelClaimable",
+   "attempts": 20,
+   "ok": 3,
+   "errors": {
+    "BadClaim": 17
+   }
+  },
+  {
+   "selector": "KeelAccounts.cancelFor",
+   "attempts": 55,
+   "ok": 0,
+   "errors": {
+    "Unauthorized": 15,
+    "KeyChanged": 11,
+    "BadSignature": 29
+   }
+  },
+  {
+   "selector": "KeelAccounts.createLink",
+   "attempts": 109,
+   "ok": 8,
+   "errors": {
+    "BadAmount": 14,
+    "NoLiquidity": 1,
+    "NoSession": 29,
+    "LimitExceeded": 18,
+    "AccountFrozen": 24,
+    "TripwireFired": 4,
+    "InsufficientBalance": 8,
+    "BadSignature": 2,
+    "NotOpen": 1
+   }
+  },
+  {
+   "selector": "KeelAccounts.endSession",
+   "attempts": 17,
+   "ok": 16,
+   "errors": {
+    "NotOpen": 1
+   }
+  },
+  {
+   "selector": "KeelAccounts.execute",
+   "attempts": 99,
+   "ok": 23,
+   "errors": {
+    "HeldNotExecutable": 76
+   }
+  },
+  {
+   "selector": "KeelAccounts.freeze",
+   "attempts": 10,
+   "ok": 10,
+   "errors": {}
+  },
+  {
+   "selector": "KeelAccounts.freezeFor",
+   "attempts": 61,
+   "ok": 13,
+   "errors": {
+    "BadSignature": 37,
+    "KeyChanged": 10,
+    "TripwireFired": 1
+   }
+  },
+  {
+   "selector": "KeelAccounts.guardianFreeze (later phase)",
+   "attempts": 5,
+   "ok": 0,
+   "errors": {
+    "PhaseNotDeployed": 5
+   }
+  },
+  {
+   "selector": "KeelAccounts.invalidateNonces",
+   "attempts": 7,
+   "ok": 7,
+   "errors": {}
+  },
+  {
+   "selector": "KeelAccounts.liquidate",
+   "attempts": 2571,
+   "ok": 17,
+   "errors": {
+    "NotLiquidatable": 2428,
+    "NoSession": 32,
+    "Err:Transaction reverted and Hardhat couldn't infer the reason.": 8,
+    "NotLiquidator": 12,
+    "AccountFrozen": 11,
+    "BadAmount": 57,
+    "TripwireFired": 1,
+    "NotOpen": 2,
+    "UnknownAsset": 3
+   }
+  },
+  {
+   "selector": "KeelAccounts.noteKeyChange",
+   "attempts": 10,
+   "ok": 10,
+   "errors": {}
+  },
+  {
+   "selector": "KeelAccounts.open",
+   "attempts": 59,
+   "ok": 52,
+   "errors": {
+    "TripwireFired": 3,
+    "NoPqKey": 4
+   }
+  },
+  {
+   "selector": "KeelAccounts.postMemo",
+   "attempts": 12,
+   "ok": 1,
+   "errors": {
+    "NoSession": 8,
+    "NotOpen": 1,
+    "AccountFrozen": 2
+   }
+  },
+  {
+   "selector": "KeelAccounts.removeAgent (later phase)",
+   "attempts": 24,
+   "ok": 0,
+   "errors": {
+    "PhaseNotDeployed": 24
+   }
+  },
+  {
+   "selector": "KeelAccounts.removeLiquidity",
+   "attempts": 129,
+   "ok": 44,
+   "errors": {
+    "NoSession": 25,
+    "InsufficientBalance": 21,
+    "BadAmount": 15,
+    "AccountFrozen": 16,
+    "TripwireFired": 1,
+    "PriceProtection": 2,
+    "NotOpen": 1,
+    "NoLiquidity": 1,
+    "BadSignature": 2,
+    "NonceUsed": 1
+   }
+  },
+  {
+   "selector": "KeelAccounts.removePayee",
+   "attempts": 13,
+   "ok": 1,
+   "errors": {
+    "NotSavedPayee": 12
+   }
+  },
+  {
+   "selector": "KeelAccounts.repay",
+   "attempts": 75,
+   "ok": 2,
+   "errors": {
+    "BadAmount": 73
+   }
+  },
+  {
+   "selector": "KeelAccounts.requestMoney (later phase)",
+   "attempts": 6,
+   "ok": 0,
+   "errors": {
+    "PhaseNotDeployed": 6
+   }
+  },
+  {
+   "selector": "KeelAccounts.savePayee",
+   "attempts": 12,
+   "ok": 7,
+   "errors": {
+    "PhoneKeyRequired": 4,
+    "BadDestination": 1
+   }
+  },
+  {
+   "selector": "KeelAccounts.send",
+   "attempts": 352,
+   "ok": 47,
+   "errors": {
+    "BadSignature": 3,
+    "LimitExceeded": 17,
+    "KeyChanged": 2,
+    "NoSession": 130,
+    "BadDestination": 16,
+    "BadAmount": 26,
+    "NotSavedPayee": 6,
+    "NotOpen": 3,
+    "AccountFrozen": 52,
+    "DeadlineTooFar": 2,
+    "InsufficientBalance": 19,
+    "TripwireFired": 12,
+    "NoLiquidity": 6,
+    "Unhealthy": 1,
+    "NonceUsed": 1,
+    "Err:Transaction reverted and Hardhat couldn't infer the reason.": 7,
+    "Expired": 2
+   }
+  },
+  {
+   "selector": "KeelAccounts.setAutoRepay",
+   "attempts": 21,
+   "ok": 3,
+   "errors": {
+    "NoSession": 12,
+    "NotOpen": 1,
+    "AccountFrozen": 5
+   }
+  },
+  {
+   "selector": "KeelAccounts.setCollateral",
+   "attempts": 90,
+   "ok": 72,
+   "errors": {
+    "PhoneKeyRequired": 9,
+    "NotOpen": 3,
+    "TripwireFired": 2,
+    "NonceUsed": 1,
+    "BadSignature": 1,
+    "AccountFrozen": 1,
+    "KeyChanged": 1
+   }
+  },
+  {
+   "selector": "KeelAccounts.setLimits",
+   "attempts": 59,
+   "ok": 38,
+   "errors": {
+    "BadLimits": 11,
+    "AccountFrozen": 7,
+    "Expired": 1,
+    "TripwireFired": 2
+   }
+  },
+  {
+   "selector": "KeelAccounts.setLiquidatorMode",
+   "attempts": 30,
+   "ok": 21,
+   "errors": {
+    "AccountFrozen": 6,
+    "TripwireFired": 1,
+    "PhoneKeyRequired": 1,
+    "BadSignature": 1
+   }
+  },
+  {
+   "selector": "KeelAccounts.setSafeAccount",
+   "attempts": 13,
+   "ok": 4,
+   "errors": {
+    "PhoneKeyRequired": 3,
+    "BadSignature": 3,
+    "NoPqKey": 2,
+    "BadDestination": 1
+   }
+  },
+  {
+   "selector": "KeelAccounts.sheetExit",
+   "attempts": 24,
+   "ok": 0,
+   "errors": {
+    "Unauthorized": 24
+   }
+  },
+  {
+   "selector": "KeelAccounts.sheetMove",
+   "attempts": 66,
+   "ok": 44,
+   "errors": {
+    "BadSheet": 22
+   }
+  },
+  {
+   "selector": "KeelAccounts.startSession",
+   "attempts": 288,
+   "ok": 163,
+   "errors": {
+    "KeyChanged": 24,
+    "AccountFrozen": 91,
+    "BadSessionEnd": 5,
+    "TripwireFired": 1,
+    "PhoneKeyRequired": 2,
+    "Expired": 1,
+    "NotOpen": 1
+   }
+  },
+  {
+   "selector": "KeelAccounts.swap",
+   "attempts": 3784,
+   "ok": 3184,
+   "errors": {
+    "TooDeep": 23,
+    "NoSession": 75,
+    "KeyChanged": 2,
+    "InsufficientBalance": 31,
+    "BadSignature": 4,
+    "AccountFrozen": 67,
+    "BadAmount": 10,
+    "LimitExceeded": 282,
+    "TripwireFired": 80,
+    "InsufficientOutput": 5,
+    "PriceProtection": 5,
+    "NoLiquidity": 7,
+    "NotOpen": 1,
+    "Expired": 4,
+    "DeadlineTooFar": 1,
+    "Unhealthy": 1,
+    "Paused": 1,
+    "NonceUsed": 1
+   }
+  },
+  {
+   "selector": "KeelAccounts.unfreeze",
+   "attempts": 15,
+   "ok": 7,
+   "errors": {
+    "TripwireFired": 1,
+    "PhoneKeyRequired": 6,
+    "KeyChanged": 1
+   }
+  },
+  {
+   "selector": "KeelAccounts.withdraw",
+   "attempts": 237,
+   "ok": 56,
+   "errors": {
+    "NotOpen": 2,
+    "OutsideNeedsPayee": 15,
+    "NoSession": 48,
+    "BadAmount": 21,
+    "Err:Transaction reverted and Hardhat couldn't infer the reason.": 4,
+    "NotSavedPayee": 12,
+    "AccountFrozen": 46,
+    "InsufficientBalance": 11,
+    "NonceUsed": 1,
+    "TripwireFired": 3,
+    "BadSignature": 5,
+    "NoLiquidity": 2,
+    "Expired": 5,
+    "LimitExceeded": 2,
+    "BadDestination": 3,
+    "KeyChanged": 1
+   }
+  },
+  {
+   "selector": "KeelAccounts.zapIn",
+   "attempts": 65,
+   "ok": 4,
+   "errors": {
+    "PhoneKeyRequired": 20,
+    "BadAmount": 8,
+    "PriceProtection": 8,
+    "AccountFrozen": 8,
+    "TripwireFired": 4,
+    "NotOpen": 2,
+    "InsufficientBalance": 5,
+    "TooDeep": 5,
+    "BadSignature": 1
+   }
+  },
+  {
+   "selector": "KeelAccountsExt.repay",
+   "attempts": 1,
+   "ok": 0,
+   "errors": {
+    "Unauthorized": 1
+   }
+  },
+  {
+   "selector": "KeelAccountsExt.swap",
+   "attempts": 1,
+   "ok": 0,
+   "errors": {
+    "Unauthorized": 1
+   }
+  },
+  {
+   "selector": "KeelCredit.noteUnhealthy",
+   "attempts": 517,
+   "ok": 517,
+   "errors": {}
+  },
+  {
+   "selector": "KeelCredit.pokeCeiling",
+   "attempts": 483,
+   "ok": 472,
+   "errors": {
+    "UnknownAsset": 11
+   }
+  },
+  {
+   "selector": "KeelCredit.refreshAttribution",
+   "attempts": 20,
+   "ok": 20,
+   "errors": {}
+  },
+  {
+   "selector": "KeelCredit.socialise",
+   "attempts": 18,
+   "ok": 0,
+   "errors": {
+    "BadAmount": 9,
+    "StillCollateralised": 9
+   }
+  },
+  {
+   "selector": "KeelLedger.flush",
+   "attempts": 111,
+   "ok": 100,
+   "errors": {
+    "NothingToFlush": 5,
+    "NotOpen": 4,
+    "UnknownAsset": 2
+   }
+  },
+  {
+   "selector": "KeelLedger.movePosition",
+   "attempts": 1,
+   "ok": 0,
+   "errors": {
+    "Unauthorized": 1
+   }
+  },
+  {
+   "selector": "KeelLedger.repay",
+   "attempts": 2,
+   "ok": 0,
+   "errors": {
+    "Unauthorized": 2
+   }
+  },
+  {
+   "selector": "KeelLedger.sweepToReserve",
+   "attempts": 22,
+   "ok": 18,
+   "errors": {
+    "UnknownAsset": 4
+   }
+  },
+  {
+   "selector": "KeelLedger.toReserve",
+   "attempts": 1,
+   "ok": 0,
+   "errors": {
+    "Unauthorized": 1
+   }
+  },
+  {
+   "selector": "KeelLedger.transferValue",
+   "attempts": 1,
+   "ok": 0,
+   "errors": {
+    "Unauthorized": 1
+   }
+  },
+  {
+   "selector": "KeelParams.setPause",
+   "attempts": 1,
+   "ok": 0,
+   "errors": {
+    "Unauthorized": 1
+   }
+  },
+  {
+   "selector": "KeelParams.wire",
+   "attempts": 1,
+   "ok": 0,
+   "errors": {
+    "AlreadyWired": 1
+   }
+  },
+  {
+   "selector": "KeelPolicy.expire",
+   "attempts": 18,
+   "ok": 0,
+   "errors": {
+    "HeldNotExecutable": 18
+   }
+  },
+  {
+   "selector": "KeelPolicy.recordOutflow",
+   "attempts": 1,
+   "ok": 0,
+   "errors": {
+    "Unauthorized": 1
+   }
+  },
+  {
+   "selector": "KeelPolicy.removePayee",
+   "attempts": 1,
+   "ok": 0,
+   "errors": {
+    "Unauthorized": 1
+   }
+  },
+  {
+   "selector": "KeelPolicy.setAutoRepay",
+   "attempts": 1,
+   "ok": 0,
+   "errors": {
+    "Unauthorized": 1
+   }
+  },
+  {
+   "selector": "KeelPolicy.setLiquidatorMode",
+   "attempts": 1,
+   "ok": 0,
+   "errors": {
+    "Unauthorized": 1
+   }
+  },
+  {
+   "selector": "KeelPools.addLiquidityEx",
+   "attempts": 2,
+   "ok": 0,
+   "errors": {
+    "Unauthorized": 2
+   }
+  },
+  {
+   "selector": "KeelPools.fold",
+   "attempts": 21,
+   "ok": 18,
+   "errors": {
+    "NoLiquidity": 3
+   }
+  },
+  {
+   "selector": "KeelPools.onLoss",
+   "attempts": 2,
+   "ok": 0,
+   "errors": {
+    "Unauthorized": 2
+   }
+  },
+  {
+   "selector": "KeelPools.poke",
+   "attempts": 479,
+   "ok": 473,
+   "errors": {
+    "NoLiquidity": 6
+   }
+  },
+  {
+   "selector": "KeelPools.wire",
+   "attempts": 1,
+   "ok": 0,
+   "errors": {
+    "AlreadyWired": 1
+   }
+  },
+  {
+   "selector": "PriceBrake.postReport",
+   "attempts": 3776,
+   "ok": 3743,
+   "errors": {
+    "BadReport": 33
+   }
+  },
+  {
+   "selector": "Tripwire.fire",
+   "attempts": 23,
+   "ok": 1,
+   "errors": {
+    "BadCalldata": 16,
+    "BadLength": 5,
+    "BadSignature": 1
+   }
+  },
+  {
+   "selector": "WQOR.deposit",
+   "attempts": 25,
+   "ok": 25,
+   "errors": {}
+  },
+  {
+   "selector": "WQOR.transfer",
+   "attempts": 24,
+   "ok": 10,
+   "errors": {
+    "InsufficientBalance": 14
+   }
+  },
+  {
+   "selector": "WQOR.withdraw",
+   "attempts": 29,
+   "ok": 15,
+   "errors": {
+    "InsufficientBalance": 14
+   }
+  },
+  {
+   "selector": "chain.registerKey (owner)",
+   "attempts": 6,
+   "ok": 6,
+   "errors": {}
+  },
+  {
+   "selector": "chain.registerKey (victim, thief key)",
+   "attempts": 7,
+   "ok": 7,
+   "errors": {}
+  },
+  {
+   "selector": "liveness",
+   "attempts": 825,
+   "ok": 801,
+   "errors": {
+    "KeyChanged": 18,
+    "NotSavedPayee": 6
+   }
+  }
+ ],
+ "internal": [
+  {
+   "selector": "ClaimDesk.createClaimable",
+   "frames": 1
+  },
+  {
+   "selector": "DepositBox.0x60e06040",
+   "frames": 6
+  },
+  {
+   "selector": "DepositBox.sweep",
+   "frames": 12
+  },
+  {
+   "selector": "DepositBoxFactory.deploy",
+   "frames": 12
+  },
+  {
+   "selector": "DepositBoxFactory.deployingOwner",
+   "frames": 6
+  },
+  {
+   "selector": "DepositBoxFactory.ledger",
+   "frames": 6
+  },
+  {
+   "selector": "DepositBoxFactory.wqor",
+   "frames": 6
+  },
+  {
+   "selector": "ERC20.balanceOf",
+   "frames": 32
+  },
+  {
+   "selector": "ERC20.transfer",
+   "frames": 29
+  },
+  {
+   "selector": "KeelAccounts.isOpen",
+   "frames": 14
+  },
+  {
+   "selector": "KeelAccountsExt.addLiquidity",
+   "frames": 6
+  },
+  {
+   "selector": "KeelAccountsExt.liquidate",
+   "frames": 2
+  },
+  {
+   "selector": "KeelAccountsExt.removeLiquidity",
+   "frames": 6
+  },
+  {
+   "selector": "KeelAccountsExt.repay",
+   "frames": 6
+  },
+  {
+   "selector": "KeelAccountsExt.setCollateral",
+   "frames": 14
+  },
+  {
+   "selector": "KeelAccountsExt.setLiquidatorMode",
+   "frames": 4
+  },
+  {
+   "selector": "KeelAccountsExt.swap",
+   "frames": 465
+  },
+  {
+   "selector": "KeelCredit.healthOf",
+   "frames": 82
+  },
+  {
+   "selector": "KeelCredit.liquidate",
+   "frames": 2
+  },
+  {
+   "selector": "KeelCredit.refreshAttribution",
+   "frames": 5
+  },
+  {
+   "selector": "KeelCredit.repayFor",
+   "frames": 6
+  },
+  {
+   "selector": "KeelCredit.requireHealthAfter",
+   "frames": 7
+  },
+  {
+   "selector": "KeelCredit.setCollateral",
+   "frames": 14
+  },
+  {
+   "selector": "KeelLedger.assetInfo",
+   "frames": 3004
+  },
+  {
+   "selector": "KeelLedger.collateralMask",
+   "frames": 128
+  },
+  {
+   "selector": "KeelLedger.debtMask",
+   "frames": 689
+  },
+  {
+   "selector": "KeelLedger.debtOf",
+   "frames": 96
+  },
+  {
+   "selector": "KeelLedger.inTokenCall",
+   "frames": 772
+  },
+  {
+   "selector": "KeelLedger.marketCount",
+   "frames": 192
+  },
+  {
+   "selector": "KeelLedger.movePosition",
+   "frames": 50
+  },
+  {
+   "selector": "KeelLedger.moveShares",
+   "frames": 957
+  },
+  {
+   "selector": "KeelLedger.pools",
+   "frames": 479
+  },
+  {
+   "selector": "KeelLedger.repay",
+   "frames": 8
+  },
+  {
+   "selector": "KeelLedger.setCollateralBit",
+   "frames": 14
+  },
+  {
+   "selector": "KeelLedger.supplyOf",
+   "frames": 116
+  },
+  {
+   "selector": "KeelLedger.toAmount",
+   "frames": 958
+  },
+  {
+   "selector": "KeelLedger.toReserve",
+   "frames": 466
+  },
+  {
+   "selector": "KeelLedger.toShares",
+   "frames": 1
+  },
+  {
+   "selector": "KeelLedger.transferValue",
+   "frames": 3
+  },
+  {
+   "selector": "KeelLedger.withdrawTo",
+   "frames": 19
+  },
+  {
+   "selector": "KeelParams.defaultLimits",
+   "frames": 35
+  },
+  {
+   "selector": "KeelParams.isBraked",
+   "frames": 2
+  },
+  {
+   "selector": "KeelParams.ledger",
+   "frames": 529
+  },
+  {
+   "selector": "KeelParams.marketParams",
+   "frames": 1306
+  },
+  {
+   "selector": "KeelParams.poolParams",
+   "frames": 469
+  },
+  {
+   "selector": "KeelParams.pools",
+   "frames": 529
+  },
+  {
+   "selector": "KeelParams.setBrake",
+   "frames": 324
+  },
+  {
+   "selector": "KeelParams.tripwireFired",
+   "frames": 573
+  },
+  {
+   "selector": "KeelPolicy.clearOnMove",
+   "frames": 50
+  },
+  {
+   "selector": "KeelPolicy.consume",
+   "frames": 6
+  },
+  {
+   "selector": "KeelPolicy.consumeSheet",
+   "frames": 50
+  },
+  {
+   "selector": "KeelPolicy.limitsOf",
+   "frames": 13
+  },
+  {
+   "selector": "KeelPolicy.outflowValueUsd",
+   "frames": 2
+  },
+  {
+   "selector": "KeelPolicy.queuePayee",
+   "frames": 2
+  },
+  {
+   "selector": "KeelPolicy.recordOutflow",
+   "frames": 21
+  },
+  {
+   "selector": "KeelPolicy.recordSwap",
+   "frames": 471
+  },
+  {
+   "selector": "KeelPolicy.setLimits",
+   "frames": 49
+  },
+  {
+   "selector": "KeelPolicy.setLiquidatorMode",
+   "frames": 4
+  },
+  {
+   "selector": "KeelPolicy.setSafe",
+   "frames": 10
+  },
+  {
+   "selector": "KeelPolicy.sheetOf",
+   "frames": 50
+  },
+  {
+   "selector": "KeelPools.addLiquidityEx",
+   "frames": 6
+  },
+  {
+   "selector": "KeelPools.liquidationSale",
+   "frames": 2
+  },
+  {
+   "selector": "KeelPools.lpOf",
+   "frames": 1
+  },
+  {
+   "selector": "KeelPools.moveLP",
+   "frames": 50
+  },
+  {
+   "selector": "KeelPools.oracle",
+   "frames": 656
+  },
+  {
+   "selector": "KeelPools.oracleExt",
+   "frames": 66
+  },
+  {
+   "selector": "KeelPools.pool",
+   "frames": 665
+  },
+  {
+   "selector": "KeelPools.poolCount",
+   "frames": 192
+  },
+  {
+   "selector": "KeelPools.poolOf",
+   "frames": 531
+  },
+  {
+   "selector": "KeelPools.removeLiquidity",
+   "frames": 6
+  },
+  {
+   "selector": "KeelPools.swap",
+   "frames": 465
+  },
+  {
+   "selector": "KeelRender.render",
+   "frames": 563
+  },
+  {
+   "selector": "MockPqcPrecompile.0x850dfe51",
+   "frames": 1644
+  },
+  {
+   "selector": "MockPqcPrecompile.0xf52bde0a",
+   "frames": 1627
+  },
+  {
+   "selector": "WQOR.balanceOf",
+   "frames": 6
+  },
+  {
+   "selector": "WQOR.deposit",
+   "frames": 4
+  },
+  {
+   "selector": "WQOR.transfer",
+   "frames": 2
+  }
+ ],
+ "liveness": {
+  "withdraw(1 fUSD to payee)": {
+   "ok": 78,
+   "fail": {
+    "KeyChanged": 18,
+    "NotSavedPayee": 6
+   },
+   "maxGas": "719313"
+  },
+  "setLimits(lower)": {
+   "ok": 233,
+   "fail": {},
+   "maxGas": "67247"
+  },
+  "freeze": {
+   "ok": 233,
+   "fail": {},
+   "maxGas": "30572"
+  },
+  "sheetMove": {
+   "ok": 213,
+   "fail": {},
+   "maxGas": "274840"
+  },
+  "repay(id)": {
+   "ok": 39,
+   "fail": {},
+   "maxGas": "106687"
+  },
+  "sheetExit(all)": {
+   "ok": 5,
+   "fail": {},
+   "maxGas": "325854"
+  }
+ },
+ "gasMax": [
+  {
+   "selector": "KeelAccounts.startSession",
+   "gas": "371934"
+  },
+  {
+   "selector": "KeelAccounts.open",
+   "gas": "748053"
+  },
+  {
+   "selector": "KeelAccounts.send",
+   "gas": "794541"
+  },
+  {
+   "selector": "PriceBrake.postReport",
+   "gas": "878509"
+  },
+  {
+   "selector": "KeelPools.poke",
+   "gas": "177400"
+  },
+  {
+   "selector": "KeelCredit.pokeCeiling",
+   "gas": "252663"
+  },
+  {
+   "selector": "KeelCredit.noteUnhealthy",
+   "gas": "227374"
+  },
+  {
+   "selector": "KeelLedger.sweepToReserve",
+   "gas": "69906"
+  },
+  {
+   "selector": "KeelAccounts.setCollateral",
+   "gas": "592017"
+  },
+  {
+   "selector": "KeelAccounts.swap",
+   "gas": "760272"
+  },
+  {
+   "selector": "liveness",
+   "gas": "719313"
+  },
+  {
+   "selector": "KeelAccounts.endSession",
+   "gas": "28450"
+  },
+  {
+   "selector": "chain.registerKey (victim, thief key)",
+   "gas": "484157"
+  },
+  {
+   "selector": "KeelAccounts.setLimits",
+   "gas": "504502"
+  },
+  {
+   "selector": "KeelAccounts.addLiquidity",
+   "gas": "861064"
+  },
+  {
+   "selector": "KeelAccounts.removeLiquidity",
+   "gas": "574026"
+  },
+  {
+   "selector": "KeelLedger.flush",
+   "gas": "392040"
+  },
+  {
+   "selector": "ERC20.transfer (donation)",
+   "gas": "51565"
+  },
+  {
+   "selector": "ClaimDesk.commit",
+   "gas": "45775"
+  },
+  {
+   "selector": "KeelAccounts.setLiquidatorMode",
+   "gas": "386700"
+  },
+  {
+   "selector": "KeelAccounts.sheetMove",
+   "gas": "347080"
+  },
+  {
+   "selector": "KeelAccounts.createLink",
+   "gas": "795161"
+  },
+  {
+   "selector": "KeelPools.fold",
+   "gas": "219003"
+  },
+  {
+   "selector": "KeelAccounts.repay",
+   "gas": "158117"
+  },
+  {
+   "selector": "DepositBox.<value>",
+   "gas": "21055"
+  },
+  {
+   "selector": "DepositBox.wrapNative",
+   "gas": "61682"
+  },
+  {
+   "selector": "KeelAccounts.withdraw",
+   "gas": "651057"
+  },
+  {
+   "selector": "KeelAccounts.freeze",
+   "gas": "30572"
+  },
+  {
+   "selector": "WQOR.deposit",
+   "gas": "51894"
+  },
+  {
+   "selector": "KeelAccounts.savePayee",
+   "gas": "534012"
+  },
+  {
+   "selector": "WQOR.withdraw",
+   "gas": "41881"
+  },
+  {
+   "selector": "KeelAccounts.execute",
+   "gas": "245365"
+  },
+  {
+   "selector": "DepositBoxFactory.deploy",
+   "gas": "289038"
+  },
+  {
+   "selector": "ClaimDesk.expire",
+   "gas": "119720"
+  },
+  {
+   "selector": "KeelCredit.refreshAttribution",
+   "gas": "117883"
+  },
+  {
+   "selector": "KeelAccounts.liquidate",
+   "gas": "600089"
+  },
+  {
+   "selector": "WQOR.transfer",
+   "gas": "51369"
+  },
+  {
+   "selector": "KeelAccounts.setSafeAccount",
+   "gas": "651233"
+  },
+  {
+   "selector": "AdminQuorum.propose",
+   "gas": "301552"
+  },
+  {
+   "selector": "AdminQuorum.approve",
+   "gas": "206368"
+  },
+  {
+   "selector": "KeelAccounts.unfreeze",
+   "gas": "366091"
+  },
+  {
+   "selector": "Tripwire.fire",
+   "gas": "190201"
+  },
+  {
+   "selector": "KeelAccounts.zapIn",
+   "gas": "907014"
+  },
+  {
+   "selector": "KeelAccounts.freezeFor",
+   "gas": "371423"
+  },
+  {
+   "selector": "KeelAccounts.borrow",
+   "gas": "784584"
+  },
+  {
+   "selector": "KeelAccounts.noteKeyChange",
+   "gas": "216577"
+  },
+  {
+   "selector": "ClaimDesk.claim",
+   "gas": "139297"
+  },
+  {
+   "selector": "KeelAccounts.cancelClaimable",
+   "gas": "109314"
+  },
+  {
+   "selector": "chain.registerKey (owner)",
+   "gas": "257393"
+  },
+  {
+   "selector": "ClaimDesk.reveal",
+   "gas": "137371"
+  },
+  {
+   "selector": "AdminQuorum.pause",
+   "gas": "284313"
+  },
+  {
+   "selector": "KeelAccounts.invalidateNonces",
+   "gas": "49007"
+  },
+  {
+   "selector": "KeelAccounts.setAutoRepay",
+   "gas": "48242"
+  },
+  {
+   "selector": "KeelAccounts.postMemo",
+   "gas": "34032"
+  },
+  {
+   "selector": "KeelAccounts.removePayee",
+   "gas": "44586"
+  }
+ ]
+}

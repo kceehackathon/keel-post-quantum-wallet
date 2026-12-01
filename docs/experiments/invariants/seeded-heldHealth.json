@@ -1,0 +1,52 @@
+{
+ "exit": 0,
+ "wallMin": "8.5",
+ "found": [
+  {
+   "key": "I4liveness_cancelid",
+   "seed": 1592591339,
+   "cls": "EQ",
+   "victim": "V0",
+   "msg": "owner's cancel(9) failed: KeyChanged",
+   "sequencesUntil": 4,
+   "actionsUntil": 376,
+   "minutes": 1.4086833333333333
+  },
+  {
+   "key": "I4liveness_C3",
+   "seed": 1592591343,
+   "cls": "E_in",
+   "victim": "V3",
+   "msg": "after the tripwire N2 holds balances but has no safe account: no exit",
+   "sequencesUntil": 8,
+   "actionsUntil": 694,
+   "minutes": 3.13255
+  },
+  {
+   "key": "I4_healthRule",
+   "seed": 1592591354,
+   "cls": "E_in",
+   "victim": "V1",
+   "msg": "B0: health rule: borrow by wallet key left H_CF 10416 < 20000 (was 12499)",
+   "sequencesUntil": 19,
+   "actionsUntil": 1422,
+   "minutes": 6.694633333333333,
+   "shrunk": 1,
+   "file": ".inv-scratch\\heldHealth\\test\\app\\invariants\\repro\\I4_healthRule_seed1592591354.test.js"
+  }
+ ],
+ "hit": {
+  "key": "I4_healthRule",
+  "seed": 1592591354,
+  "cls": "E_in",
+  "victim": "V1",
+  "msg": "B0: health rule: borrow by wallet key left H_CF 10416 < 20000 (was 12499)",
+  "sequencesUntil": 19,
+  "actionsUntil": 1422,
+  "minutes": 6.694633333333333,
+  "shrunk": 1,
+  "file": ".inv-scratch\\heldHealth\\test\\app\\invariants\\repro\\I4_healthRule_seed1592591354.test.js"
+ },
+ "sequences": 19,
+ "actions": 1422
+}

@@ -1,0 +1,685 @@
+%PDF-1.3
+%ºß¬à
+3 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 4 0 R
+>>
+endobj
+4 0 obj
+<<
+/Length 8485
+>>
+stream
+0.5670000000000001 w
+0 G
+BT
+/F1 22 Tf
+25.2999999999999972 TL
+0.063 0.725 0.506 rg
+39.6850393700787407 785.1970866141732586 Td
+(QoreChain AI) Tj
+ET
+BT
+/F1 16 Tf
+18.3999999999999986 TL
+0.157 g
+39.6850393700787407 756.8506299212598378 Td
+(Security Audit Report) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.392 g
+39.6850393700787407 728.5041732283464171 Td
+(Generated: 29/11/2026, 09:47:56) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.392 g
+39.6850393700787407 714.3309448818897636 Td
+(Contract Name: Keel) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.392 g
+39.6850393700787407 700.15771653543311 Td
+(Blockchain: ethereum) Tj
+ET
+0.78 G
+39.6850393700787407 685.9844881889763428 m
+555.5905511811024553 685.9844881889763428 l
+S
+BT
+/F1 12 Tf
+13.7999999999999989 TL
+0. g
+39.6850393700787407 657.6380314960629221 Td
+(Audit Overview) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0. g
+39.6850393700787407 629.291574803149615 Td
+(Overall Security Score: 72/100) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0. g
+39.6850393700787407 615.1183464566928478 Td
+(Risk Level: MEDIUM) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0. g
+39.6850393700787407 600.9451181102361943 Td
+(Quantum Readiness: not scored for this setting) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0. g
+39.6850393700787407 586.7718897637794271 Td
+(Total Vulnerabilities: 5) Tj
+ET
+BT
+/F1 12 Tf
+13.7999999999999989 TL
+0. g
+39.6850393700787407 544.2522047244094665 Td
+(Executive Summary) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.235 g
+39.6850393700787407 515.9057480314959321 Td
+(The Keel contract has several medium-risk issues related to access control, integer safety, and external) Tj
+T* (interactions. The most critical issue is the missing authorization check in the sheetMove function which could allow) Tj
+T* (unauthorized position transfers. Other vulnerabilities include potential integer overflows and unchecked return) Tj
+T* (values in token operations. The codebase generally follows good practices but could benefit from additional) Tj
+T* (safeguards and optimizations.) Tj
+ET
+0.78 G
+0.5670000000000001 w
+0.78 G
+0.5670000000000001 w
+0.06 0.73 0.51 rg
+0.78 G
+0. w
+0.06 0.73 0.51 rg
+40. 416.69314960629913 69.8000000000000114 -21.4999999999999964 re
+f
+BT
+/F2 10 Tf
+11.5 TL
+1. g
+45. 403.1931496062991869 Td
+(Vulnerability) Tj
+ET
+0.06 0.73 0.51 rg
+0.78 G
+0. w
+0.06 0.73 0.51 rg
+109.8000000000000114 416.69314960629913 48.6000000000000014 -21.4999999999999964 re
+f
+BT
+/F2 10 Tf
+11.5 TL
+1. g
+114.7999999999999972 403.1931496062991869 Td
+(Severity) Tj
+ET
+0.06 0.73 0.51 rg
+0.78 G
+0. w
+0.06 0.73 0.51 rg
+158.4000000000000057 416.69314960629913 157.1500000000000341 -21.4999999999999964 re
+f
+BT
+/F2 10 Tf
+11.5 TL
+1. g
+163.4000000000000057 403.1931496062991869 Td
+(Location) Tj
+ET
+0.06 0.73 0.51 rg
+0.78 G
+0. w
+0.06 0.73 0.51 rg
+315.5500000000000682 416.69314960629913 239.7299999998616045 -21.4999999999999964 re
+f
+BT
+/F2 10 Tf
+11.5 TL
+1. g
+320.5500000000000682 403.1931496062991869 Td
+(Recommendation) Tj
+ET
+0.78 G
+0.5670000000000001 w
+0.96 g
+0.78 G
+0. w
+0.96 g
+40. 395.1931496062991869 69.8000000000000114 -61.75 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+45. 382.5431496062992096 Td
+(Missing) Tj
+T* (Authorization) Tj
+T* (Check in) Tj
+T* (sheetMove) Tj
+T* (Function) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+109.8000000000000114 395.1931496062991869 48.6000000000000014 -61.75 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+114.7999999999999972 382.5431496062992096 Td
+(HIGH) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+158.4000000000000057 395.1931496062991869 157.1500000000000341 -61.75 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+163.4000000000000057 382.5431496062992096 Td
+(contracts/app/KeelAccounts.sol:1077) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+315.5500000000000682 395.1931496062991869 239.7299999998616045 -61.75 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+320.5500000000000682 382.5431496062992096 Td
+(Add proper authorization checks to ensure that only) Tj
+T* (authorized parties \(such as the account owner or) Tj
+T* (designated guardians\) can execute the sheetMove) Tj
+T* (function, especially considering the tripwire conditions.) Tj
+ET
+1. g
+0.78 G
+0. w
+1. g
+40. 333.4431496062991869 69.8000000000000114 -51.3999999999999986 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+45. 320.7931496062992665 Td
+(Potential) Tj
+T* (Overflow in) Tj
+T* (_autoRepay) Tj
+T* (Function) Tj
+ET
+1. g
+0.78 G
+0. w
+1. g
+109.8000000000000114 333.4431496062991869 48.6000000000000014 -51.3999999999999986 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+114.7999999999999972 320.7931496062992665 Td
+(MEDIUM) Tj
+ET
+1. g
+0.78 G
+0. w
+1. g
+158.4000000000000057 333.4431496062991869 157.1500000000000341 -51.3999999999999986 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+163.4000000000000057 320.7931496062992665 Td
+(contracts/app/KeelLedger.sol:502) Tj
+ET
+1. g
+0.78 G
+0. w
+1. g
+315.5500000000000682 333.4431496062991869 239.7299999998616045 -51.3999999999999986 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+320.5500000000000682 320.7931496062992665 Td
+(Consider simplifying the repayment logic to make it) Tj
+T* (clearer and more robust against potential edge cases,) Tj
+T* (ensuring that the repayment amount is always correctly) Tj
+T* (calculated and within bounds.) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+40. 282.0431496062991528 69.8000000000000114 -51.3999999999999986 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+45. 269.3931496062991755 Td
+(Unchecked) Tj
+T* (Return Values) Tj
+T* (in SafeERC20) Tj
+T* (Library Usage) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+109.8000000000000114 282.0431496062991528 48.6000000000000014 -51.3999999999999986 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+114.7999999999999972 269.3931496062991755 Td
+(MEDIUM) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+158.4000000000000057 282.0431496062991528 157.1500000000000341 -51.3999999999999986 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+163.4000000000000057 269.3931496062991755 Td
+(contracts/app/lib/SafeERC20.sol:100) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+315.5500000000000682 282.0431496062991528 239.7299999998616045 -51.3999999999999986 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+320.5500000000000682 269.3931496062991755 Td
+(Ensure that all external calls using SafeERC20 are) Tj
+T* (properly validated and that return values are checked for) Tj
+T* (success, especially in critical financial operations.) Tj
+ET
+1. g
+0.78 G
+0. w
+1. g
+40. 230.6431496062991187 69.8000000000000114 -51.3999999999999986 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+45. 217.9931496062991982 Td
+(Potential) Tj
+T* (Front-Running) Tj
+T* (in Price) Tj
+T* (Reporting) Tj
+ET
+1. g
+0.78 G
+0. w
+1. g
+109.8000000000000114 230.6431496062991187 48.6000000000000014 -51.3999999999999986 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+114.7999999999999972 217.9931496062991982 Td
+(LOW) Tj
+ET
+1. g
+0.78 G
+0. w
+1. g
+158.4000000000000057 230.6431496062991187 157.1500000000000341 -51.3999999999999986 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+163.4000000000000057 217.9931496062991982 Td
+(contracts/app/PriceBrake.sol) Tj
+ET
+1. g
+0.78 G
+0. w
+1. g
+315.5500000000000682 230.6431496062991187 239.7299999998616045 -51.3999999999999986 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+320.5500000000000682 217.9931496062991982 Td
+(Implement additional safeguards such as commit-reveal) Tj
+T* (mechanisms or batch processing to mitigate front-running) Tj
+T* (risks in price reporting.) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+40. 179.2431496062990846 69.8000000000000114 -51.3999999999999986 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+45. 166.5931496062991073 Td
+(Unbounded) Tj
+T* (Loop in) Tj
+T* (Pending) Tj
+T* (Outflows) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+109.8000000000000114 179.2431496062990846 48.6000000000000014 -51.3999999999999986 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+114.7999999999999972 166.5931496062991073 Td
+(LOW) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+158.4000000000000057 179.2431496062990846 157.1500000000000341 -51.3999999999999986 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+163.4000000000000057 166.5931496062991073 Td
+(contracts/app/KeelPolicy.sol:730) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+315.5500000000000682 179.2431496062990846 239.7299999998616045 -51.3999999999999986 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+320.5500000000000682 166.5931496062991073 Td
+(Consider implementing pagination or limiting the number) Tj
+T* (of items returned to prevent excessive gas consumption.) Tj
+ET
+0.78 G
+0.5670000000000001 w
+0.78 G
+0. w
+0.78 G
+0.5670000000000001 w
+0.78 G
+0.5670000000000001 w
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.588 g
+227.5977952755905562 19.8427559055116944 Td
+(Page 1 of 1 - Powered by QoreChain AI) Tj
+ET
+endstream
+endobj
+1 0 obj
+<</Type /Pages
+/Kids [3 0 R ]
+/Count 1
+>>
+endobj
+5 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+6 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+7 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+8 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+9 0 obj
+<<
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+10 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+11 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+12 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+13 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+14 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+15 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+16 0 obj
+<<
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+17 0 obj
+<<
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+18 0 obj
+<<
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+2 0 obj
+<<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/Font <<
+/F1 5 0 R
+/F2 6 0 R
+/F3 7 0 R
+/F4 8 0 R
+/F5 9 0 R
+/F6 10 0 R
+/F7 11 0 R
+/F8 12 0 R
+/F9 13 0 R
+/F10 14 0 R
+/F11 15 0 R
+/F12 16 0 R
+/F13 17 0 R
+/F14 18 0 R
+>>
+/XObject <<
+>>
+>>
+endobj
+19 0 obj
+<<
+/Producer (jsPDF 4.0.0)
+/CreationDate (D:20261129094756+01'00')
+>>
+endobj
+20 0 obj
+<<
+/Type /Catalog
+/Pages 1 0 R
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
+>>
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000008689 00000 n 
+0000010506 00000 n 
+0000000015 00000 n 
+0000000152 00000 n 
+0000008746 00000 n 
+0000008871 00000 n 
+0000009001 00000 n 
+0000009134 00000 n 
+0000009271 00000 n 
+0000009394 00000 n 
+0000009523 00000 n 
+0000009655 00000 n 
+0000009791 00000 n 
+0000009919 00000 n 
+0000010046 00000 n 
+0000010175 00000 n 
+0000010308 00000 n 
+0000010410 00000 n 
+0000010754 00000 n 
+0000010840 00000 n 
+trailer
+<<
+/Size 21
+/Root 20 0 R
+/Info 19 0 R
+/ID [ <CA7891052D1D8BD684137E7E60171FBF> <CA7891052D1D8BD684137E7E60171FBF> ]
+>>
+startxref
+10944
+%%EOF

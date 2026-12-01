@@ -1,0 +1,32 @@
+{
+ "exit": 0,
+ "wallMin": "8.2",
+ "found": [
+  {
+   "key": "I4_borrowLimit",
+   "seed": 1592590336,
+   "cls": "EQ",
+   "victim": "V1",
+   "msg": "unexpected success: G (borrow limit never raised) borrowed",
+   "sequencesUntil": 1,
+   "actionsUntil": 157,
+   "minutes": 1.4251666666666667,
+   "shrunk": 2,
+   "file": ".inv-scratch\\borrowLimit\\test\\app\\invariants\\repro\\I4_borrowLimit_seed1592590336.test.js"
+  }
+ ],
+ "hit": {
+  "key": "I4_borrowLimit",
+  "seed": 1592590336,
+  "cls": "EQ",
+  "victim": "V1",
+  "msg": "unexpected success: G (borrow limit never raised) borrowed",
+  "sequencesUntil": 1,
+  "actionsUntil": 157,
+  "minutes": 1.4251666666666667,
+  "shrunk": 2,
+  "file": ".inv-scratch\\borrowLimit\\test\\app\\invariants\\repro\\I4_borrowLimit_seed1592590336.test.js"
+ },
+ "sequences": 1,
+ "actions": 157
+}

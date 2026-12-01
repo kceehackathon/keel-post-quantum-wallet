@@ -1,0 +1,22 @@
+
+
+  invariants: stateful property-based campaign on the real system
+
+      sequences 18, actions 4081, liveness probes 233, wall 110 min
+      E_in   seq     6 actions    1595  max loss at P0: 24 h 500.00, 30 d 500.00, both keys first 24 h 0.00; conservative 24 h 500.00 / first 24 h 0.00; 24 h by realisation time (claims) 500.00
+      E_out  seq     4 actions     769  max loss at P0: 24 h 0.00, 30 d 0.00, both keys first 24 h 0.00; conservative 24 h 0.00 / first 24 h 0.00; 24 h by realisation time (claims) 0.00
+      Q      seq     1 actions     202  max loss at P0: 24 h 0.00, 30 d 0.00, both keys first 24 h 0.00; conservative 24 h 0.00 / first 24 h 0.00; 24 h by realisation time (claims) 0.00
+      none   seq     3 actions     507  max loss at P0: 24 h 0.00, 30 d 0.00, both keys first 24 h 0.00; conservative 24 h 0.00 / first 24 h 0.00; 24 h by realisation time (claims) 0.00
+      EQ     seq     4 actions    1008  max loss at P0: 24 h 999.95, 30 d 1340.86, both keys first 24 h 999.95; conservative 24 h 2059.86 / first 24 h 1000.00; 24 h by realisation time (claims) 999.95
+      per-channel largest single-action decrease of the target estate: E_in:direct (thief key)=500.00 E_out:interest=0.06 E_in:interest=0.06 E_in:own=20.00 Q:interest=0.05 none:interest=0.07 EQ:direct (thief key)=999.95 EQ:claim=980.51 EQ:interest=0.07 E_in:claim=500.00
+      other (keys never compromised) estates: interest=0.07
+      brake: max braked time in a sliding 48 h window 12.000 h; max loss under a malicious admin 0.00; min dust per market {"0":3.3397064750999996e-16,"1":0,"2":0,"3":0}
+      liveness (owner exits, ok / failures / max gas): withdraw(1 fUSD to payee) 78/{"KeyChanged":18,"NotSavedPayee":6}/719313; setLimits(lower) 233/{}/67247; freeze 233/{}/30572; sheetMove 213/{}/274840; repay(id) 39/{}/106687; sheetExit(all) 5/{}/325854
+      documented classes hit again (sequence continued): {"I4_C1":13}
+      violations 0; distinct 0: 
+      selectors attempted 85, never successful: AdminQuorum.execute, AdminQuorum.replaceMember, ClaimDesk.createClaimable, ClaimDesk.createRequest, KeelAccounts.<unknown selector>, KeelAccounts.agentRepay (later phase), KeelAccounts.agentSwapToRepay (later phase), KeelAccounts.cancel, KeelAccounts.cancelFor, KeelAccounts.guardianFreeze (later phase), KeelAccounts.removeAgent (later phase), KeelAccounts.requestMoney (later phase), KeelAccounts.sheetExit, KeelAccountsExt.repay, KeelAccountsExt.swap, KeelCredit.socialise, KeelLedger.movePosition, KeelLedger.repay, KeelLedger.toReserve, KeelLedger.transferValue, KeelParams.setPause, KeelParams.wire, KeelPolicy.expire, KeelPolicy.recordOutflow, KeelPolicy.removePayee, KeelPolicy.setAutoRepay, KeelPolicy.setLiquidatorMode, KeelPools.addLiquidityEx, KeelPools.onLoss, KeelPools.wire
+    ✔ invariants.campaign_long (every action, every actor class, invariants I1-I9 after each action) (14616656ms)
+
+
+  1 passing (4h)
+

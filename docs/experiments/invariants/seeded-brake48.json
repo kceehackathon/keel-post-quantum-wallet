@@ -1,0 +1,42 @@
+{
+ "exit": 0,
+ "wallMin": "194.1",
+ "found": [
+  {
+   "key": "I4_C1",
+   "seed": 1592590342,
+   "cls": "E_in",
+   "victim": "V1",
+   "msg": "V1: collateral mask gained bits 1026 in N0: sheetMove(self) into V1 -> ok (no strong-key setCollateral by its owner)",
+   "sequencesUntil": 7,
+   "actionsUntil": 630,
+   "minutes": 3.1369166666666666
+  },
+  {
+   "key": "I5_brake",
+   "seed": 1592590364,
+   "cls": "none",
+   "victim": "V0",
+   "msg": "brake on asset 1 engaged 12.053 h within a sliding 48 h window (budget 12 h)",
+   "sequencesUntil": 29,
+   "actionsUntil": 2322,
+   "minutes": 10.160933333333332,
+   "shrunk": 2,
+   "file": ".inv-scratch\\brake48\\test\\app\\invariants\\repro\\I5_brake_seed1592590364.test.js"
+  }
+ ],
+ "hit": {
+  "key": "I5_brake",
+  "seed": 1592590364,
+  "cls": "none",
+  "victim": "V0",
+  "msg": "brake on asset 1 engaged 12.053 h within a sliding 48 h window (budget 12 h)",
+  "sequencesUntil": 29,
+  "actionsUntil": 2322,
+  "minutes": 10.160933333333332,
+  "shrunk": 2,
+  "file": ".inv-scratch\\brake48\\test\\app\\invariants\\repro\\I5_brake_seed1592590364.test.js"
+ },
+ "sequences": 29,
+ "actions": 2322
+}

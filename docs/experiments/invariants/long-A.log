@@ -1,0 +1,25 @@
+
+
+  invariants: stateful property-based campaign on the real system
+      coverage tour: 126 steps, every step succeeded
+      seed 500005 none V2: I4 after 102 actions: N0: limits ePayee,eSwap rose in N0: sheetMove(self) into V2 -> ok without executing a RAISE_LIMITS item
+        shrunk to 4 actions (25 replays): test\app\invariants\repro\I4_x_seed500005.test.js
+
+      sequences 20, actions 4211, liveness probes 233, wall 110 min
+      EQ     seq     5 actions    1027  max loss at P0: 24 h 999.95, 30 d 1056.81, both keys first 24 h 0.00; conservative 24 h 1000.00 / first 24 h 0.00; 24 h by realisation time (claims) 999.95
+      E_in   seq     9 actions    1617  max loss at P0: 24 h 599.97, 30 d 966.66, both keys first 24 h 0.00; conservative 24 h 600.00 / first 24 h 0.00; 24 h by realisation time (claims) 599.97
+      none   seq     3 actions     634  max loss at P0: 24 h 0.00, 30 d 0.00, both keys first 24 h 0.00; conservative 24 h 0.00 / first 24 h 0.00; 24 h by realisation time (claims) 0.00
+      Q      seq     1 actions     218  max loss at P0: 24 h 0.00, 30 d 0.00, both keys first 24 h 0.00; conservative 24 h 0.00 / first 24 h 0.00; 24 h by realisation time (claims) 0.00
+      E_out  seq     2 actions     589  max loss at P0: 24 h 0.00, 30 d 0.00, both keys first 24 h 0.00; conservative 24 h 0.00 / first 24 h 0.00; 24 h by realisation time (claims) 0.00
+      per-channel largest single-action decrease of the target estate: EQ:direct (thief key)=999.95 EQ:interest=0.06 E_in:own=8.00 E_in:claim=333.33 E_in:direct (thief key)=500.00 none:interest=0.03 Q:interest=0.07 Q:own=3.77 EQ:claim=999.95 E_in:interest=0.03
+      other (keys never compromised) estates: interest=0.07
+      brake: max braked time in a sliding 48 h window 12.000 h; max loss under a malicious admin 0.00; min dust per market {"0":3.6988080109199995e-16,"1":0,"2":0,"3":0}
+      liveness (owner exits, ok / failures / max gas): setLimits(lower) 270/{}/67247; freeze 270/{}/30572; sheetMove 257/{}/254314; withdraw(1 fUSD to payee) 100/{"KeyChanged":11}/649316; sheetExit(all) 13/{}/328654; repay(id) 52/{}/106687; cancel(id) 4/{}/436032
+      documented classes hit again (sequence continued): {"I4_C1":3}
+      violations 1; distinct 1: I4_x
+      selectors attempted 94, never successful: ClaimDesk.createClaimable, ClaimDesk.createLink, KeelAccounts.<unknown selector>, KeelAccounts.agentRepay (later phase), KeelAccounts.agentSwapToRepay (later phase), KeelAccounts.guardianFreeze (later phase), KeelAccounts.removeAgent (later phase), KeelAccounts.requestMoney (later phase), KeelCredit.repayFor, KeelCredit.setCollateral, KeelLedger.listMarket, KeelLedger.moveShares, KeelLedger.repay, KeelLedger.toReserve, KeelLedger.wire, KeelLedger.withdrawSharesTo, KeelParams.latchTripwire, KeelParams.listAsset, KeelParams.setBrake, KeelParams.setMarketParams, KeelParams.setPause, KeelPolicy.queue, KeelPolicy.removePayee, KeelPolicy.setAgent, KeelPools.addLiquidity, KeelPools.addLiquidityEx, KeelPools.liquidationUnwind, KeelPools.listPool, KeelPools.moveLP, KeelPools.onLoss, KeelPools.transferLP, PriceBrake.setReporters
+    ✔ invariants.campaign_long (every action, every actor class, invariants I1-I9 after each action) (14634863ms)
+
+
+  1 passing (4h)
+
