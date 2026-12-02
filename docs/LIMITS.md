@@ -56,7 +56,7 @@ Nobody can change these; they are fixed in the deployed bytecode.
 
 ## 4. Pool guards (swaps and liquidity)
 
-All **Local**: tested locally and deployed in `diana-m4`; a swap, add and remove were run live (`docs/LIVE_APP_RUN.md` steps 20 to 22), the Approver-signed swap was not.
+All **Local**: tested locally and deployed in `diana-m4`; a swap (approved in the Approver), add and remove were run live (`docs/LIVE_APP_RUN.md` steps 20 to 22), and a small wallet-key swap inside the Thief view (step 25); a zap was not.
 
 | Guard | Value | Who can change it | Constant |
 |---|---|---|---|

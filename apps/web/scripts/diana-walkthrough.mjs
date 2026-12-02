@@ -147,17 +147,19 @@ function watch(context, who) {
 const channel = process.env.KEEL_BROWSER ?? "msedge";
 const consoleErrors = [];
 const shot = async (p, name) => { await p.screenshot({ path: resolve(DOCS, PREFIX + name), fullPage: true, timeout: 30_000 }); log("    screenshot", PREFIX + name); return PREFIX + name; };
+/** The address a console error came from, without its query string (a pay link carries its secret there). */
+const where = (m) => { const u = String(m.location()?.url ?? "").split("?")[0].split("#")[0]; return u ? ` [${u}]` : ""; };
 const people = [];
 async function person(who) {
   const ctx = await chromium.launchPersistentContext(resolve(PROFILES, who), { channel, headless: true, viewport: { width: 1100, height: 900 }, acceptDownloads: true });
   watch(ctx, who);
   const page = ctx.pages()[0] ?? (await ctx.newPage());
   page.setDefaultTimeout(W);
-  page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(`${who} app: ${m.text()}`); });
+  page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(`${who} app: ${m.text()}${where(m)}`); });
   state.users[who] = state.users[who] ?? {};
   const p = { who, ctx, page, u: state.users[who] };
   const isAp = (pg) => /approve\.html/.test(pg.url());
-  ctx.on("page", (pg) => { pg.setDefaultTimeout(W); pg.on("console", (m) => { if (m.type() === "error") consoleErrors.push(`${who} approver: ${m.text()}`); }); });
+  ctx.on("page", (pg) => { pg.setDefaultTimeout(W); pg.on("console", (m) => { if (m.type() === "error") consoleErrors.push(`${who} approver: ${m.text()}${where(m)}`); }); });
   /** The Approver window (the app opens it); waits for it if it is not open yet. */
   p.ap = async () => {
     // a popup starts as about:blank and navigates; poll the context's pages for the Approver document
@@ -433,7 +435,7 @@ try {
       await shot(page, "16-frozen-logged-out.png");
       return (await page.getByText(/Your account is frozen/).first().textContent()).trim();
     });
-    await step("A.thief2", "A: Thief view on the frozen, logged-out account (chain login still open): refused by the contract", async () => {
+    await step("A.thief2", "A: Thief view on the frozen account: refused by the contract, and also by the chain at admission if the freeze closed the chain login", async () => {
       await page.goto(base + "/#/");
       await page.waitForTimeout(1000);
       await page.goto(base + "/#/thief");
@@ -448,7 +450,14 @@ try {
     await step("A.unfreeze", "A: unfreeze with the Approver", async () => {
       await page.goto(base + "/#/safety");
       await page.getByRole("button", { name: "Unfreeze with your Approver" }).click();
-      await A.approve(null);
+      // When the freeze also closed the chain login, unfreezing takes two approvals: open the login, then UNFREEZE.
+      for (let i = 0; i < 3; i++) {
+        await A.approve(null);
+        const unfrozen = page.getByText(/Unfrozen/).first().waitFor({ timeout: 120_000 }).then(() => true);
+        const asksAgain = (async () => { await page.waitForTimeout(5000); const ap = await A.ap(); await ap.getByRole("button", { name: "Approve", exact: true }).waitFor({ timeout: 110_000 }); return false; })();
+        unfrozen.catch(() => {}); asksAgain.catch(() => {});
+        if (await Promise.race([unfrozen, asksAgain])) break;
+      }
       await page.getByText(/Unfrozen/).first().waitFor({ timeout: 120_000 });
       await shot(page, "28-unfrozen.png");
       return (await page.getByText(/Unfrozen/).first().textContent()).trim();
@@ -470,7 +479,7 @@ try {
       await page.getByText(/Total taken: /).waitFor({ timeout: 240_000 });
       await page.waitForTimeout(800);
       await shot(page, "30-thief-view-chain-login-closed.png");
-      run.thief3 = (await page.getByTestId("thief-attempts").locator("li").allTextContents()).map((s) => s.replace(/s+/g, " ").trim());
+      run.thief3 = (await page.getByTestId("thief-attempts").locator("li").allTextContents()).map((s) => s.replace(/\s+/g, " ").trim());
       return (await page.getByText(/Total taken: /).textContent()).trim();
     });
   }

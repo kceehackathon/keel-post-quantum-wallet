@@ -57,7 +57,7 @@ Includes a quantum computer that derives the wallet key from the public key. Kee
 | Adding liquidity needs the Approver key | Local test: `accounts.lp_add_wallet_key_refused`; `accounts.authority_table_A2_every_function_x_authority` |
 | Colluding saved payee adds at most 500 a day | Local test: `policy.thief_search_colluding_payee_610_day_3050_month` (610 a day, 3,050 per 30 days in all) |
 
-Two things to know. First, the 10 of the 110 is swap loss; in the live run the Thief view took 55.92 of 504.84 (the 100 a day for new payees minus what the user had already sent, plus a small pool sale), so the measured figure is not yet a clean 110. Second, **a signed transaction is not bound to the window it was signed in** (section 3): a transaction signed before logout can run in the next session. The contract's own session check is what binds.
+Two things to know. First, the 10 of the 110 is swap loss; in the live run of 2026-12-01 the Thief view took 55.11 of 504.87 (the 100 a day for new payees minus what the user had already sent, plus a small pool sale), so the measured figure is not yet a clean 110. Second, **a signed transaction is not bound to the window it was signed in** (section 3): a transaction signed before logout can run in the next session. The contract's own session check is what binds.
 
 **The registration race.** Registration of the Approver key is the one transaction an account may send classical-only. Whoever holds a fresh account's wallet key before its registration lands could register their own ML-DSA key. Keel's onboarding makes registration the account's first transaction and the page refuses to continue unless `pqcKeyStatus` returns the Approver's key. The race itself was **not measured** (`docs/LIVE_GATES.md`, "Not measured").
 
