@@ -1,10 +1,10 @@
 # Runs Keel's two keeper duties on the Diana TESTNET without anyone's computer being on:
-#   - every 5 minutes: credit deposits waiting in deposit boxes (KeelLedger.flush) and refresh a pool's slow price
+#   - on each run (asked for every 5 minutes): credit deposits waiting in deposit boxes (KeelLedger.flush) and refresh a pool's slow price
 #     when the last refresh is 55 minutes or more old (KeelPools.poke);
 #   - once a day: advance the collateral ceilings (KeelCredit.pokeCeiling).
 # All three functions are open to anyone and move no value except crediting a deposit to its own owner
 # (scripts/keeper/keeper.mjs, scripts/keeper/poke.mjs). The accounts are throwaway testnet accounts held as
-# repository secrets. GitHub may start a scheduled run several minutes late, so a deposit can wait 5 to 15 minutes.
+# repository secrets. GitHub starts scheduled runs when it has capacity, which can be hours apart, so a deposit can wait that long.
 name: Keeper
 
 on:
