@@ -4,7 +4,8 @@
 #   - once a day: advance the collateral ceilings (KeelCredit.pokeCeiling).
 # All three functions are open to anyone and move no value except crediting a deposit to its own owner
 # (scripts/keeper/keeper.mjs, scripts/keeper/poke.mjs). The accounts are throwaway testnet accounts held as
-# repository secrets. GitHub starts scheduled runs when it has capacity, which can be hours apart, so a deposit can wait that long.
+# repository secrets. GitHub starts scheduled runs when it has capacity, which can be hours apart, so an outside timer also starts this job
+# every 5 minutes through workflow_dispatch; the schedule below is the fallback.
 name: Keeper
 
 on:
